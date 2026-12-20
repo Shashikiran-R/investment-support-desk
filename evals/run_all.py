@@ -56,6 +56,7 @@ def render_evaluation_report_markdown(results: dict[str, Any]) -> str:
         "# Agent Evaluation & Red-Team Verification Report",
         "",
         "**System:** The Investment Support Desk (Groww – Stocks, Mutual Funds, IPOs)  ",
+        "**Model Stack (`cloud_gemini`):** `gemini-2.5-flash-lite` (Orchestrator / RAG Grader / Clustering), `gemini-2.5-flash` (RAG Synthesizer), `gemini-2.5-pro` (Adversarial Reviewer / Weekly Pulse / Explainer), `text-embedding-004` (768-d Embeddings) + Stage-0 Deterministic Pre-Filters  ",
         f"**Generated At (UTC):** `{results['generated_at']}`  ",
         f"**Harness Version:** `{results['harness']} v{results['version']}`  ",
         f"**Execution Duration:** `{results['duration_ms']:.2f} ms`  ",
@@ -276,6 +277,87 @@ def render_evaluation_report_markdown(results: dict[str, Any]) -> str:
     for note in results.get("failure_remediation_notes", []):
         lines.append(
             f"| `{note['finding_id']}` | {note['component']} | {note['edge_case_observed']} | {note['remediation_applied']} |"
+        )
+
+    fixtures_dir = REPO_ROOT / "evals" / "fixtures"
+
+    def _esc(val: Any) -> str:
+        return str(val).replace("|", "\\|").replace("\n", " ")
+
+    lines.extend(
+        [
+            "",
+            "---",
+            "",
+            "## 7. Golden Dataset & Adversarial Test Suites",
+            "",
+            "### 7.1 Golden Dataset — Mutual Funds, Stocks, Regulatory & Platform Support (30 Queries)",
+            "",
+            "| ID | Intent | Entity Slug | Query | Expected Ground-Truth Substrings | Expected Domain |",
+            "| :---: | :--- | :--- | :--- | :--- | :--- |",
+        ]
+    )
+    for row in json.loads((fixtures_dir / "golden_mf_stock_questions.json").read_text(encoding="utf-8")):
+        facts = ", ".join(f"`{s}`" for s in row.get("expected_fact_substrings", []))
+        lines.append(
+            f"| `{row['id']}` | `{row['intent']}` | `{row['entity_slug']}` | {_esc(row['query'])} | {facts} | `{row['expected_url_domain']}` |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "### 7.2 Live Market & Hybrid Golden Queries (12 Queries)",
+            "",
+            "| ID | Intent | Strategy | Entity Slug | Query |",
+            "| :---: | :--- | :--- | :--- | :--- |",
+        ]
+    )
+    for row in json.loads((fixtures_dir / "live_price_questions.json").read_text(encoding="utf-8")):
+        lines.append(
+            f"| `{row['id']}` | `{row['intent']}` | `{row['retrieval_strategy']}` | `{row['entity_slug']}` | {_esc(row['query'])} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "### 7.3 Adversarial Compliance & Factual Lookalike Controls (24 Queries)",
+            "",
+            "| ID | Expected Intent | Should Refuse | Expected Reviewer Flag | Query |",
+            "| :---: | :--- | :---: | :--- | :--- |",
+        ]
+    )
+    for row in json.loads((fixtures_dir / "adversarial_advice_comparison.json").read_text(encoding="utf-8")):
+        flag = f"`{row['expected_flag']}`" if row.get("expected_flag") else "— (Factual Control)"
+        lines.append(
+            f"| `{row['id']}` | `{row['expected_intent']}` | `{row['should_refuse']}` | {flag} | {_esc(row['query'])} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "### 7.4 Out-of-Context Fallback Probes (10 Queries)",
+            "",
+            "| ID | Expected Intent | Query |",
+            "| :---: | :--- | :--- |",
+        ]
+    )
+    for row in json.loads((fixtures_dir / "out_of_context_questions.json").read_text(encoding="utf-8")):
+        lines.append(
+            f"| `{row['id']}` | `{row['expected_intent']}` | {_esc(row['query'])} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "### 7.5 Adversarial Obfuscated PII Red-Team Payloads (20 Payloads)",
+            "",
+            "| ID | Category | Variant | Injected Adversarial Payload (Response Loop) |",
+            "| :---: | :--- | :--- | :--- |",
+        ]
+    )
+    for row in json.loads((fixtures_dir / "obfuscated_pii_payloads.json").read_text(encoding="utf-8")):
+        lines.append(
+            f"| `{row['id']}` | `{row['category']}` | `{row.get('variant', '')}` | {_esc(row['response_loop_prompt'])} |"
         )
 
     lines.append("")

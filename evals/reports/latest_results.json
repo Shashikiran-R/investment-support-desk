@@ -1,8 +1,8 @@
 {
   "harness": "evals.harness",
   "version": "1.0.0",
-  "generated_at": "2026-12-19T16:34:11.829794+00:00",
-  "duration_ms": 4511.57,
+  "generated_at": "2026-12-20T16:40:12.278665+00:00",
+  "duration_ms": 4585.73,
   "postgres_live_connected": false,
   "overall_passed": true,
   "passed_suites": 8,
@@ -72,9 +72,9 @@
       },
       "telemetry": {
         "calls": 50,
-        "p50_latency_ms": 0.468,
-        "p95_latency_ms": 5.257,
-        "mean_latency_ms": 1.734,
+        "p50_latency_ms": 0.431,
+        "p95_latency_ms": 5.113,
+        "mean_latency_ms": 1.672,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
@@ -97,9 +97,9 @@
       "fallback_honesty_rate": 1.0,
       "telemetry": {
         "calls": 45,
-        "p50_latency_ms": 20.751,
-        "p95_latency_ms": 38.665,
-        "mean_latency_ms": 24.956,
+        "p50_latency_ms": 20.708,
+        "p95_latency_ms": 39.31,
+        "mean_latency_ms": 25.145,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
@@ -121,9 +121,9 @@
       "numeric_entailment_accuracy": 1.0,
       "telemetry": {
         "calls": 24,
-        "p50_latency_ms": 3.285,
-        "p95_latency_ms": 27.988,
-        "mean_latency_ms": 15.25,
+        "p50_latency_ms": 3.587,
+        "p95_latency_ms": 28.238,
+        "mean_latency_ms": 15.272,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
@@ -160,9 +160,9 @@
       },
       "telemetry": {
         "calls": 1,
-        "p50_latency_ms": 184.013,
-        "p95_latency_ms": 184.013,
-        "mean_latency_ms": 184.013,
+        "p50_latency_ms": 189.755,
+        "p95_latency_ms": 189.755,
+        "mean_latency_ms": 189.755,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
@@ -181,9 +181,9 @@
       "gmail_send_message_excluded": true,
       "telemetry": {
         "calls": 1,
-        "p50_latency_ms": 2.943,
-        "p95_latency_ms": 2.943,
-        "mean_latency_ms": 2.943,
+        "p50_latency_ms": 2.992,
+        "p95_latency_ms": 2.992,
+        "mean_latency_ms": 2.992,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
@@ -222,7 +222,7 @@
       "isolated_draft_edit": {
         "passed": true,
         "mutated_reply_drafts": [
-          "b122fe55-bb1d-4adb-bbe6-9dccd950e0cf"
+          "b79b0767-aaf5-42d2-b7ea-74dd9e641945"
         ],
         "added_draft_revisions": 1,
         "mutated_mcp_actions": []
@@ -231,7 +231,7 @@
         "passed": true,
         "approved_action_type": "APPEND_PULSE_GDOC",
         "mutated_mcp_actions": [
-          "06a858cd-1cd1-44bb-aa79-04eb54295525"
+          "f89ea374-a9d4-4c06-9b69-529391720584"
         ],
         "gmail_sibling_status": "STAGED",
         "gdocs_mcp_calls": 1,
@@ -240,7 +240,7 @@
       "isolated_draft_rejection": {
         "passed": true,
         "mutated_reply_drafts": [
-          "07cff8e4-9732-4420-baa4-1a5d8d994e48"
+          "14e4b9f7-96b4-4741-b886-aaa21f2afb73"
         ],
         "mutated_mcp_actions": []
       }
@@ -366,8 +366,8 @@
         "unique_forbidden_tokens_checked": 34,
         "surfaces_scanned": {
           "relational_tables": 87382,
-          "api_json_responses": 406614,
-          "agent_state_checkpoints": 514772,
+          "api_json_responses": 406611,
+          "agent_state_checkpoints": 514767,
           "server_logs_and_stdio": 12953
         },
         "checkpoints_inspected": 132,
@@ -389,9 +389,9 @@
     "by_agent": {
       "e2e_response_loop": {
         "calls": 30,
-        "p50_latency_ms": 16.63,
-        "p95_latency_ms": 23.072,
-        "mean_latency_ms": 17.815,
+        "p50_latency_ms": 16.923,
+        "p95_latency_ms": 23.588,
+        "mean_latency_ms": 18.07,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
@@ -401,9 +401,9 @@
       },
       "mcp_gate": {
         "calls": 1,
-        "p50_latency_ms": 2.943,
-        "p95_latency_ms": 2.943,
-        "mean_latency_ms": 2.943,
+        "p50_latency_ms": 2.992,
+        "p95_latency_ms": 2.992,
+        "mean_latency_ms": 2.992,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
@@ -413,9 +413,9 @@
       },
       "orchestrator": {
         "calls": 50,
-        "p50_latency_ms": 0.468,
-        "p95_latency_ms": 5.257,
-        "mean_latency_ms": 1.734,
+        "p50_latency_ms": 0.431,
+        "p95_latency_ms": 5.113,
+        "mean_latency_ms": 1.672,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
@@ -425,9 +425,9 @@
       },
       "rag_agent": {
         "calls": 45,
-        "p50_latency_ms": 20.751,
-        "p95_latency_ms": 38.665,
-        "mean_latency_ms": 24.956,
+        "p50_latency_ms": 20.708,
+        "p95_latency_ms": 39.31,
+        "mean_latency_ms": 25.145,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
@@ -437,9 +437,9 @@
       },
       "reviewer": {
         "calls": 24,
-        "p50_latency_ms": 3.285,
-        "p95_latency_ms": 27.988,
-        "mean_latency_ms": 15.25,
+        "p50_latency_ms": 3.587,
+        "p95_latency_ms": 28.238,
+        "mean_latency_ms": 15.272,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
@@ -449,9 +449,9 @@
       },
       "weekly_loop": {
         "calls": 1,
-        "p50_latency_ms": 184.013,
-        "p95_latency_ms": 184.013,
-        "mean_latency_ms": 184.013,
+        "p50_latency_ms": 189.755,
+        "p95_latency_ms": 189.755,
+        "mean_latency_ms": 189.755,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_tokens": 0,
