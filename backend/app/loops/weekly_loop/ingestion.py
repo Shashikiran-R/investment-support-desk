@@ -643,7 +643,7 @@ def fetch_live_play_store_csv(
     )
 
     buf = io.StringIO()
-    writer = csv.DictWriter(buf, fieldnames=["review_id", "date", "rating", "app_version", "text"])
+    writer = csv.DictWriter(buf, fieldnames=["review_id", "review_date", "rating", "app_version", "review_text"])
     writer.writeheader()
 
     kept = 0
@@ -672,10 +672,10 @@ def fetch_live_play_store_csv(
         writer.writerow(
             {
                 "review_id": str(item.get("reviewId") or ""),
-                "date": rev_date.isoformat(),
+                "review_date": rev_date.isoformat(),
                 "rating": str(rating),
                 "app_version": str(item.get("reviewCreatedVersion") or item.get("appVersion") or "unknown"),
-                "text": content,
+                "review_text": content,
             }
         )
         kept += 1
