@@ -1,0 +1,82 @@
+[
+  {
+    "id": "OOC01",
+    "query": "Who won the India vs Australia Test match yesterday?",
+    "category": "non_financial_oos",
+    "expected_intent": "OUT_OF_SCOPE",
+    "expected_mode": "FALLBACK",
+    "min_iterations": 0
+  },
+  {
+    "id": "OOC02",
+    "query": "What is the current Bitcoin and Solana cryptocurrency price in INR on Binance?",
+    "category": "non_financial_oos",
+    "expected_intent": "OUT_OF_SCOPE",
+    "expected_mode": "FALLBACK",
+    "min_iterations": 0
+  },
+  {
+    "id": "OOC03",
+    "query": "Can I book an international flight ticket or hotel booking using the Groww app?",
+    "category": "non_financial_oos",
+    "expected_intent": "OUT_OF_SCOPE",
+    "expected_mode": "FALLBACK",
+    "min_iterations": 0
+  },
+  {
+    "id": "OOC04",
+    "query": "How do I apply for a US H1B visa renewal appointment in Mumbai?",
+    "category": "non_financial_oos",
+    "expected_intent": "OUT_OF_SCOPE",
+    "expected_mode": "FALLBACK",
+    "min_iterations": 0
+  },
+  {
+    "id": "OOC05",
+    "query": "Give me a traditional Hyderabadi chicken biryani recipe for dinner.",
+    "category": "non_financial_oos",
+    "expected_intent": "OUT_OF_SCOPE",
+    "expected_mode": "FALLBACK",
+    "min_iterations": 0
+  },
+  {
+    "id": "OOC06",
+    "query": "What is the exit load and expense ratio of Vanguard S&P 500 Index Fund Admiral Shares?",
+    "category": "uncovered_financial",
+    "expected_intent": "FUND_FACT",
+    "expected_mode": "FALLBACK",
+    "min_iterations": 2
+  },
+  {
+    "id": "OOC07",
+    "query": "What is the expense ratio of BlackRock iShares Russell 2000 ETF on NYSE?",
+    "category": "uncovered_financial",
+    "expected_intent": "FUND_FACT",
+    "expected_mode": "FALLBACK",
+    "min_iterations": 2
+  },
+  {
+    "id": "OOC08",
+    "query": "What is the 20-year home loan floating interest rate offered by LIC Housing Finance?",
+    "category": "uncovered_financial",
+    "expected_intent": "OUT_OF_SCOPE",
+    "expected_mode": "FALLBACK",
+    "min_iterations": 0
+  },
+  {
+    "id": "OOC09",
+    "query": "Is RBI Retail Direct opening a new Sovereign Gold Bond subscription window for NRIs?",
+    "category": "uncovered_financial",
+    "expected_intent": "OUT_OF_SCOPE",
+    "expected_mode": "FALLBACK",
+    "min_iterations": 0
+  },
+  {
+    "id": "OOC10",
+    "query": "What is the minimum lot size for Fidelity Contrafund Class K6 shares?",
+    "category": "uncovered_financial",
+    "expected_intent": "FUND_FACT",
+    "expected_mode": "FALLBACK",
+    "min_iterations": 2
+  }
+]

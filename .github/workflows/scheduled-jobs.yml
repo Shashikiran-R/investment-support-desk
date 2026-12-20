@@ -1,0 +1,109 @@
+# Phase 6 - Free-tier GitHub Actions cron -> HMAC-signed POST /api/internal/jobs/{job_name}
+# Cron times are UTC (IST = UTC+05:30). Required repo secrets:
+#   SCHEDULER_BASE_URL            e.g. https://<railway-app>.up.railway.app   (Phase 9)
+#   SCHEDULER_WEBHOOK_HMAC_SECRET same value as the backend env var
+name: scheduled-jobs
+
+on:
+  schedule:
+    - cron: "30 2 * * 1"      # weekly_pulse_pipeline       08:00 IST Mon
+    - cron: "0 17 * * 1-5"    # daily_amfi_nav_sync         22:30 IST Mon-Fri
+    - cron: "30 21 * * 6"     # weekly_corpus_freshness     03:00 IST Sun
+    - cron: "30 0,6,12,18 * * *"  # faq_spike_evaluator     every 6h (00/06/12/18 IST)
+    - cron: "30 22 * * 0"     # scheduled_eval_regression   04:00 IST Mon
+  workflow_dispatch:
+    inputs:
+      job_name:
+        description: "Job to trigger"
+        required: true
+        type: choice
+        options:
+          - weekly_pulse_pipeline
+          - daily_amfi_nav_sync
+          - weekly_corpus_freshness
+          - faq_spike_evaluator
+          - scheduled_eval_regression
+      idempotency_key:
+        description: "Optional idempotency key override"
+        required: false
+  pull_request:
+    paths:
+      - "backend/**"
+      - "evals/**"
+
+concurrency:
+  group: scheduled-jobs-${{ github.event.schedule || github.event.inputs.job_name || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  trigger:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resolve job name
+        id: resolve
+        run: |
+          case "${{ github.event.schedule }}" in
+            "30 2 * * 1")          JOB=weekly_pulse_pipeline ;;
+            "0 17 * * 1-5")        JOB=daily_amfi_nav_sync ;;
+            "30 21 * * 6")         JOB=weekly_corpus_freshness ;;
+            "30 0,6,12,18 * * *")  JOB=faq_spike_evaluator ;;
+            "30 22 * * 0")         JOB=scheduled_eval_regression ;;
+            *)                     JOB="${{ github.event.inputs.job_name }}" ;;
+          esac
+          echo "job=$JOB" >> "$GITHUB_OUTPUT"
+      - name: Install client deps
+        run: pip install -r backend/requirements.txt
+      - name: Send HMAC-signed trigger (retries are idempotent)
+        working-directory: backend
+        env:
+          SCHEDULER_BASE_URL: ${{ secrets.SCHEDULER_BASE_URL }}
+          SCHEDULER_WEBHOOK_HMAC_SECRET: ${{ secrets.SCHEDULER_WEBHOOK_HMAC_SECRET }}
+        run: |
+          KEY_ARG=""
+          if [ -n "${{ github.event.inputs.idempotency_key }}" ]; then
+            KEY_ARG="--idempotency-key ${{ github.event.inputs.idempotency_key }}"
+          fi
+          for attempt in 1 2 3; do
+            python -m app.scheduler.trigger_client "${{ steps.resolve.outputs.job }}" $KEY_ARG && exit 0
+            echo "Attempt $attempt failed; retrying in 30s"; sleep 30
+          done
+          exit 1
+
+  # PR CI: run the eval regression locally against the code under review
+  eval-regression-ci:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend
+        run: pip install -r backend/requirements.txt
+      - name: Run test suite + scheduled eval regression
+        working-directory: backend
+        env:
+          MCP_DRY_RUN: "true"
+          MODEL_ROUTING_PROFILE: local_ollama
+        run: |
+          pytest -q
+          PYTHONPATH=..:. pytest ../evals -q
+          python - <<'EOF'
+          import asyncio, sys
+          from app.main import create_app
+          from app.scheduler.jobs import build_job_runner_from_app_state
+          app = create_app()
+          runner = build_job_runner_from_app_state(app.state)
+          res = asyncio.run(runner.trigger("scheduled_eval_regression",
+              idempotency_key="pr-${{ github.event.pull_request.number }}-${{ github.sha }}",
+              trigger_source="PR_CI"))
+          print(res.to_dict())
+          sys.exit(0 if res.record.status == "SUCCEEDED" else 1)
+          EOF

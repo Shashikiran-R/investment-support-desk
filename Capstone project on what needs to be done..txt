@@ -1,0 +1,63 @@
+﻿Marking Scheme 
+
+
+Intent & UX                                 --- 20 
+MCP & System Design           --- 20
+Grounding & RAG                   --- 20
+AI Evaluations                         --- 20 
+Automation                              --- 10 
+Code & Deploy                        --- 10
+Final Score                             –- 100 
+
+
+
+
+
+
+Data from different websites and transform the data.
+3 to 4 agents or tools should be present at a minimum
+30 different mutual funds and 30 different stocks is good enough
+Groww troubleshooting issues in reddit and stackoverflow - good to have but not necessary
+Which architecture do we want for the agentic system? Think through it better.
+
+
+At the end the agent should be able to answer the questions that will be asked, if suppose it doesn’t have context that is fine but it should also mention that it does not have context of it and tells what it supports and show 3 to 4 categories of data.
+
+
+Better to do a research.md with the best and most efficient way possible to minimise the token utilization and reduce the latency as much as possible, where we mention what classification is best here
+
+
+Make a note that the code should be modular, such that if there is any new loop later then it should be easier to be added, so should we have a orchestration agent or should it be different components?
+
+
+The weekly loop - 
+The response loop - Agentic RAG is a must to be done. 
+* If suppose the user asks a price of a particular price of a mutual fund then scrape the real time data and then answer it.
+* If suppose the user is asking about some issue then real time data is not required. - Chunking or rag can be done here.
+ 
+How can we build a harness for this agentic system?
+
+
+How will the UI LOOK?
+One screen will be Weekly pulse view and one screen will be a user chat screen, apart from this think about what other things you want to add from a product management perspective that will help the customer.
+
+
+
+
+Evaluation report needs to be created and pushed to github and give a link to that file or can be uploaded to the drive and given the access to it as well - This is one of the files that needs to be submitted. Evaluation reports needs to be given for every agent properly - example the weekly loop agent, response loop agent and so forth.
+
+
+
+
+* Intent and UX - 20 marks (Think of different designs or how certain things might improve the quality of life for the user when using it, more functionalites, like adding a login to a zerodha account and it can give the user an analysis of how his/her portfolio is doing)
+* MCP & System design - 20 marks (We can make use of some mcp here, look at the data and refine the system design the one direct reply from AI won’t be correct here)
+* Automations - Scheduler for different things and how it can be integrated. Think of different scheduler here.
+* 
+
+
+
+
+
+API’s
+Ollama free models can be used here.
+Claude API’s if we have claude subscriptions.

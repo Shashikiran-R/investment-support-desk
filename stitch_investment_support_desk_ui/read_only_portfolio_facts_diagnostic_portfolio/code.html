@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Read-Only Portfolio Facts Diagnostic — Investment Support Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#0b1326",
+            "surface-dim": "#0b1326",
+            "secondary-container": "#00a2e6",
+            "secondary": "#89ceff",
+            "surface-bright": "#31394d",
+            "inverse-primary": "#006c49",
+            "on-background": "#dae2fd",
+            "tertiary-fixed": "#e9ddff",
+            "primary-container": "#10b981",
+            "on-secondary-container": "#00344e",
+            "primary-fixed-dim": "#4edea3",
+            "outline": "#86948a",
+            "on-primary": "#003824",
+            "surface-container-highest": "#2d3449",
+            "surface-tint": "#4edea3",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary": "#3c0091",
+            "secondary-fixed": "#c9e6ff",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#060e20",
+            "on-primary-container": "#00422b",
+            "on-secondary": "#00344d",
+            "on-primary-fixed": "#002113",
+            "inverse-surface": "#dae2fd",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-high": "#222a3d",
+            "tertiary-container": "#b090ff",
+            "on-surface-variant": "#bbcabf",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed-variant": "#004c6e",
+            "surface": "#0b1326",
+            "secondary-fixed-dim": "#89ceff",
+            "outline-variant": "#3c4a42",
+            "on-surface": "#dae2fd",
+            "tertiary-fixed-dim": "#d0bcff",
+            "on-tertiary-fixed": "#23005c",
+            "tertiary": "#d0bcff",
+            "primary": "#4edea3",
+            "surface-container-low": "#131b2e",
+            "inverse-on-surface": "#283044",
+            "surface-container": "#171f33",
+            "surface-variant": "#2d3449",
+            "on-secondary-fixed": "#001e2f",
+            "error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#5516be",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["IBM Plex Sans"],
+            "headline-lg": ["Geist"],
+            "body-sm": ["IBM Plex Sans"],
+            "mono-md": ["JetBrains Mono"],
+            "label-sm": ["Geist"],
+            "mono-sm": ["JetBrains Mono"],
+            "body-md": ["IBM Plex Sans"],
+            "title-md": ["Geist"],
+            "headline-md": ["Geist"],
+            "headline-sm": ["Geist"],
+            "label-md": ["Geist"]
+          },
+          "fontSize": {
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "mono-md": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-md": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary/20 selection:text-primary">
+<!-- Persistent Left SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between p-4 z-40 border-r border-outline-variant dark:border-outline-variant bg-surface-container-low dark:bg-surface-container-low">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-1">
+<div aria-label="Emerald G icon badge" class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="font-title-md text-title-md text-on-primary-container font-bold">G</span>
+</div>
+<div class="min-w-0">
+<div class="text-title-md font-title-md text-on-surface dark:text-on-surface truncate">Investment Support Desk</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant truncate">Groww Dual-Loop Agentic RAG</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-2.5 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="text-label-md font-label-md">Investor Chat</span>
+</a>
+<a aria-current="page" class="flex items-center justify-between py-2 pr-2.5 rounded-r-lg text-primary dark:text-primary font-label-md border-l-2 border-primary dark:border-primary pl-3 bg-surface-container-high/50 hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-98 transition-all duration-150" href="/portfolio">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined" data-icon="pie_chart" data-weight="fill" style="font-variation-settings: 'FILL' 1;">pie_chart</span>
+<span class="text-label-md font-label-md">Portfolio Facts</span>
+</span>
+<span class="px-1.5 py-0.5 rounded bg-primary/10 border border-primary/25 text-primary font-label-sm text-label-sm">Opt-In</span>
+</a>
+<a class="flex items-center gap-2.5 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inbox">inbox</span>
+<span class="text-label-md font-label-md">Support Queue</span>
+</a>
+<a class="flex items-center gap-2.5 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-md font-label-md">Weekly Pulse</span>
+</a>
+<a class="flex items-center gap-2.5 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="text-label-md font-label-md">Approval Gate (MCP)</span>
+</a>
+<a class="flex items-center gap-2.5 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-label-md font-label-md">Official Sources</span>
+</a>
+<a class="flex items-center gap-2.5 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-label-md font-label-md">Canonical Explainers</span>
+</a>
+</nav>
+</div>
+<!-- Footer Runtime Tab -->
+<div class="pt-3 border-t border-outline-variant">
+<a class="flex items-center justify-between py-2 px-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined" data-icon="dns">dns</span>
+<span class="text-label-md font-label-md">FastAPI Runtime</span>
+</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen p-space-xl">
+<div class="max-w-6xl mx-auto flex flex-col gap-space-lg">
+<!-- 1. PageHeader -->
+<header class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-primary tracking-wider">OPT-IN DIAGNOSTIC</span>
+<h1 class="font-headline-md text-headline-md text-on-surface">Read-Only Portfolio Facts Diagnostic</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Inspect holdings against official AMC/NSE/BSE facts without storing credentials</p>
+</header>
+<!-- 2. Prominent Amber Disclaimer Banner -->
+<div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-error-container/15 border border-error/30 text-error">
+<span class="material-symbols-outlined shrink-0" data-icon="gavel">gavel</span>
+<span class="font-label-md text-label-md">Facts-Only Diagnostic — Zero Data Stored — Not Investment Advice</span>
+</div>
+<!-- 3. Mode Toggle + Ephemeral Credentials -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md">
+<div aria-label="Portfolio Source Mode" class="flex flex-wrap items-center gap-2" role="tablist">
+<button aria-selected="true" class="px-3.5 py-2 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold transition-all duration-150 flex items-center gap-2" id="mode-sandbox-btn" role="tab" type="button">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+<span>Sandbox Demo Portfolio (Zero Credentials)</span>
+</button>
+<button aria-selected="false" class="px-3.5 py-2 rounded-lg font-label-md text-label-md bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 flex items-center gap-2" id="mode-kite-btn" role="tab" type="button">
+<span class="material-symbols-outlined" data-icon="key">key</span>
+<span>Ephemeral Zerodha Kite OAuth Token</span>
+</button>
+</div>
+<!-- Ephemeral Kite OAuth Inputs (hidden by default when Sandbox is selected) -->
+<div class="hidden grid grid-cols-1 md:grid-cols-2 gap-space-md pt-2 border-t border-outline-variant" id="kite-credentials-panel">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="kite-api-key">Kite API Key (Ephemeral)</label>
+<input autocomplete="off" class="h-9 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-mono-md text-mono-md placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/15 focus:outline-none" id="kite-api-key" placeholder="Enter Kite Connect API Key" type="password"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="kite-access-token">Kite OAuth Access Token (In-Memory Only)</label>
+<input autocomplete="off" class="h-9 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-mono-md text-mono-md placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/15 focus:outline-none" id="kite-access-token" placeholder="Enter Ephemeral Access Token" type="password"/>
+</div>
+</div>
+</section>
+<!-- 4. Live Amber PIIWarningBanner -->
+<div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-tertiary-container/10 border border-tertiary/30 text-tertiary" id="pii-warning-banner">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined shrink-0" data-icon="shield">shield</span>
+<div class="flex flex-col sm:flex-row sm:items-center sm:gap-2">
+<span class="font-label-md text-label-md">Pre-Flight Zero-PII Guard</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="pii-status-text">PAN, Folio, Demat IDs, and phone numbers are masked before any LLM or RAG call.</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low border border-tertiary/30 text-tertiary hover:bg-surface-container-high font-label-sm text-label-sm transition-all duration-150 shrink-0" id="scrub-identifiers-btn" type="button">
+          Scrub Identifiers
+        </button>
+</div>
+<!-- 5. Optional Question Input + "Compute Portfolio Facts" Emerald CTA -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-space-lg flex flex-col sm:flex-row items-stretch sm:items-end gap-space-md">
+<div class="flex-1 flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="diagnostic-question">Optional Factual Question (e.g., "Compare Direct Plan TER and Exit Load slabs")</label>
+<input class="h-9 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/15 focus:outline-none" id="diagnostic-question" placeholder="Ask a facts-only question about your holdings..." type="text"/>
+</div>
+<button class="h-9 px-4 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:bg-primary transition-all duration-150 flex items-center justify-center gap-2 shrink-0" id="compute-facts-btn" type="button">
+<span class="material-symbols-outlined" data-icon="calculate">calculate</span>
+<span>Compute Portfolio Facts</span>
+</button>
+</section>
+<!-- 6. Factual Diagnostic Output Cards (Read-Only Holdings Breakdown) -->
+<section aria-label="Factual Diagnostic Output Cards" class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<!-- Mutual Fund FactCard -->
+<article class="bg-surface-container border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-3">
+<div>
+<span class="px-2 py-0.5 rounded bg-primary/10 border border-primary/25 text-primary font-label-sm text-label-sm">Mutual Fund • Direct Growth</span>
+<h2 class="font-title-md text-title-md text-on-surface mt-2">Parag Parikh Flexi Cap Fund</h2>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">ISIN: INF879O01027</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-2 border-t border-outline-variant">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Direct Plan TER</span>
+<span class="font-mono-md text-mono-md text-on-surface tabular-nums">0.63%</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Exit Load Slab</span>
+<span class="font-mono-md text-mono-md text-on-surface tabular-nums">2% (&lt;365d) • 1% (365-730d)</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sector / Category</span>
+<span class="font-body-md text-body-md text-on-surface">Equity — Flexi Cap</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Market Cap Tier</span>
+<span class="font-body-md text-body-md text-on-surface">Multi-Cap (Large Tilt)</span>
+</div>
+</div>
+</div>
+<footer class="flex items-center justify-between pt-3 border-t border-outline-variant text-on-surface-variant">
+<a class="flex items-center gap-1.5 font-label-sm text-label-sm text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+<span>Official Source: PPFAS AMC SID</span>
+</a>
+<span class="font-mono-sm text-mono-sm tabular-nums">Last updated: 2025-05-12 09:15 IST</span>
+</footer>
+</article>
+<!-- NSE/BSE Equity FactCard -->
+<article class="bg-surface-container border border-outline-variant rounded-xl p-space-lg flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-3">
+<div>
+<span class="px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25 text-secondary font-label-sm text-label-sm">NSE / BSE Equity</span>
+<h2 class="font-title-md text-title-md text-on-surface mt-2">HDFC Bank Limited (HDFCBANK)</h2>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">ISIN: INE040A01034</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-2 border-t border-outline-variant">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Direct Plan TER</span>
+<span class="font-mono-md text-mono-md text-on-surface-variant tabular-nums">N/A (Listed Equity)</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Exit Load Slab</span>
+<span class="font-mono-md text-mono-md text-on-surface-variant tabular-nums">N/A (STT &amp; Exchange Fees)</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sector</span>
+<span class="font-body-md text-body-md text-on-surface">Financial Services — Banking</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Market Cap Tier</span>
+<span class="font-body-md text-body-md text-on-surface">Large Cap (NIFTY 50)</span>
+</div>
+</div>
+</div>
+<footer class="flex items-center justify-between pt-3 border-t border-outline-variant text-on-surface-variant">
+<a class="flex items-center gap-1.5 font-label-sm text-label-sm text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+<span>Official Source: NSE India</span>
+</a>
+<span class="font-mono-sm text-mono-sm tabular-nums">Last updated: 2025-05-12 09:15 IST</span>
+</footer>
+</article>
+</section>
+</div>
+</main>
+<script>
+    (function () {
+      const sandboxBtn = document.getElementById('mode-sandbox-btn');
+      const kiteBtn = document.getElementById('mode-kite-btn');
+      const kitePanel = document.getElementById('kite-credentials-panel');
+      const scrubBtn = document.getElementById('scrub-identifiers-btn');
+      const piiStatus = document.getElementById('pii-status-text');
+      const questionInput = document.getElementById('diagnostic-question');
+      const computeBtn = document.getElementById('compute-facts-btn');
+
+      function setMode(mode) {
+        const isSandbox = mode === 'sandbox';
+        sandboxBtn.setAttribute('aria-selected', String(isSandbox));
+        kiteBtn.setAttribute('aria-selected', String(!isSandbox));
+
+        if (isSandbox) {
+          sandboxBtn.className = 'px-3.5 py-2 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold transition-all duration-150 flex items-center gap-2';
+          kiteBtn.className = 'px-3.5 py-2 rounded-lg font-label-md text-label-md bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 flex items-center gap-2';
+          kitePanel.classList.add('hidden');
+        } else {
+          kiteBtn.className = 'px-3.5 py-2 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold transition-all duration-150 flex items-center gap-2';
+          sandboxBtn.className = 'px-3.5 py-2 rounded-lg font-label-md text-label-md bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150 flex items-center gap-2';
+          kitePanel.classList.remove('hidden');
+        }
+      }
+
+      sandboxBtn.addEventListener('click', () => setMode('sandbox'));
+      kiteBtn.addEventListener('click', () => setMode('kite'));
+
+      scrubBtn.addEventListener('click', () => {
+        const val = questionInput.value;
+        if (val) {
+          questionInput.value = val
+            .replace(/[A-Z]{5}[0-9]{4}[A-Z]/g, '[REDACTED_PAN]')
+            .replace(/\b\d{10,16}\b/g, '[REDACTED_ID]');
+        }
+        piiStatus.textContent = 'Zero-PII verified: identifiers scrubbed from prompt context.';
+      });
+
+      computeBtn.addEventListener('click', () => {
+        const label = computeBtn.querySelector('span:last-child');
+        label.textContent = 'Computing...';
+        computeBtn.disabled = true;
+        setTimeout(() => {
+          label.textContent = 'Compute Portfolio Facts';
+          computeBtn.disabled = false;
+        }, 400);
+      });
+    })();
+  </script>
+</body></html>

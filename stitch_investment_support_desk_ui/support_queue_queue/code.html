@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Support Queue — Investment Support Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#0b1326",
+            "surface-dim": "#0b1326",
+            "secondary-container": "#00a2e6",
+            "secondary": "#89ceff",
+            "surface-bright": "#31394d",
+            "inverse-primary": "#006c49",
+            "on-background": "#dae2fd",
+            "tertiary-fixed": "#e9ddff",
+            "primary-container": "#10b981",
+            "on-secondary-container": "#00344e",
+            "primary-fixed-dim": "#4edea3",
+            "outline": "#86948a",
+            "on-primary": "#003824",
+            "surface-container-highest": "#2d3449",
+            "surface-tint": "#4edea3",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary": "#3c0091",
+            "secondary-fixed": "#c9e6ff",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#060e20",
+            "on-primary-container": "#00422b",
+            "on-secondary": "#00344d",
+            "on-primary-fixed": "#002113",
+            "inverse-surface": "#dae2fd",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-high": "#222a3d",
+            "tertiary-container": "#b090ff",
+            "on-surface-variant": "#bbcabf",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed-variant": "#004c6e",
+            "surface": "#0b1326",
+            "secondary-fixed-dim": "#89ceff",
+            "outline-variant": "#3c4a42",
+            "on-surface": "#dae2fd",
+            "tertiary-fixed-dim": "#d0bcff",
+            "on-tertiary-fixed": "#23005c",
+            "tertiary": "#d0bcff",
+            "primary": "#4edea3",
+            "surface-container-low": "#131b2e",
+            "inverse-on-surface": "#283044",
+            "surface-container": "#171f33",
+            "surface-variant": "#2d3449",
+            "on-secondary-fixed": "#001e2f",
+            "error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#5516be",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-lg": [
+              "IBM Plex Sans"
+            ],
+            "headline-lg": [
+              "Geist"
+            ],
+            "body-sm": [
+              "IBM Plex Sans"
+            ],
+            "mono-md": [
+              "JetBrains Mono"
+            ],
+            "label-sm": [
+              "Geist"
+            ],
+            "mono-sm": [
+              "JetBrains Mono"
+            ],
+            "body-md": [
+              "IBM Plex Sans"
+            ],
+            "title-md": [
+              "Geist"
+            ],
+            "headline-md": [
+              "Geist"
+            ],
+            "headline-sm": [
+              "Geist"
+            ],
+            "label-md": [
+              "Geist"
+            ]
+          },
+          "fontSize": {
+            "body-lg": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "mono-md": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "mono-sm": [
+              "11px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "13px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "15px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { font-size: 18px; line-height: 1; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2d3449; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3c4a42; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container/30 selection:text-primary">
+<!-- Persistent Left SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between p-4 z-40 docked full-height border-r border-outline-variant dark:border-outline-variant bg-surface-container-low dark:bg-surface-container-low">
+<div class="flex flex-col gap-6">
+<!-- Header Brand -->
+<div class="flex items-center gap-3 px-1">
+<div aria-label="Emerald G icon badge" class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center shrink-0">
+<span class="font-title-md text-title-md text-on-primary-container font-bold">G</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-title-md font-title-md text-on-surface dark:text-on-surface truncate">Investment Support Desk</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant truncate">Groww Dual-Loop Agentic RAG</span>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="text-label-md font-label-md">Investor Chat</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="pie_chart">pie_chart</span>
+<span class="text-label-md font-label-md">Portfolio Facts</span>
+</a>
+<a aria-current="page" class="flex items-center justify-between py-2 pr-3 rounded-r-lg text-primary dark:text-primary font-label-md border-l-2 border-primary dark:border-primary pl-3 bg-surface-container hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-98 transition-all duration-150" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="inbox">inbox</span>
+<span class="text-label-md font-label-md">Support Queue</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-primary-container/15 border border-primary/25 text-primary font-mono-sm text-mono-sm tabular-nums" id="nav-pending-badge">12</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-md font-label-md">Weekly Pulse</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="text-label-md font-label-md">Approval Gate (MCP)</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-label-md font-label-md">Official Sources</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-label-md font-label-md">Canonical Explainers</span>
+</a>
+</nav>
+</div>
+<!-- Footer Runtime Status -->
+<div class="pt-3 border-t border-outline-variant">
+<a class="flex items-center justify-between py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="dns">dns</span>
+<span class="text-label-md font-label-md">FastAPI Runtime</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col p-space-lg gap-space-lg max-w-[1600px]">
+<!-- 1. PageHeader -->
+<header class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-primary tracking-wider">SUPPORT &amp; GROWTH DESK</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Support Queue</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Review, edit, and approve agentic RAG drafts before publishing</p>
+</header>
+<!-- 2. 7 Preset Filter Tabs -->
+<div aria-label="Queue Filters" class="flex items-center gap-1.5 border-b border-outline-variant pb-2 overflow-x-auto" role="tablist">
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high text-primary border border-primary/30 transition-colors whitespace-nowrap" data-filter="Pending" type="button">Pending</button>
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface border border-transparent transition-colors whitespace-nowrap" data-filter="Flagged" type="button">Flagged</button>
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface border border-transparent transition-colors whitespace-nowrap" data-filter="Canonical Reuse" type="button">Canonical Reuse</button>
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface border border-transparent transition-colors whitespace-nowrap" data-filter="Live Fetch" type="button">Live Fetch</button>
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface border border-transparent transition-colors whitespace-nowrap" data-filter="Approved" type="button">Approved</button>
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface border border-transparent transition-colors whitespace-nowrap" data-filter="Rejected" type="button">Rejected</button>
+<button class="filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface border border-transparent transition-colors whitespace-nowrap" data-filter="All Items" type="button">All Items</button>
+</div>
+<!-- 3. Master-Detail 2-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter flex-1 min-h-0">
+<!-- Left Column: Scrollable Queue Item List -->
+<section aria-label="Queue Item List" class="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded-xl flex flex-col overflow-hidden max-h-[calc(100vh-210px)]">
+<div class="flex-1 overflow-y-auto divide-y divide-outline-variant" id="queue-list">
+<!-- Populated by JS -->
+</div>
+</section>
+<!-- Right Column: Selected Draft Detail Panel -->
+<section aria-label="Draft Detail Panel" class="lg:col-span-7 bg-surface-container-low border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md max-h-[calc(100vh-210px)] overflow-y-auto">
+<!-- Selected Query Header & Reviewer Compliance Flags -->
+<div class="flex flex-col gap-2 pb-3 border-b border-outline-variant">
+<div class="flex items-start justify-between gap-3">
+<h2 class="font-title-md text-title-md text-on-surface" id="detail-title">SEBI T+1 settlement cycle for equity mutual fund redemptions</h2>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant tabular-nums shrink-0" id="detail-id">Q-8492</span>
+</div>
+<div class="flex flex-wrap items-center gap-2" id="detail-flags">
+<!-- Compliance flags -->
+</div>
+</div>
+<!-- Editable <=3-sentence textarea with live sentence counter -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="draft-textarea">Agentic Draft Response (Max 3 Sentences)</label>
+<span class="font-mono-sm text-mono-sm text-primary tabular-nums" id="sentence-counter">2 / 3 sentences</span>
+</div>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary/30 outline-none resize-none transition-colors" id="draft-textarea" rows="4"></textarea>
+</div>
+<!-- Citation URL Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="citation-url">Canonical Citation URL</label>
+<input class="w-full h-9 bg-surface-container-lowest border border-outline-variant rounded-lg px-3 font-mono-md text-mono-md text-secondary focus:border-primary focus:ring-1 focus:ring-primary/30 outline-none transition-colors" id="citation-url" type="url" value="https://www.sebi.gov.in/legal/circulars/nov-2023/t-plus-1-settlement-equity-mf_78912.html"/>
+</div>
+<!-- Amber PIIWarningBanner -->
+<div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-tertiary/10 border border-tertiary/25" id="pii-banner">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-tertiary shrink-0" data-icon="shield_person">shield_person</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-tertiary">Pre-Flight Zero-PII Guard</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate" id="pii-status-text">Detected 1 potential investor identifier (PAN/Folio pattern) in draft.</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors shrink-0" id="scrub-pii-btn" type="button">Scrub Identifiers</button>
+</div>
+<!-- DiffPreview: monospace line-by-line diff block -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface">Live Edit Diff Preview</span>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-mono-md text-mono-md flex flex-col gap-1 overflow-x-auto" id="diff-preview">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Locked Last updated footer + Isolated Save, Approve, Reject buttons -->
+<div class="mt-auto pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="lock">lock</span>
+<span class="font-mono-sm text-mono-sm tabular-nums" id="last-updated">Last updated: 2025-02-24 14:32:10 UTC</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors" id="btn-save" type="button">Save</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-error-container/30 border border-error/30 font-label-md text-label-md text-error hover:bg-error-container/50 transition-colors" id="btn-reject" type="button">Reject</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-primary-container font-label-md text-label-md text-on-primary-container font-semibold hover:opacity-90 transition-opacity" id="btn-approve" type="button">Approve</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+    const queueData = [
+      {
+        id: "Q-8492",
+        title: "SEBI T+1 settlement cycle for equity mutual fund redemptions",
+        status: "Pending",
+        sentences: 2,
+        timestamp: "2m ago",
+        flags: ["Zero-PII Check", "Citation Verified"],
+        originalDraft: "Equity mutual fund redemptions requested before the 3:00 PM cut-off are processed at that day's closing NAV and settled on a T+2 basis. Investor PAN ABCDE1234F has been verified for instant payout.",
+        currentDraft: "Equity mutual fund redemptions requested before the 3:00 PM cut-off are processed at that day's closing NAV and settled on a T+1 business day basis. Payouts are credited directly to your registered primary bank account.",
+        citation: "https://www.sebi.gov.in/legal/circulars/nov-2023/t-plus-1-settlement-equity-mf_78912.html",
+        lastUpdated: "2025-02-24 14:32:10 UTC"
+      },
+      {
+        id: "Q-8491",
+        title: "ELSS lock-in period calculation for SIP installments",
+        status: "Flagged",
+        sentences: 3,
+        timestamp: "11m ago",
+        flags: ["Compliance Review", "Tax Rule 80C"],
+        originalDraft: "Each SIP installment in an ELSS fund is treated as a separate investment with its own 3-year lock-in period. You can redeem units only after 36 months from each respective allotment date.",
+        currentDraft: "Each SIP installment in an ELSS fund is treated as a separate investment with its own 3-year lock-in period. Units allotted on a specific date become eligible for redemption exactly 36 months later. Premature withdrawal is not permitted under Section 80C.",
+        citation: "https://groww.in/p/elss-mutual-funds/lock-in-rules",
+        lastUpdated: "2025-02-24 14:21:04 UTC"
+      },
+      {
+        id: "Q-8489",
+        title: "STT and stamp duty charges on ETF delivery trades",
+        status: "Canonical Reuse",
+        sentences: 2,
+        timestamp: "24m ago",
+        flags: ["Canonical Match 98%", "Zero-PII Check"],
+        originalDraft: "Exchange Traded Funds (ETFs) attract 0.001% STT on sell-side equity delivery and 0.015% stamp duty on buy orders. These statutory levies are itemized in your daily contract note.",
+        currentDraft: "Exchange Traded Funds (ETFs) attract 0.001% STT on sell-side equity delivery and 0.015% stamp duty on buy orders. These statutory levies are itemized in your daily contract note.",
+        citation: "https://www.nseindia.com/products-services/etfs-statutory-charges",
+        lastUpdated: "2025-02-24 14:08:45 UTC"
+      },
+      {
+        id: "Q-8485",
+        title: "Nifty 500 index constituent rebalancing schedule Q1",
+        status: "Live Fetch",
+        sentences: 2,
+        timestamp: "41m ago",
+        flags: ["Live NSE Fetch", "Freshness < 1h"],
+        originalDraft: "NSE Indices conducts semi-annual rebalancing of the Nifty 500 in March and September. Changes take effect on the last trading day of the respective month.",
+        currentDraft: "NSE Indices conducts semi-annual rebalancing of the Nifty 500 in March and September based on 6-month average free-float market cap. Changes take effect on the last trading day of the respective month.",
+        citation: "https://www.niftyindices.com/indices/equity/broad-based-indices/nifty-500",
+        lastUpdated: "2025-02-24 13:51:19 UTC"
+      },
+      {
+        id: "Q-8480",
+        title: "Nominee addition deadline for existing demat accounts",
+        status: "Approved",
+        sentences: 2,
+        timestamp: "1h ago",
+        flags: ["Approved by Ops", "Zero-PII Check"],
+        originalDraft: "SEBI mandates nomination or opt-out declaration for all active demat accounts. You can update nominee details digitally via e-Sign in under two minutes.",
+        currentDraft: "SEBI mandates nomination or opt-out declaration for all active demat accounts. You can update nominee details digitally via e-Sign in under two minutes.",
+        citation: "https://www.sebi.gov.in/legal/circulars/demat-nomination-extension",
+        lastUpdated: "2025-02-24 13:12:00 UTC"
+      },
+      {
+        id: "Q-8474",
+        title: "Margin pledge haircut percentage for sovereign gold bonds",
+        status: "Rejected",
+        sentences: 3,
+        timestamp: "2h ago",
+        flags: ["Outdated Haircut", "Rejected"],
+        originalDraft: "Sovereign Gold Bonds carry a standard 10% haircut when pledged for F&O margin. Collateral value updates every morning.",
+        currentDraft: "Sovereign Gold Bonds carry a standard 10% haircut when pledged for F&O margin. Collateral value updates every morning.",
+        citation: "https://www.clearingcorp.in/collateral-haircut-schedule",
+        lastUpdated: "2025-02-24 12:15:33 UTC"
+      }
+    ];
+
+    let activeFilter = "Pending";
+    let selectedId = "Q-8492";
+
+    const statusBadgeClasses = {
+      "Pending": "bg-tertiary/10 border-tertiary/25 text-tertiary",
+      "Flagged": "bg-error-container/30 border-error/30 text-error",
+      "Canonical Reuse": "bg-tertiary-container/15 border-tertiary-container/30 text-tertiary-fixed-dim",
+      "Live Fetch": "bg-secondary-container/15 border-secondary/30 text-secondary",
+      "Approved": "bg-primary-container/15 border-primary/25 text-primary",
+      "Rejected": "bg-error-container/30 border-error/30 text-error"
+    };
+
+    function countSentences(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      const matches = cleaned.match(/[^.!?]+[.!?]+/g);
+      return matches ? matches.length : 1;
+    }
+
+    function renderQueueList() {
+      const listEl = document.getElementById("queue-list");
+      const filtered = activeFilter === "All Items"
+        ? queueData
+        : queueData.filter(item => item.status === activeFilter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center font-body-sm text-body-sm text-on-surface-variant">No items match "${activeFilter}".</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const isSelected = item.id === selectedId;
+        const badgeCls = statusBadgeClasses[item.status] || "bg-surface-container border-outline-variant text-on-surface-variant";
+        return `
+          <button type="button" data-id="${item.id}" class="queue-item w-full text-left p-3.5 flex flex-col gap-2 transition-colors ${isSelected ? 'bg-surface-container-high border-l-2 border-primary' : 'hover:bg-surface-container'}">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-body-md text-body-md text-on-surface font-medium line-clamp-2">${item.title}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded border font-label-sm text-label-sm ${badgeCls}">${item.status}</span>
+              <div class="flex items-center gap-3 font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">
+                <span>${item.sentences} sent.</span>
+                <span>${item.timestamp}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".queue-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedId = btn.getAttribute("data-id");
+          renderQueueList();
+          renderDetail();
+        });
+      });
+    }
+
+    function renderDiff(originalText, currentText) {
+      const diffEl = document.getElementById("diff-preview");
+      const origLines = originalText.split(/(?<=\.)\s+/);
+      const currLines = currentText.split(/(?<=\.)\s+/);
+
+      let html = "";
+      origLines.forEach(line => {
+        if (!currLines.includes(line)) {
+          html += `<div class="px-2 py-1 rounded bg-error-container/20 text-error line-through"><span class="select-none mr-2">−</span>${line}</div>`;
+        }
+      });
+      currLines.forEach(line => {
+        if (!origLines.includes(line)) {
+          html += `<div class="px-2 py-1 rounded bg-primary-container/15 text-primary"><span class="select-none mr-2">+</span>${line}</div>`;
+        } else {
+          html += `<div class="px-2 py-1 text-on-surface-variant"><span class="select-none mr-2">&nbsp;</span>${line}</div>`;
+        }
+      });
+
+      diffEl.innerHTML = html || `<div class="text-on-surface-variant">No changes detected.</div>`;
+    }
+
+    function renderDetail() {
+      const item = queueData.find(q => q.id === selectedId) || queueData[0];
+      document.getElementById("detail-title").textContent = item.title;
+      document.getElementById("detail-id").textContent = item.id;
+      document.getElementById("citation-url").value = item.citation;
+      document.getElementById("last-updated").textContent = `Last updated: ${item.lastUpdated}`;
+
+      const flagsEl = document.getElementById("detail-flags");
+      flagsEl.innerHTML = item.flags.map(flag =>
+        `<span class="px-2 py-0.5 rounded bg-surface-container border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">${flag}</span>`
+      ).join("");
+
+      const textarea = document.getElementById("draft-textarea");
+      textarea.value = item.currentDraft;
+      updateSentenceCounter(item.currentDraft);
+      renderDiff(item.originalDraft, item.currentDraft);
+    }
+
+    function updateSentenceCounter(text) {
+      const count = countSentences(text);
+      const counterEl = document.getElementById("sentence-counter");
+      counterEl.textContent = `${count} / 3 sentences`;
+      if (count > 3) {
+        counterEl.className = "font-mono-sm text-mono-sm text-error tabular-nums";
+      } else {
+        counterEl.className = "font-mono-sm text-mono-sm text-primary tabular-nums";
+      }
+    }
+
+    document.querySelectorAll(".filter-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeFilter = tab.getAttribute("data-filter");
+        document.querySelectorAll(".filter-tab").forEach(t => {
+          t.className = "filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface border border-transparent transition-colors whitespace-nowrap";
+        });
+        tab.className = "filter-tab px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high text-primary border border-primary/30 transition-colors whitespace-nowrap";
+        renderQueueList();
+      });
+    });
+
+    document.getElementById("draft-textarea").addEventListener("input", (e) => {
+      const item = queueData.find(q => q.id === selectedId);
+      if (item) {
+        item.currentDraft = e.target.value;
+        updateSentenceCounter(item.currentDraft);
+        renderDiff(item.originalDraft, item.currentDraft);
+      }
+    });
+
+    document.getElementById("scrub-pii-btn").addEventListener("click", () => {
+      const textarea = document.getElementById("draft-textarea");
+      const scrubbed = textarea.value.replace(/\b[A-Z]{5}[0-9]{4}[A-Z]\b/g, "[REDACTED_PAN]");
+      textarea.value = scrubbed;
+      const item = queueData.find(q => q.id === selectedId);
+      if (item) {
+        item.currentDraft = scrubbed;
+        renderDiff(item.originalDraft, item.currentDraft);
+      }
+      document.getElementById("pii-status-text").textContent = "Zero-PII Guard passed: 0 investor identifiers detected.";
+    });
+
+    // Initial render
+    renderQueueList();
+    renderDetail();
+  </script>
+</body></html>

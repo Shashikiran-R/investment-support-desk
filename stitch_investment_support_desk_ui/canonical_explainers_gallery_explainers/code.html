@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Canonical Explainers Gallery — Investment Support Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#0b1326",
+            "surface-dim": "#0b1326",
+            "secondary-container": "#00a2e6",
+            "secondary": "#89ceff",
+            "surface-bright": "#31394d",
+            "inverse-primary": "#006c49",
+            "on-background": "#dae2fd",
+            "tertiary-fixed": "#e9ddff",
+            "primary-container": "#10b981",
+            "on-secondary-container": "#00344e",
+            "primary-fixed-dim": "#4edea3",
+            "outline": "#86948a",
+            "on-primary": "#003824",
+            "surface-container-highest": "#2d3449",
+            "surface-tint": "#4edea3",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary": "#3c0091",
+            "secondary-fixed": "#c9e6ff",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#060e20",
+            "on-primary-container": "#00422b",
+            "on-secondary": "#00344d",
+            "on-primary-fixed": "#002113",
+            "inverse-surface": "#dae2fd",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-high": "#222a3d",
+            "tertiary-container": "#b090ff",
+            "on-surface-variant": "#bbcabf",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed-variant": "#004c6e",
+            "surface": "#0b1326",
+            "secondary-fixed-dim": "#89ceff",
+            "outline-variant": "#3c4a42",
+            "on-surface": "#dae2fd",
+            "tertiary-fixed-dim": "#d0bcff",
+            "on-tertiary-fixed": "#23005c",
+            "tertiary": "#d0bcff",
+            "primary": "#4edea3",
+            "surface-container-low": "#131b2e",
+            "inverse-on-surface": "#283044",
+            "surface-container": "#171f33",
+            "surface-variant": "#2d3449",
+            "on-secondary-fixed": "#001e2f",
+            "error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#5516be",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["IBM Plex Sans"],
+            "headline-lg": ["Geist"],
+            "body-sm": ["IBM Plex Sans"],
+            "mono-md": ["JetBrains Mono"],
+            "label-sm": ["Geist"],
+            "mono-sm": ["JetBrains Mono"],
+            "body-md": ["IBM Plex Sans"],
+            "title-md": ["Geist"],
+            "headline-md": ["Geist"],
+            "headline-sm": ["Geist"],
+            "label-md": ["Geist"]
+          },
+          "fontSize": {
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "mono-md": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-md": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen">
+<!-- Persistent Left SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between p-4 z-40 border-r border-outline-variant dark:border-outline-variant bg-surface-container-low dark:bg-surface-container-low">
+<div class="flex flex-col gap-6">
+<!-- Header Brand -->
+<div class="flex items-center gap-3 px-1">
+<div aria-label="Emerald G icon badge" class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm text-headline-sm shrink-0">
+          G
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="text-title-md font-title-md text-on-surface dark:text-on-surface truncate">Investment Support Desk</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant truncate">Groww Dual-Loop Agentic RAG</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+<span class="truncate">Investor Chat</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="pie_chart">pie_chart</span>
+<span class="truncate">Portfolio Facts</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="inbox">inbox</span>
+<span class="truncate">Support Queue</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="analytics">analytics</span>
+<span class="truncate">Weekly Pulse</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified_user">verified_user</span>
+<span class="truncate">Approval Gate (MCP)</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="fact_check">fact_check</span>
+<span class="truncate">Official Sources</span>
+</a>
+<a aria-current="page" class="flex items-center justify-between py-2 pr-3 rounded-r-lg text-label-md text-primary dark:text-primary font-label-md border-l-2 border-primary dark:border-primary pl-3 bg-surface-container hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-98 transition-all duration-150" href="#">
+<span class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu_book">menu_book</span>
+<span class="truncate">Canonical Explainers</span>
+</span>
+<span class="px-1.5 py-0.5 rounded bg-primary/10 border border-primary/25 text-primary font-mono-sm text-mono-sm tabular-nums shrink-0">18</span>
+</a>
+</nav>
+</div>
+<!-- Footer Runtime Status -->
+<div class="pt-3 border-t border-outline-variant">
+<div class="flex items-center justify-between py-2 px-3 rounded-lg text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-150">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="dns">dns</span>
+<span>FastAPI Runtime</span>
+</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen p-6 max-w-[1440px]">
+<!-- 1. PageHeader -->
+<header class="mb-6">
+<p class="font-label-sm text-label-sm text-primary tracking-wider mb-1">TIER-1 CANONICAL RAG</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Canonical Explainers Gallery</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Governed &lt;=6-bullet explainers reused across investor chat responses</p>
+</header>
+<!-- 2. 4-Card Telemetry Strip -->
+<section aria-label="Canonical Explainers Telemetry" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-6">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Tier-1 Explainers</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-primary tabular-nums">18</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">Live in RAG</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Staged Awaiting Approval</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-secondary tabular-nums">4</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">MCP Gate</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total Response Loop Reuses</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-tertiary tabular-nums">4,291</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">30d window</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Governance Caps: &lt;=6 Bullets • 2 Links</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-on-surface tabular-nums">100%</span>
+<span class="font-mono-sm text-mono-sm text-primary">Compliant</span>
+</div>
+</div>
+</section>
+<!-- 3. Status Filter Pills -->
+<section aria-label="Status Filters" class="flex flex-wrap items-center gap-2 mb-5">
+<button class="filter-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container border border-primary transition-all duration-150" data-filter="All" type="button">
+        All
+      </button>
+<button class="filter-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-filter="Active" type="button">
+        Active
+      </button>
+<button class="filter-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-filter="Staged" type="button">
+        Staged
+      </button>
+<button class="filter-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-filter="Rejected" type="button">
+        Rejected
+      </button>
+</section>
+<!-- 4. 2-Column Grid of Expandable <=6-Bullet Explainer Cards -->
+<section aria-label="Canonical Explainer Cards" class="grid grid-cols-1 lg:grid-cols-2 gap-4" id="explainers-grid">
+<!-- Card 1: Active -->
+<article class="explainer-card bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3" data-status="Active">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<h2 class="font-title-md text-title-md text-on-surface">SIP Auto-Debit Failure &amp; NACH Mandate Retry</h2>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Mutual Funds • NACH</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 border border-primary/25 font-label-sm text-label-sm text-primary">Active</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded bg-tertiary/10 border border-tertiary/25 font-mono-sm text-mono-sm text-tertiary tabular-nums">1,142 reuses</span>
+<button aria-expanded="true" aria-label="Toggle explainer bullets" class="toggle-btn p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_less">expand_less</span>
+</button>
+</div>
+</div>
+<ul class="card-bullets space-y-1.5 pl-4 list-disc font-body-md text-body-md text-on-surface-variant">
+<li>Insufficient bank balance at 08:00 IST triggers an automated NACH bounce without AMC penalty.</li>
+<li>Groww does not charge a late fee; however, your bank may levy standard ECS/NACH return charges.</li>
+<li>Missed SIP installments are skipped for the month and do not auto-retry within the same cycle.</li>
+<li>Consecutive 3-month failures automatically pause the mandate per NPCI &amp; AMC rules.</li>
+<li>Use one-time lumpsum top-up in the app to cover the missed installment immediately.</li>
+</ul>
+</div>
+<div class="card-links pt-3 border-t border-outline-variant flex flex-wrap items-center gap-3">
+<a class="inline-flex items-center gap-1.5 font-mono-sm text-mono-sm text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]" data-icon="link">link</span>
+<span>NPCI NACH Mandate Guidelines</span>
+</a>
+<a class="inline-flex items-center gap-1.5 font-mono-sm text-mono-sm text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]" data-icon="link">link</span>
+<span>Groww SIP &amp; Auto-Pay FAQ</span>
+</a>
+</div>
+</article>
+<!-- Card 2: Active -->
+<article class="explainer-card bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3" data-status="Active">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<h2 class="font-title-md text-title-md text-on-surface">T+1 Equity Settlement &amp; Unsettled Funds</h2>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Equities • Settlement</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 border border-primary/25 font-label-sm text-label-sm text-primary">Active</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded bg-tertiary/10 border border-tertiary/25 font-mono-sm text-mono-sm text-tertiary tabular-nums">894 reuses</span>
+<button aria-expanded="true" aria-label="Toggle explainer bullets" class="toggle-btn p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_less">expand_less</span>
+</button>
+</div>
+</div>
+<ul class="card-bullets space-y-1.5 pl-4 list-disc font-body-md text-body-md text-on-surface-variant">
+<li>NSE/BSE equity delivery trades settle on a T+1 working day cycle (excluding exchange holidays).</li>
+<li>80% of sell proceeds are available immediately for new trades; 20% is held as peak margin until T+1.</li>
+<li>Full withdrawal to your linked bank account is enabled after 09:00 IST on T+1 day.</li>
+<li>BTST (Buy Today, Sell Tomorrow) proceeds remain subject to T+1 clearing before bank payout.</li>
+</ul>
+</div>
+<div class="card-links pt-3 border-t border-outline-variant flex flex-wrap items-center gap-3">
+<a class="inline-flex items-center gap-1.5 font-mono-sm text-mono-sm text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]" data-icon="link">link</span>
+<span>SEBI T+1 Settlement Circular</span>
+</a>
+<a class="inline-flex items-center gap-1.5 font-mono-sm text-mono-sm text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]" data-icon="link">link</span>
+<span>Groww Wallet Withdrawal Policy</span>
+</a>
+</div>
+</article>
+<!-- Card 3: Staged -->
+<article class="explainer-card bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3" data-status="Staged">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<h2 class="font-title-md text-title-md text-on-surface">ELSS 3-Year Lock-In &amp; FIFO Redemption</h2>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Tax • ELSS</span>
+<span class="px-2 py-0.5 rounded bg-secondary/10 border border-secondary/25 font-label-sm text-label-sm text-secondary">Staged</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded bg-tertiary/10 border border-tertiary/25 font-mono-sm text-mono-sm text-tertiary tabular-nums">0 reuses</span>
+<button aria-expanded="true" aria-label="Toggle explainer bullets" class="toggle-btn p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_less">expand_less</span>
+</button>
+</div>
+</div>
+<ul class="card-bullets space-y-1.5 pl-4 list-disc font-body-md text-body-md text-on-surface-variant">
+<li>Each ELSS SIP installment carries an independent 36-month statutory lock-in from its allotment date.</li>
+<li>Units are unlocked on a First-In, First-Out (FIFO) basis; partial redemptions only sell unlocked units.</li>
+<li>Exit load is nil on ELSS funds once the 3-year lock-in period is completed.</li>
+<li>LTCG above ₹1.25L in a financial year is taxed at 12.5% per Union Budget 2024 rules.</li>
+</ul>
+</div>
+<div class="card-links pt-3 border-t border-outline-variant flex flex-wrap items-center gap-3">
+<a class="inline-flex items-center gap-1.5 font-mono-sm text-mono-sm text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]" data-icon="link">link</span>
+<span>AMFI ELSS Lock-In Rules</span>
+</a>
+<a class="inline-flex items-center gap-1.5 font-mono-sm text-mono-sm text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]" data-icon="link">link</span>
+<span>Income Tax Sec 80C &amp; LTCG</span>
+</a>
+</div>
+</article>
+<!-- Card 4: Rejected -->
+<article class="explainer-card bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3" data-status="Rejected">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<h2 class="font-title-md text-title-md text-on-surface">F&amp;O Margin Shortfall &amp; Auto-Square Off</h2>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">Derivatives • Margin</span>
+<span class="px-2 py-0.5 rounded bg-error/10 border border-error/25 font-label-sm text-label-sm text-error">Rejected</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="px-2 py-0.5 rounded bg-tertiary/10 border border-tertiary/25 font-mono-sm text-mono-sm text-tertiary tabular-nums">12 reuses</span>
+<button aria-expanded="true" aria-label="Toggle explainer bullets" class="toggle-btn p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_less">expand_less</span>
+</button>
+</div>
+</div>
+<ul class="card-bullets space-y-1.5 pl-4 list-disc font-body-md text-body-md text-on-surface-variant">
+<li>Intraday MTM losses exceeding 75% of available collateral trigger an automated RMS square-off.</li>
+<li>Exchange peak margin penalties (0.5% to 5%) apply if EOD SPAN + Exposure margin is insufficient.</li>
+<li>Pledged equity collateral requires a 50:50 cash-to-collateral ratio for overnight F&amp;O positions.</li>
+</ul>
+</div>
+<div class="card-links pt-3 border-t border-outline-variant flex flex-wrap items-center gap-3">
+<a class="inline-flex items-center gap-1.5 font-mono-sm text-mono-sm text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]" data-icon="link">link</span>
+<span>NSE Peak Margin Framework</span>
+</a>
+<a class="inline-flex items-center gap-1.5 font-mono-sm text-mono-sm text-secondary hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]" data-icon="link">link</span>
+<span>Groww RMS Square-Off Policy</span>
+</a>
+</div>
+</article>
+</section>
+</main>
+<script>
+    // Status filter pills logic
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('.explainer-card');
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const selected = pill.getAttribute('data-filter');
+
+        filterPills.forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary');
+          p.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        });
+
+        pill.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        pill.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary');
+
+        cards.forEach(card => {
+          const status = card.getAttribute('data-status');
+          if (selected === 'All' || status === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Expandable card toggle logic
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.explainer-card');
+        const bullets = card.querySelector('.card-bullets');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+        if (isExpanded) {
+          bullets.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          icon.textContent = 'expand_more';
+        } else {
+          bullets.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+          icon.textContent = 'expand_less';
+        }
+      });
+    });
+  </script>
+</body></html>

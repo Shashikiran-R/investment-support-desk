@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Official Sources Registry — Investment Support Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#0b1326",
+            "surface-dim": "#0b1326",
+            "secondary-container": "#00a2e6",
+            "secondary": "#89ceff",
+            "surface-bright": "#31394d",
+            "inverse-primary": "#006c49",
+            "on-background": "#dae2fd",
+            "tertiary-fixed": "#e9ddff",
+            "primary-container": "#10b981",
+            "on-secondary-container": "#00344e",
+            "primary-fixed-dim": "#4edea3",
+            "outline": "#86948a",
+            "on-primary": "#003824",
+            "surface-container-highest": "#2d3449",
+            "surface-tint": "#4edea3",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary": "#3c0091",
+            "secondary-fixed": "#c9e6ff",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#060e20",
+            "on-primary-container": "#00422b",
+            "on-secondary": "#00344d",
+            "on-primary-fixed": "#002113",
+            "inverse-surface": "#dae2fd",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-high": "#222a3d",
+            "tertiary-container": "#b090ff",
+            "on-surface-variant": "#bbcabf",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed-variant": "#004c6e",
+            "surface": "#0b1326",
+            "secondary-fixed-dim": "#89ceff",
+            "outline-variant": "#3c4a42",
+            "on-surface": "#dae2fd",
+            "tertiary-fixed-dim": "#d0bcff",
+            "on-tertiary-fixed": "#23005c",
+            "tertiary": "#d0bcff",
+            "primary": "#4edea3",
+            "surface-container-low": "#131b2e",
+            "inverse-on-surface": "#283044",
+            "surface-container": "#171f33",
+            "surface-variant": "#2d3449",
+            "on-secondary-fixed": "#001e2f",
+            "error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#5516be",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["IBM Plex Sans"],
+            "headline-lg": ["Geist"],
+            "body-sm": ["IBM Plex Sans"],
+            "mono-md": ["JetBrains Mono"],
+            "label-sm": ["Geist"],
+            "mono-sm": ["JetBrains Mono"],
+            "body-md": ["IBM Plex Sans"],
+            "title-md": ["Geist"],
+            "headline-md": ["Geist"],
+            "headline-sm": ["Geist"],
+            "label-md": ["Geist"]
+          },
+          "fontSize": {
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "mono-md": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-md": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Persistent Left SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between p-4 z-40 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant">
+<div>
+<!-- Header -->
+<div class="flex items-center gap-3 pb-4 mb-4 border-b border-outline-variant">
+<div aria-label="Emerald G icon badge" class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-title-md text-title-md shrink-0">
+          G
+        </div>
+<div class="min-w-0">
+<div class="text-title-md font-title-md text-on-surface dark:text-on-surface truncate">Investment Support Desk</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant truncate">Groww Dual-Loop Agentic RAG</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span>Investor Chat</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">pie_chart</span>
+<span>Portfolio Facts</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">inbox</span>
+<span>Support Queue</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Weekly Pulse</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span>Approval Gate (MCP)</span>
+</a>
+<a aria-current="page" class="flex items-start gap-3 py-2 pr-3 rounded-lg text-label-md text-primary dark:text-primary font-label-md border-l-2 border-primary dark:border-primary pl-3 bg-surface-container hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined mt-0.5" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<div class="flex flex-col">
+<span>Official Sources</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">74 Verified URLs</span>
+</div>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Canonical Explainers</span>
+</a>
+</nav>
+</div>
+<!-- Footer -->
+<div class="pt-4 border-t border-outline-variant">
+<a class="flex items-center justify-between py-2 pr-3 pl-3.5 rounded-lg text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-98 transition-all duration-150" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">dns</span>
+<span>FastAPI Runtime</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen p-space-xl">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-lg">
+<!-- 1. PageHeader -->
+<header class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md pb-space-lg border-b border-outline-variant">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary tracking-wider">GROUNDING REGISTRY</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Official Sources Registry</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">74 verified AMC, NSE/BSE, AMFI, SEBI, and Groww Help Center URLs</p>
+</div>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors duration-150 shrink-0" id="refreshBtn" type="button">
+<span class="material-symbols-outlined" id="refreshIcon">refresh</span>
+<span id="refreshLabel">Refresh Sources</span>
+</button>
+</header>
+<!-- 2. Refresh Summary Banner -->
+<section aria-label="Refresh Summary" class="flex flex-wrap items-center justify-between gap-space-md px-4 py-2.5 rounded-xl bg-surface-container border border-outline-variant">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<p class="font-mono-md text-mono-md text-on-surface tabular-nums" id="summaryBannerText">
+            74/74 sources checked • <span class="text-primary">71 HEALTHY</span> • <span class="text-tertiary">3 AGING</span>
+</p>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant tabular-nums" id="lastGlobalCheck">Last sync: 2025-05-14 09:42:18 IST</span>
+</section>
+<!-- 3. Filter Bar -->
+<section aria-label="Source Filters" class="flex flex-col gap-space-md p-4 rounded-xl bg-surface-container border border-outline-variant">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<!-- Asset-type filter pills -->
+<div aria-label="Asset-type filter" class="flex flex-wrap items-center gap-space-sm" role="group">
+<button class="asset-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container transition-colors" data-asset="ALL" type="button">All Official Sources</button>
+<button class="asset-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-asset="MUTUAL_FUNDS" type="button">Mutual Funds (30)</button>
+<button class="asset-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-asset="NSE_BSE" type="button">NSE/BSE Stocks (30)</button>
+<button class="asset-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-asset="REGULATORY" type="button">SEBI / AMFI Regulatory</button>
+<button class="asset-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-asset="GROWW_HELP" type="button">Groww Help Center</button>
+</div>
+<!-- Search Input -->
+<div class="relative w-full lg:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="sourceSearch" placeholder="Search domain, URL, or authority..." type="text"/>
+</div>
+</div>
+<!-- Authority Filter -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-sm border-t border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Authority:</span>
+<button class="authority-pill px-2.5 py-1 rounded-lg font-mono-sm text-mono-sm bg-surface-container-high text-on-surface border border-primary transition-colors" data-authority="ALL" type="button">ALL</button>
+<button class="authority-pill px-2.5 py-1 rounded-lg font-mono-sm text-mono-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface transition-colors" data-authority="AMC" type="button">AMC</button>
+<button class="authority-pill px-2.5 py-1 rounded-lg font-mono-sm text-mono-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface transition-colors" data-authority="GROWW_OFFICIAL" type="button">GROWW_OFFICIAL</button>
+<button class="authority-pill px-2.5 py-1 rounded-lg font-mono-sm text-mono-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface transition-colors" data-authority="AMFI" type="button">AMFI</button>
+<button class="authority-pill px-2.5 py-1 rounded-lg font-mono-sm text-mono-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface transition-colors" data-authority="SEBI" type="button">SEBI</button>
+</div>
+</section>
+<!-- 4. Grid of Source Cards -->
+<section aria-label="Verified Sources Grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter" id="sourcesGrid">
+<!-- Cards injected via JS -->
+</section>
+</div>
+</main>
+<!-- Claim Provenance Drawer -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 z-50 hidden transition-opacity" id="drawerBackdrop"></div>
+<aside aria-label="Claim Provenance Drawer" class="fixed top-0 right-0 h-screen w-full max-w-md bg-surface-container-low border-l border-outline-variant z-50 translate-x-full transition-transform duration-200 flex flex-col" id="provenanceDrawer">
+<div class="flex items-center justify-between p-4 border-b border-outline-variant">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary">CLAIM PROVENANCE</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="drawerDomain">domain.com</h2>
+</div>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" id="closeDrawerBtn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-4 flex-1 overflow-y-auto flex flex-col gap-space-lg">
+<div class="p-3 rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary border border-secondary/30 font-mono-sm text-mono-sm" id="drawerAuthority">AUTHORITY</span>
+<span class="px-2 py-0.5 rounded font-mono-sm text-mono-sm" id="drawerHealth">HEALTHY</span>
+</div>
+<a class="font-mono-sm text-mono-sm text-on-surface-variant hover:text-primary break-all" href="#" id="drawerUrl" rel="noopener noreferrer" target="_blank">https://...</a>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant tabular-nums" id="drawerChecked">Last checked: --</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<h3 class="font-title-md text-title-md text-on-surface">Citing Support Drafts</h3>
+<div class="flex flex-col gap-space-sm" id="drawerDrafts"></div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<h3 class="font-title-md text-title-md text-on-surface">Canonical Explainers</h3>
+<div class="flex flex-col gap-space-sm" id="drawerExplainers"></div>
+</div>
+</div>
+</aside>
+<script>
+    const sourcesData = [
+      {
+        id: "src-01",
+        domain: "amfiindia.com",
+        url: "https://www.amfiindia.com/investor-corner/knowledge-center/ter.html",
+        authority: "AMFI",
+        assetType: "REGULATORY",
+        health: "HEALTHY",
+        lastChecked: "2025-05-14 09:41 IST",
+        drafts: [
+          { id: "DRF-8841", title: "Direct vs Regular Plan TER variance inquiry", status: "Approved" },
+          { id: "DRF-8829", title: "Exit load calculation on liquid fund redemption", status: "Pending MCP" }
+        ],
+        explainers: [
+          { id: "EXP-104", title: "Total Expense Ratio (TER) & SEBI Slab Caps" }
+        ]
+      },
+      {
+        id: "src-02",
+        domain: "sebi.gov.in",
+        url: "https://www.sebi.gov.in/legal/circulars/oct-2023/t-1-settlement-cycle-equity.html",
+        authority: "SEBI",
+        assetType: "REGULATORY",
+        health: "HEALTHY",
+        lastChecked: "2025-05-14 09:40 IST",
+        drafts: [
+          { id: "DRF-8835", title: "T+1 settlement payout timeline for NSE delivery", status: "Approved" }
+        ],
+        explainers: [
+          { id: "EXP-042", title: "Equity Settlement Cycles & Demat Credit" }
+        ]
+      },
+      {
+        id: "src-03",
+        domain: "groww.in",
+        url: "https://groww.in/help/mutual-funds/mf-orders/sip-auto-pay-mandate",
+        authority: "GROWW_OFFICIAL",
+        assetType: "GROWW_HELP",
+        health: "HEALTHY",
+        lastChecked: "2025-05-14 09:42 IST",
+        drafts: [
+          { id: "DRF-8850", title: "UPI Autopay mandate pending bank confirmation", status: "Approved" },
+          { id: "DRF-8812", title: "NACH mandate limit modification steps", status: "Approved" }
+        ],
+        explainers: [
+          { id: "EXP-019", title: "SIP Mandate Setup & Debiting Windows" }
+        ]
+      },
+      {
+        id: "src-04",
+        domain: "hdfcfund.com",
+        url: "https://www.hdfcfund.com/product-solutions/overview/hdfc-mid-cap-opportunities-fund",
+        authority: "AMC",
+        assetType: "MUTUAL_FUNDS",
+        health: "HEALTHY",
+        lastChecked: "2025-05-14 09:38 IST",
+        drafts: [
+          { id: "DRF-8804", title: "HDFC Mid-Cap Opportunities SID & benchmark details", status: "Approved" }
+        ],
+        explainers: [
+          { id: "EXP-088", title: "Mid-Cap Fund Mandate & 65% Equity Floor" }
+        ]
+      },
+      {
+        id: "src-05",
+        domain: "nseindia.com",
+        url: "https://www.nseindia.com/market-data/live-equity-market",
+        authority: "SEBI",
+        assetType: "NSE_BSE",
+        health: "AGING",
+        lastChecked: "2025-05-13 18:15 IST",
+        drafts: [
+          { id: "DRF-8791", title: "ASM/GSM surveillance stage margin impact", status: "Pending MCP" }
+        ],
+        explainers: [
+          { id: "EXP-112", title: "NSE Surveillance Frameworks (ASM & GSM)" }
+        ]
+      },
+      {
+        id: "src-06",
+        domain: "ppfas.com",
+        url: "https://amc.ppfas.com/schemes/parag-parikh-flexi-cap-fund/",
+        authority: "AMC",
+        assetType: "MUTUAL_FUNDS",
+        health: "HEALTHY",
+        lastChecked: "2025-05-14 09:39 IST",
+        drafts: [
+          { id: "DRF-8844", title: "Parag Parikh Flexi Cap overseas allocation limit", status: "Approved" }
+        ],
+        explainers: [
+          { id: "EXP-067", title: "SEBI Overseas Investment Limits for Mutual Funds" }
+        ]
+      },
+      {
+        id: "src-07",
+        domain: "bseindia.com",
+        url: "https://www.bseindia.com/corporates/corporate_act.aspx",
+        authority: "SEBI",
+        assetType: "NSE_BSE",
+        health: "AGING",
+        lastChecked: "2025-05-13 16:04 IST",
+        drafts: [
+          { id: "DRF-8778", title: "Ex-dividend record date eligibility query", status: "Approved" }
+        ],
+        explainers: [
+          { id: "EXP-055", title: "Corporate Actions: Ex-Date vs Record Date" }
+        ]
+      },
+      {
+        id: "src-08",
+        domain: "groww.in",
+        url: "https://groww.in/help/stocks-and-etfs/orders/gtt-order-validity",
+        authority: "GROWW_OFFICIAL",
+        assetType: "GROWW_HELP",
+        health: "HEALTHY",
+        lastChecked: "2025-05-14 09:41 IST",
+        drafts: [
+          { id: "DRF-8831", title: "GTT order triggered but not executed due to circuit", status: "Approved" }
+        ],
+        explainers: [
+          { id: "EXP-031", title: "Good Till Triggered (GTT) & Price Band Rules" }
+        ]
+      },
+      {
+        id: "src-09",
+        domain: "sbimf.com",
+        url: "https://www.sbimf.com/en-us/equity-schemes/sbi-contra-fund",
+        authority: "AMC",
+        assetType: "MUTUAL_FUNDS",
+        health: "AGING",
+        lastChecked: "2025-05-13 14:22 IST",
+        drafts: [
+          { id: "DRF-8762", title: "SBI Contra Fund exit load period verification", status: "Approved" }
+        ],
+        explainers: [
+          { id: "EXP-091", title: "Contra Fund Strategy & Exit Load Windows" }
+        ]
+      }
+    ];
+
+    let activeAsset = "ALL";
+    let activeAuthority = "ALL";
+    let searchQuery = "";
+
+    const gridEl = document.getElementById("sourcesGrid");
+    const searchInput = document.getElementById("sourceSearch");
+    const drawer = document.getElementById("provenanceDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+
+    function renderSources() {
+      const filtered = sourcesData.filter(src => {
+        const matchesAsset = activeAsset === "ALL" || src.assetType === activeAsset;
+        const matchesAuth = activeAuthority === "ALL" || src.authority === activeAuthority;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q || src.domain.toLowerCase().includes(q) || src.url.toLowerCase().includes(q) || src.authority.toLowerCase().includes(q);
+        return matchesAsset && matchesAuth && matchesSearch;
+      });
+
+      gridEl.innerHTML = filtered.map(src => {
+        const healthBadge = src.health === "HEALTHY"
+          ? `<span class="px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/30 font-mono-sm text-mono-sm">HEALTHY</span>`
+          : `<span class="px-2 py-0.5 rounded bg-tertiary/10 text-tertiary border border-tertiary/30 font-mono-sm text-mono-sm">AGING</span>`;
+
+        return `
+          <article data-id="${src.id}" tabindex="0" role="button" class="source-card group p-4 rounded-xl bg-surface-container border border-outline-variant hover:border-primary/60 hover:bg-surface-container-high transition-all duration-150 cursor-pointer flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors truncate">${src.domain}</span>
+                ${healthBadge}
+              </div>
+              <p class="font-mono-sm text-mono-sm text-on-surface-variant break-all line-clamp-2">${src.url}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+              <span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary border border-secondary/30 font-mono-sm text-mono-sm">${src.authority}</span>
+              <div class="flex items-center gap-1.5 text-on-surface-variant font-mono-sm text-mono-sm tabular-nums">
+                <span>${src.lastChecked}</span>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" style="font-size: 16px;">open_in_new</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".source-card").forEach(card => {
+        card.addEventListener("click", () => openDrawer(card.dataset.id));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openDrawer(card.dataset.id);
+          }
+        });
+      });
+    }
+
+    function openDrawer(id) {
+      const src = sourcesData.find(s => s.id === id);
+      if (!src) return;
+
+      document.getElementById("drawerDomain").textContent = src.domain;
+      document.getElementById("drawerAuthority").textContent = src.authority;
+      const healthEl = document.getElementById("drawerHealth");
+      healthEl.textContent = src.health;
+      healthEl.className = src.health === "HEALTHY"
+        ? "px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/30 font-mono-sm text-mono-sm"
+        : "px-2 py-0.5 rounded bg-tertiary/10 text-tertiary border border-tertiary/30 font-mono-sm text-mono-sm";
+
+      const urlEl = document.getElementById("drawerUrl");
+      urlEl.textContent = src.url;
+      urlEl.href = src.url;
+      document.getElementById("drawerChecked").textContent = `Last checked: ${src.lastChecked}`;
+
+      document.getElementById("drawerDrafts").innerHTML = src.drafts.map(d => `
+        <div class="p-3 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-mono-sm text-mono-sm text-primary">${d.id}</div>
+            <div class="font-body-sm text-body-sm text-on-surface truncate">${d.title}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm shrink-0">${d.status}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("drawerExplainers").innerHTML = src.explainers.map(ex => `
+        <div class="p-3 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-mono-sm text-mono-sm text-secondary">${ex.id}</div>
+            <div class="font-body-sm text-body-sm text-on-surface truncate">${ex.title}</div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant">menu_book</span>
+        </div>
+      `).join("");
+
+      backdrop.classList.remove("hidden");
+      drawer.classList.remove("translate-x-full");
+    }
+
+    function closeDrawer() {
+      drawer.classList.add("translate-x-full");
+      backdrop.classList.add("hidden");
+    }
+
+    closeDrawerBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+
+    document.querySelectorAll(".asset-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeAsset = btn.dataset.asset;
+        document.querySelectorAll(".asset-pill").forEach(b => {
+          b.className = "asset-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors";
+        });
+        btn.className = "asset-pill px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container transition-colors";
+        renderSources();
+      });
+    });
+
+    document.querySelectorAll(".authority-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeAuthority = btn.dataset.authority;
+        document.querySelectorAll(".authority-pill").forEach(b => {
+          b.className = "authority-pill px-2.5 py-1 rounded-lg font-mono-sm text-mono-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface transition-colors";
+        });
+        btn.className = "authority-pill px-2.5 py-1 rounded-lg font-mono-sm text-mono-sm bg-surface-container-high text-on-surface border border-primary transition-colors";
+        renderSources();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderSources();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      const icon = document.getElementById("refreshIcon");
+      const label = document.getElementById("refreshLabel");
+      icon.classList.add("animate-spin");
+      label.textContent = "Checking 74 URLs...";
+      setTimeout(() => {
+        icon.classList.remove("animate-spin");
+        label.textContent = "Refresh Sources";
+        document.getElementById("lastGlobalCheck").textContent = "Last sync: Just now";
+      }, 650);
+    });
+
+    renderSources();
+  </script>
+</body></html>

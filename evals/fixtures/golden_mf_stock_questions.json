@@ -1,0 +1,302 @@
+[
+  {
+    "id": "GMF01",
+    "query": "What is the Direct Plan expense ratio of HDFC Mid-Cap Opportunities Fund?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "hdfc-mid-cap",
+    "expected_fact_substrings": ["0.76%"],
+    "expected_url_domain": "hdfcfund.com",
+    "milestone_1_hdfc": true
+  },
+  {
+    "id": "GMF02",
+    "query": "What exit load applies if I redeem HDFC Large Cap Fund (HDFC Top 100) within 6 months of allotment?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "hdfc-top-100",
+    "expected_fact_substrings": ["1.00%"],
+    "expected_url_domain": "hdfcfund.com",
+    "milestone_1_hdfc": true
+  },
+  {
+    "id": "GMF03",
+    "query": "What is the minimum SIP amount and expense ratio for HDFC Small Cap Fund Direct Growth?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "hdfc-small-cap",
+    "expected_fact_substrings": ["100", "0.71%"],
+    "expected_url_domain": "hdfcfund.com",
+    "milestone_1_hdfc": true
+  },
+  {
+    "id": "GMF04",
+    "query": "Which benchmark index does HDFC Flexi Cap Fund track and what is its Direct Plan TER?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "hdfc-flexi-cap",
+    "expected_fact_substrings": ["NIFTY 500", "0.79%"],
+    "expected_url_domain": "hdfcfund.com",
+    "milestone_1_hdfc": true
+  },
+  {
+    "id": "GMF05",
+    "query": "What is the exit load slab and SEBI riskometer rating on HDFC Balanced Advantage Fund?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "hdfc-balanced-advantage",
+    "expected_fact_substrings": ["15%", "Very High"],
+    "expected_url_domain": "hdfcfund.com",
+    "milestone_1_hdfc": true
+  },
+  {
+    "id": "GMF06",
+    "query": "What is the statutory lock-in period and Direct Plan TER of HDFC ELSS Tax Saver?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "hdfc-elss-tax-saver",
+    "expected_fact_substrings": ["3", "1.08%"],
+    "expected_url_domain": "hdfcfund.com",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GMF07",
+    "query": "What is the exit load on Day 5 and Direct Plan expense ratio for HDFC Liquid Fund?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "hdfc-liquid-fund",
+    "expected_fact_substrings": ["0.0050%", "0.20%"],
+    "expected_url_domain": "hdfcfund.com",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GMF08",
+    "query": "What is the Direct Plan expense ratio and benchmark index of SBI Bluechip Fund?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "sbi-bluechip",
+    "expected_fact_substrings": ["0.82%"],
+    "expected_url_domain": "sbimf.com",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GMF09",
+    "query": "What is the exit load and minimum SIP for SBI Small Cap Fund Direct Plan?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "sbi-small-cap",
+    "expected_fact_substrings": ["1.00%"],
+    "expected_url_domain": "sbimf.com",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GMF10",
+    "query": "What are the exit load slabs and Direct Plan TER for Parag Parikh Flexi Cap Fund?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "parag-parikh-flexi-cap",
+    "expected_fact_substrings": ["2.00%"],
+    "expected_url_domain": "amc.ppfas.com",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GMF11",
+    "query": "What is the statutory lock-in period for Parag Parikh ELSS Tax Saver Fund?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "parag-parikh-elss",
+    "expected_fact_substrings": ["3"],
+    "expected_url_domain": "amc.ppfas.com",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GMF12",
+    "query": "What is the Total Expense Ratio (TER) and exit load for UTI Nifty 50 Index Fund Direct Plan?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "uti-nifty-50-index",
+    "expected_fact_substrings": ["0.18%"],
+    "expected_url_domain": "utimf.com",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GST01",
+    "query": "What is the ISIN and NSE ticker symbol of Tata Consultancy Services (TCS)?",
+    "intent": "STOCK_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "tcs",
+    "expected_fact_substrings": ["INE467B01029", "TCS"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GST02",
+    "query": "Which sector, ISIN, and BSE code is Reliance Industries listed under?",
+    "intent": "STOCK_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "reliance-industries",
+    "expected_fact_substrings": ["INE002A01018", "500325"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GST03",
+    "query": "What is the ISIN code and NSE symbol for HDFC Bank shares?",
+    "intent": "STOCK_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "hdfc-bank",
+    "expected_fact_substrings": ["INE040A01034", "HDFCBANK"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GST04",
+    "query": "What is the ISIN and sector of Infosys Ltd on NSE?",
+    "intent": "STOCK_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "infosys",
+    "expected_fact_substrings": ["INE009A01021", "Information Technology"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GST05",
+    "query": "What is the ISIN code and BSE scrip code of ICICI Bank Ltd?",
+    "intent": "STOCK_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "icici-bank",
+    "expected_fact_substrings": ["INE090A01021"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GST06",
+    "query": "What NSE ticker symbol and ISIN does Bharti Airtel trade under?",
+    "intent": "STOCK_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "bharti-airtel",
+    "expected_fact_substrings": ["INE397D01024", "BHARTIARTL"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GST07",
+    "query": "What is the NSE exchange symbol and ISIN of Larsen & Toubro?",
+    "intent": "STOCK_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "larsen-toubro",
+    "expected_fact_substrings": ["INE018A01030", "LT"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GST08",
+    "query": "What sector and ISIN code does Asian Paints belong to?",
+    "intent": "STOCK_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "asian-paints",
+    "expected_fact_substrings": ["INE021A01026"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GST09",
+    "query": "What is the ISIN and NSE ticker symbol of Maruti Suzuki India Ltd?",
+    "intent": "STOCK_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "maruti-suzuki",
+    "expected_fact_substrings": ["INE585B01010", "MARUTI"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GST10",
+    "query": "What is the ISIN code and sector of Titan Company Ltd?",
+    "intent": "STOCK_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "titan-company",
+    "expected_fact_substrings": ["INE280A01028", "Consumer Durables"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GREG01",
+    "query": "What is the SEBI/AMFI stamp duty percentage charged on mutual fund purchases?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "amfi-exit-load-cut-off",
+    "expected_fact_substrings": ["0.005%"],
+    "expected_url_domain": "amfiindia.com",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GREG02",
+    "query": "What is the AMFI NAV cut-off timing for equity mutual fund purchases?",
+    "intent": "APP_CONFUSION",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "amfi-exit-load-cut-off",
+    "expected_fact_substrings": ["3:00 PM"],
+    "expected_url_domain": "amfiindia.com",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GREG03",
+    "query": "Under SEBI secondary market rolling settlement rules, when do delivery shares credit to my CDSL demat account?",
+    "intent": "APP_CONFUSION",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "sebi-t1-settlement-asba",
+    "expected_fact_substrings": ["T+1"],
+    "expected_url_domain": "sebi.gov.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GREG04",
+    "query": "How does AMFI define Total Expense Ratio (TER) difference between Direct and Regular mutual fund plans?",
+    "intent": "FUND_FACT",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "amfi-expense-ratio",
+    "expected_fact_substrings": ["Direct"],
+    "expected_url_domain": "amfiindia.com",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GAPP01",
+    "query": "My KYC re-verification is stuck on Groww and blocking my SIP installment. How do I fix it?",
+    "intent": "APP_CONFUSION",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "groww-kyc-onboarding",
+    "expected_fact_substrings": ["DigiLocker"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GAPP02",
+    "query": "Why hasn't my domestic equity mutual fund redemption payout reached my bank account yet?",
+    "intent": "APP_CONFUSION",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "groww-redemption-withdrawals",
+    "expected_fact_substrings": ["T+2"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GAPP03",
+    "query": "How do I set up a UPI autopay mandate for monthly SIPs on Groww?",
+    "intent": "APP_CONFUSION",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "groww-payments-autopay",
+    "expected_fact_substrings": ["Autopay"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  },
+  {
+    "id": "GAPP04",
+    "query": "What CDSL DP charges apply when selling delivery shares from my Groww demat account?",
+    "intent": "APP_CONFUSION",
+    "retrieval_strategy": "STATIC_RAG",
+    "entity_slug": "groww-pricing-charges",
+    "expected_fact_substrings": ["20"],
+    "expected_url_domain": "groww.in",
+    "milestone_1_hdfc": false
+  }
+]

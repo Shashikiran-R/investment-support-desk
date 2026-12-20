@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Retail Investor Support Chat — Investment Support Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#0b1326",
+            "surface-dim": "#0b1326",
+            "secondary-container": "#00a2e6",
+            "secondary": "#89ceff",
+            "surface-bright": "#31394d",
+            "inverse-primary": "#006c49",
+            "on-background": "#dae2fd",
+            "tertiary-fixed": "#e9ddff",
+            "primary-container": "#10b981",
+            "on-secondary-container": "#00344e",
+            "primary-fixed-dim": "#4edea3",
+            "outline": "#86948a",
+            "on-primary": "#003824",
+            "surface-container-highest": "#2d3449",
+            "surface-tint": "#4edea3",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary": "#3c0091",
+            "secondary-fixed": "#c9e6ff",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#060e20",
+            "on-primary-container": "#00422b",
+            "on-secondary": "#00344d",
+            "on-primary-fixed": "#002113",
+            "inverse-surface": "#dae2fd",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-high": "#222a3d",
+            "tertiary-container": "#b090ff",
+            "on-surface-variant": "#bbcabf",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed-variant": "#004c6e",
+            "surface": "#0b1326",
+            "secondary-fixed-dim": "#89ceff",
+            "outline-variant": "#3c4a42",
+            "on-surface": "#dae2fd",
+            "tertiary-fixed-dim": "#d0bcff",
+            "on-tertiary-fixed": "#23005c",
+            "tertiary": "#d0bcff",
+            "primary": "#4edea3",
+            "surface-container-low": "#131b2e",
+            "inverse-on-surface": "#283044",
+            "surface-container": "#171f33",
+            "surface-variant": "#2d3449",
+            "on-secondary-fixed": "#001e2f",
+            "error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#5516be",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-lg": [
+              "IBM Plex Sans"
+            ],
+            "headline-lg": [
+              "Geist"
+            ],
+            "body-sm": [
+              "IBM Plex Sans"
+            ],
+            "mono-md": [
+              "JetBrains Mono"
+            ],
+            "label-sm": [
+              "Geist"
+            ],
+            "mono-sm": [
+              "JetBrains Mono"
+            ],
+            "body-md": [
+              "IBM Plex Sans"
+            ],
+            "title-md": [
+              "Geist"
+            ],
+            "headline-md": [
+              "Geist"
+            ],
+            "headline-sm": [
+              "Geist"
+            ],
+            "label-md": [
+              "Geist"
+            ]
+          },
+          "fontSize": {
+            "body-lg": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "mono-md": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "mono-sm": [
+              "11px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "13px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "15px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary/20 selection:text-primary">
+<!-- Persistent Left SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between p-4 z-40 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-2 mb-6">
+<div aria-label="Emerald G icon badge" class="w-8 h-8 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm text-headline-sm shrink-0">
+          G
+        </div>
+<div class="min-w-0">
+<div class="text-title-md font-title-md text-on-surface dark:text-on-surface truncate">Investment Support Desk</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Groww Dual-Loop Agentic RAG</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-primary dark:text-primary font-label-md text-label-md border-l-2 border-primary dark:border-primary pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" data-icon="chat" href="#investor-chat">
+<span class="material-symbols-outlined">chat</span>
+<span>Investor Chat</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" data-icon="pie_chart" href="#portfolio-facts">
+<span class="material-symbols-outlined">pie_chart</span>
+<span>Portfolio Facts</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" data-icon="inbox" href="#support-queue">
+<span class="material-symbols-outlined">inbox</span>
+<span>Support Queue</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" data-icon="analytics" href="#weekly-pulse">
+<span class="material-symbols-outlined">analytics</span>
+<span>Weekly Pulse</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" data-icon="verified_user" href="#approval-gate">
+<span class="material-symbols-outlined">verified_user</span>
+<span>Approval Gate (MCP)</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" data-icon="fact_check" href="#official-sources">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Official Sources</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" data-icon="menu_book" href="#canonical-explainers">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Canonical Explainers</span>
+</a>
+</nav>
+</div>
+<!-- Footer Runtime Status -->
+<div class="pt-4 border-t border-outline-variant">
+<div class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-icon="dns">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary">dns</span>
+<span>FastAPI Runtime</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="pl-64 min-h-screen flex flex-col">
+<!-- 1. PageHeader -->
+<header class="sticky top-0 z-30 bg-surface-container-low/95 backdrop-blur-sm border-b border-outline-variant px-6 py-4">
+<div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<div class="font-label-sm text-label-sm text-primary tracking-wider mb-1">INVESTOR EXPERIENCE</div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Retail Investor Support Chat</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Facts &amp; Live Quotes grounded in official AMC, NSE/BSE, AMFI, and SEBI sources</p>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<label class="inline-flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-primary-container focus:ring-primary/20 focus:ring-2" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface">Log to Support Queue</span>
+</label>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="resetSession()" type="button">
+<span class="material-symbols-outlined" style="font-size:16px;">add</span>
+<span>New Session</span>
+</button>
+</div>
+</div>
+</header>
+<!-- 2. Transcript Area -->
+<main class="flex-1 px-6 py-6 pb-48">
+<div class="max-w-5xl mx-auto space-y-6">
+<!-- Quick-Start Section: CategoryChips (2x2 Grid) + 6 Quick Evaluation Prompt Chips -->
+<section aria-label="Quick Start Prompts" class="space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<!-- Category 1 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-3.5 space-y-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-size:16px;">pie_chart</span>
+<span class="font-title-md text-title-md text-on-surface">Mutual Fund Facts &amp; Live NAVs</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high hover:text-on-surface transition-colors text-left" onclick="fillPrompt(this.innerText)" type="button">
+                  Parag Parikh Flexi Cap Direct TER &amp; NAV
+                </button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high hover:text-on-surface transition-colors text-left" onclick="fillPrompt(this.innerText)" type="button">
+                  HDFC Mid-Cap Opportunities exit load
+                </button>
+</div>
+</div>
+<!-- Category 2 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-3.5 space-y-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-size:16px;">candlestick_chart</span>
+<span class="font-title-md text-title-md text-on-surface">Stock Profiles &amp; Live Quotes</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high hover:text-on-surface transition-colors text-left" onclick="fillPrompt(this.innerText)" type="button">
+                  RELIANCE NSE live quote &amp; 52W range
+                </button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high hover:text-on-surface transition-colors text-left" onclick="fillPrompt(this.innerText)" type="button">
+                  TCS market cap &amp; P/E ratio
+                </button>
+</div>
+</div>
+<!-- Category 3 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-3.5 space-y-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-size:16px;">smartphone</span>
+<span class="font-title-md text-title-md text-on-surface">Groww Platform &amp; App Troubleshooting</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high hover:text-on-surface transition-colors text-left" onclick="fillPrompt(this.innerText)" type="button">
+                  UPI mandate autopay failed for SIP
+                </button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high hover:text-on-surface transition-colors text-left" onclick="fillPrompt(this.innerText)" type="button">
+                  T+1 settlement withdrawal timeline
+                </button>
+</div>
+</div>
+<!-- Category 4 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-3.5 space-y-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-size:16px;">gavel</span>
+<span class="font-title-md text-title-md text-on-surface">SEBI / AMFI Regulatory &amp; Fee Rules</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high hover:text-on-surface transition-colors text-left" onclick="fillPrompt(this.innerText)" type="button">
+                  SEBI LTCG &amp; STCG tax slabs on equity MFs
+                </button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-body-sm text-body-sm hover:bg-surface-container-high hover:text-on-surface transition-colors text-left" onclick="fillPrompt(this.innerText)" type="button">
+                  AMFI ARN &amp; stamp duty rules
+                </button>
+</div>
+</div>
+</div>
+<!-- 6 Quick Evaluation Prompt Chips -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Quick Eval:</span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" onclick="fillPrompt(this.innerText)" type="button">PPFAS Flexi Cap NAV</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" onclick="fillPrompt(this.innerText)" type="button">INFY NSE Quote</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" onclick="fillPrompt(this.innerText)" type="button">ELSS 3-yr Lock-in</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" onclick="fillPrompt(this.innerText)" type="button">SEBI STT Rate</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" onclick="fillPrompt(this.innerText)" type="button">SIP Pause Limit</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" onclick="fillPrompt(this.innerText)" type="button">NFO Cut-off Time</button>
+</div>
+</section>
+<!-- Sample Conversation Turn -->
+<section aria-label="Conversation Transcript" class="space-y-4">
+<!-- User Bubble -->
+<div class="flex justify-end">
+<div class="max-w-2xl bg-surface-container-high border border-outline-variant rounded-xl px-4 py-3 text-on-surface font-body-lg text-body-lg">
+              What is the Direct Plan TER, exit load, and latest NAV for Parag Parikh Flexi Cap Fund?
+            </div>
+</div>
+<!-- Grounded Assistant Card -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 space-y-4">
+<!-- Header Badges -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-primary/10 border border-primary/25 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined" style="font-size:14px;">verified</span>
+                  VERIFIED
+                </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant font-mono-sm text-mono-sm tabular-nums">
+                  3 / 3 sentences
+                </span>
+</div>
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary hover:underline" href="#support-queue">
+<span class="material-symbols-outlined" style="font-size:14px;">inbox</span>
+                Logged in Queue
+              </a>
+</div>
+<!-- <=3-Sentence Grounded Answer -->
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+              Parag Parikh Flexi Cap Fund (Direct Plan - Growth) has a Total Expense Ratio (TER) of 0.63% and an AMFI-reported NAV of ₹84.12 as of 24 Feb 2025. Exit load is 2.00% if redeemed within 365 days and 1.00% if redeemed between 366 and 730 days, with nil exit load thereafter. The scheme is benchmarked against the NIFTY 500 TRI and carries a Very High riskometer rating.
+            </p>
+<!-- Single Official Citation Link & Last Updated Footer -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant font-body-sm text-body-sm text-on-surface-variant">
+<a class="inline-flex items-center gap-1 text-primary hover:underline" href="#official-sources">
+<span class="material-symbols-outlined" style="font-size:14px;">link</span>
+<span>AMFI &amp; PPFAS AMC Official Scheme Document</span>
+</a>
+<span class="font-mono-sm text-mono-sm tabular-nums">Last updated: 24 Feb 2025, 21:00 IST</span>
+</div>
+<!-- Embedded FactCard (Mutual Fund Fact Card) -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">MUTUAL FUND FACT CARD</div>
+<div class="font-title-md text-title-md text-on-surface">Parag Parikh Flexi Cap Fund — Direct Growth</div>
+</div>
+<!-- AMFI NAV Highlight Box -->
+<div class="px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/25 text-right">
+<div class="font-label-sm text-label-sm text-primary">AMFI NAV</div>
+<div class="font-headline-sm text-headline-sm text-primary tabular-nums">₹84.12</div>
+</div>
+</div>
+<!-- 6-Cell Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+<div class="bg-surface-container border border-outline-variant rounded-lg p-2.5">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Direct Plan TER</div>
+<div class="font-mono-md text-mono-md text-on-surface tabular-nums mt-0.5">0.63%</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-2.5">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Minimum SIP</div>
+<div class="font-mono-md text-mono-md text-on-surface tabular-nums mt-0.5">₹1,000</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-2.5">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Lock-In Period</div>
+<div class="font-mono-md text-mono-md text-on-surface mt-0.5">Nil (Open-ended)</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-2.5">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Riskometer</div>
+<div class="font-body-md text-body-md text-error mt-0.5">Very High</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-2.5">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Benchmark</div>
+<div class="font-body-md text-body-md text-on-surface mt-0.5">NIFTY 500 TRI</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-2.5">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Latest NAV</div>
+<div class="font-mono-md text-mono-md text-on-surface tabular-nums mt-0.5">₹84.12 (24 Feb)</div>
+</div>
+</div>
+<!-- Full-Width Official Exit Load Slab -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Official Exit Load Slab</div>
+<div class="font-body-sm text-body-sm text-on-surface">
+                  2.00% if redeemed within 365 days from allotment; 1.00% if redeemed after 365 days but on or before 730 days; Nil after 730 days.
+                </div>
+</div>
+<!-- Official Source Link & Last Updated Footer -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-body-sm text-body-sm text-on-surface-variant">
+<a class="inline-flex items-center gap-1 text-secondary hover:underline" href="#official-sources">
+<span class="material-symbols-outlined" style="font-size:14px;">fact_check</span>
+<span>Official Source: AMFI NAVALL.txt &amp; PPFAS SID</span>
+</a>
+<span class="font-mono-sm text-mono-sm tabular-nums">Last updated: 24 Feb 2025</span>
+</div>
+</div>
+<!-- Embedded TrustDrawer (Expanded) -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden">
+<button class="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-surface-container hover:bg-surface-container-high transition-colors text-left" onclick="toggleTrustDrawer()" type="button">
+<div class="flex flex-wrap items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant transition-transform" id="trust-chevron" style="font-size:18px;">expand_less</span>
+<span class="font-title-md text-title-md text-on-surface">How This Answer Was Built</span>
+<span class="px-2 py-0.5 rounded-lg bg-tertiary/10 border border-tertiary/25 text-tertiary font-label-sm text-label-sm">
+                    Tier-1 Canonical Reuse
+                  </span>
+<span class="px-2 py-0.5 rounded-lg bg-primary/10 border border-primary/25 text-primary font-label-sm text-label-sm">
+                    PASS
+                  </span>
+<span class="px-2 py-0.5 rounded-lg bg-secondary/10 border border-secondary/25 text-secondary font-label-sm text-label-sm">
+                    FAQ Spike: #3
+                  </span>
+</div>
+<div class="flex items-center gap-3 font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">
+<span>412 ms</span>
+<span>846 tokens</span>
+</div>
+</button>
+<!-- Expanded Body -->
+<div class="p-4 space-y-4 border-t border-outline-variant" id="trust-drawer-body">
+<!-- 3-Column Summary -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3 space-y-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Retrieval Path</div>
+<div class="font-body-md text-body-md text-tertiary">Tier-1 Canonical + Live AMFI</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Cache hit on scheme_id=122639</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3 space-y-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Orchestrator &amp; Topic</div>
+<div class="font-body-md text-body-md text-on-surface">MF_FACTS_AND_NAV</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Confidence: 0.98</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3 space-y-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Adversarial Reviewer</div>
+<div class="font-body-md text-body-md text-primary">PASS (Zero Hallucination)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">3/3 sentences grounded</div>
+</div>
+</div>
+<!-- Tier-1 Canonical Reuse Callout -->
+<div class="flex items-start gap-2.5 p-3 rounded-lg bg-tertiary/10 border border-tertiary/25">
+<span class="material-symbols-outlined text-tertiary mt-0.5" style="font-size:16px;">auto_awesome</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+<span class="font-label-md text-label-md text-tertiary">Tier-1 Canonical Reuse:</span>
+                    Static scheme metadata (TER, exit load slab, benchmark) served from MCP-approved Canonical Explainer <span class="font-mono-sm text-mono-sm">CE-MF-122639-v4</span>; only daily NAV was fetched live from AMFI.
+                  </div>
+</div>
+<!-- Reviewer Flags -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Reviewer Flags:</span>
+<span class="px-2 py-0.5 rounded-lg bg-primary/10 border border-primary/25 text-primary font-label-sm text-label-sm">PII-Free</span>
+<span class="px-2 py-0.5 rounded-lg bg-primary/10 border border-primary/25 text-primary font-label-sm text-label-sm">Citation-Verified</span>
+<span class="px-2 py-0.5 rounded-lg bg-primary/10 border border-primary/25 text-primary font-label-sm text-label-sm">No-Advice-Guardrail</span>
+</div>
+<!-- Agent Tool Trajectory & Per-Agent Latency/Token Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3 space-y-2">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Agent Tool Trajectory</div>
+<ul class="space-y-1.5 font-mono-sm text-mono-sm text-on-surface">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>1. canonical_lookup("PPFAS_FLEXI_CAP")</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>2. amfi_nav_fetch(scheme_code="122639")</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>3. adversarial_grounding_check()</span>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3 space-y-2">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Per-Agent Latency &amp; Token Breakdown</div>
+<div class="space-y-1.5 font-mono-sm text-mono-sm tabular-nums">
+<div class="flex items-center justify-between text-on-surface">
+<span>Orchestrator</span>
+<span class="text-on-surface-variant">78 ms · 192 tok</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span>Tier-1 + AMFI Tool</span>
+<span class="text-on-surface-variant">214 ms · 410 tok</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span>Adversarial Reviewer</span>
+<span class="text-on-surface-variant">120 ms · 244 tok</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- 3. Bottom Composer -->
+<footer class="fixed bottom-0 left-64 right-0 z-30 bg-surface-container-low/95 backdrop-blur-sm border-t border-outline-variant px-6 py-3">
+<div class="max-w-5xl mx-auto space-y-2.5">
+<!-- Live Amber PIIWarningBanner -->
+<div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-error-container/25 border border-error/30 text-error" id="pii-banner">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-size:16px;">warning</span>
+<span class="font-label-md text-label-md">Pre-Flight Zero-PII Guard:</span>
+<span class="font-body-sm text-body-sm text-on-error-container">Detected PAN (1), Mobile (1) — scrub before sending to external LLM.</span>
+</div>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" onclick="scrubPII()" type="button">
+            Scrub Identifiers
+          </button>
+</div>
+<!-- Text Input with 60-Entity Smart Autocomplete Dropdown Preview + Send Button -->
+<div class="relative flex items-center gap-2">
+<!-- 60-Entity Smart Autocomplete Dropdown Preview -->
+<div class="hidden absolute bottom-full left-0 right-24 mb-1.5 bg-surface-container-high border border-outline-variant rounded-xl p-1.5 shadow-lg z-40" id="autocomplete-preview">
+<div class="px-2.5 py-1 font-label-sm text-label-sm text-on-surface-variant flex items-center justify-between">
+<span>60-Entity Smart Autocomplete</span>
+<span class="font-mono-sm text-mono-sm">AMFI / NSE / SEBI</span>
+</div>
+<button class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-surface-container text-left font-body-sm text-body-sm text-on-surface" onclick="selectEntity('Parag Parikh Flexi Cap Fund')" type="button">
+<span>Parag Parikh Flexi Cap Fund</span>
+<span class="font-mono-sm text-mono-sm text-primary">MF · 122639</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-surface-container text-left font-body-sm text-body-sm text-on-surface" onclick="selectEntity('HDFC Mid-Cap Opportunities Fund')" type="button">
+<span>HDFC Mid-Cap Opportunities Fund</span>
+<span class="font-mono-sm text-mono-sm text-primary">MF · 118989</span>
+</button>
+<button class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-surface-container text-left font-body-sm text-body-sm text-on-surface" onclick="selectEntity('RELIANCE (Reliance Industries Ltd)')" type="button">
+<span>RELIANCE (Reliance Industries Ltd)</span>
+<span class="font-mono-sm text-mono-sm text-secondary">NSE · EQ</span>
+</button>
+</div>
+<input class="flex-1 h-9 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="chat-input" onblur="setTimeout(hideAutocomplete, 150)" onfocus="showAutocomplete()" placeholder="Ask about any Mutual Fund NAV, NSE/BSE stock quote, Groww app flow, or SEBI rule..." type="text" value="Check SIP status for PAN ABCDE1234F and +91 9876543210"/>
+<button class="h-9 px-4 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:opacity-90 transition-opacity inline-flex items-center gap-1.5 shrink-0" type="button">
+<span>Send</span>
+<span class="material-symbols-outlined" style="font-size:16px;">send</span>
+</button>
+</div>
+</div>
+</footer>
+</div>
+<script>
+    function toggleTrustDrawer() {
+      const body = document.getElementById('trust-drawer-body');
+      const chevron = document.getElementById('trust-chevron');
+      body.classList.toggle('hidden');
+      chevron.textContent = body.classList.contains('hidden') ? 'expand_more' : 'expand_less';
+    }
+
+    function scrubPII() {
+      const input = document.getElementById('chat-input');
+      input.value = input.value
+        .replace(/[A-Z]{5}[0-9]{4}[A-Z]/g, '[REDACTED_PAN]')
+        .replace(/(\+91[\s-]?)?[6-9]\d{9}/g, '[REDACTED_MOBILE]');
+      document.getElementById('pii-banner').classList.add('hidden');
+    }
+
+    function fillPrompt(text) {
+      const input = document.getElementById('chat-input');
+      input.value = text.trim();
+      input.focus();
+    }
+
+    function showAutocomplete() {
+      document.getElementById('autocomplete-preview').classList.remove('hidden');
+    }
+
+    function hideAutocomplete() {
+      document.getElementById('autocomplete-preview').classList.add('hidden');
+    }
+
+    function selectEntity(entity) {
+      document.getElementById('chat-input').value = 'What is the latest NAV, TER, and exit load for ' + entity + '?';
+      hideAutocomplete();
+    }
+
+    function resetSession() {
+      document.getElementById('chat-input').value = '';
+      document.getElementById('chat-input').focus();
+    }
+  </script>
+</body></html>

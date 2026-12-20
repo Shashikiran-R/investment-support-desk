@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atomic MCP Approval Gate — Investment Support Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#0b1326",
+            "surface-dim": "#0b1326",
+            "secondary-container": "#00a2e6",
+            "secondary": "#89ceff",
+            "surface-bright": "#31394d",
+            "inverse-primary": "#006c49",
+            "on-background": "#dae2fd",
+            "tertiary-fixed": "#e9ddff",
+            "primary-container": "#10b981",
+            "on-secondary-container": "#00344e",
+            "primary-fixed-dim": "#4edea3",
+            "outline": "#86948a",
+            "on-primary": "#003824",
+            "surface-container-highest": "#2d3449",
+            "surface-tint": "#4edea3",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary": "#3c0091",
+            "secondary-fixed": "#c9e6ff",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#060e20",
+            "on-primary-container": "#00422b",
+            "on-secondary": "#00344d",
+            "on-primary-fixed": "#002113",
+            "inverse-surface": "#dae2fd",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-high": "#222a3d",
+            "tertiary-container": "#b090ff",
+            "on-surface-variant": "#bbcabf",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed-variant": "#004c6e",
+            "surface": "#0b1326",
+            "secondary-fixed-dim": "#89ceff",
+            "outline-variant": "#3c4a42",
+            "on-surface": "#dae2fd",
+            "tertiary-fixed-dim": "#d0bcff",
+            "on-tertiary-fixed": "#23005c",
+            "tertiary": "#d0bcff",
+            "primary": "#4edea3",
+            "surface-container-low": "#131b2e",
+            "inverse-on-surface": "#283044",
+            "surface-container": "#171f33",
+            "surface-variant": "#2d3449",
+            "on-secondary-fixed": "#001e2f",
+            "error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#5516be",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["IBM Plex Sans"],
+            "headline-lg": ["Geist"],
+            "body-sm": ["IBM Plex Sans"],
+            "mono-md": ["JetBrains Mono"],
+            "label-sm": ["Geist"],
+            "mono-sm": ["JetBrains Mono"],
+            "body-md": ["IBM Plex Sans"],
+            "title-md": ["Geist"],
+            "headline-md": ["Geist"],
+            "headline-sm": ["Geist"],
+            "label-md": ["Geist"]
+          },
+          "fontSize": {
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "mono-md": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "mono-sm": ["11px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-md": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Persistent Left SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between p-4 z-40 border-r border-outline-variant dark:border-outline-variant bg-surface-container-low dark:bg-surface-container-low">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-1">
+<div aria-label="Emerald G icon badge" class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="font-title-md text-title-md text-on-primary-container">G</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-title-md font-title-md text-on-surface dark:text-on-surface truncate">Investment Support Desk</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Groww Dual-Loop Agentic RAG</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center justify-between py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#investor-chat">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined">chat</span>
+<span>Investor Chat</span>
+</span>
+</a>
+<a class="flex items-center justify-between py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#portfolio-facts">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined">pie_chart</span>
+<span>Portfolio Facts</span>
+</span>
+</a>
+<a class="flex items-center justify-between py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#support-queue">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined">inbox</span>
+<span>Support Queue</span>
+</span>
+</a>
+<a class="flex items-center justify-between py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#weekly-pulse">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined">analytics</span>
+<span>Weekly Pulse</span>
+</span>
+</a>
+<a aria-current="page" class="flex items-center justify-between py-2 rounded-r-lg text-label-md font-label-md text-primary dark:text-primary border-l-2 border-primary dark:border-primary pl-3 bg-surface-container hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-98 transition-all duration-150" href="#approvals">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span>Approval Gate (MCP)</span>
+</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-container/15 border border-primary/25 text-primary font-mono-sm text-mono-sm tabular-nums" id="sidebar-pending-badge">4</span>
+</a>
+<a class="flex items-center justify-between py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#official-sources">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Official Sources</span>
+</span>
+</a>
+<a class="flex items-center justify-between py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#canonical-explainers">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Canonical Explainers</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Footer Runtime Status -->
+<div class="pt-4 border-t border-outline-variant">
+<a class="flex items-center justify-between py-2 px-3 rounded-lg text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-98 transition-all duration-150" href="#runtime">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary">dns</span>
+<span>FastAPI Runtime</span>
+</span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen p-space-xl">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
+<!-- 1. PageHeader -->
+<header class="flex flex-col gap-space-xs border-b border-outline-variant pb-space-lg">
+<span class="font-label-sm text-label-sm text-primary tracking-wider">HUMAN-IN-THE-LOOP GOVERNANCE</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Atomic MCP Approval Gate</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Inspect SHA-256 manifests, scrub PII, and authorize external MCP actions</p>
+</header>
+<!-- 2. View Tabs & Status Filters -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<!-- View Tabs: Manifests vs Audit -->
+<div class="inline-flex items-center p-1 rounded-xl bg-surface-container-low border border-outline-variant" role="tablist">
+<button aria-selected="true" class="view-tab px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high text-on-surface transition-all duration-150" id="tab-manifests" role="tab" type="button">
+            Manifests
+          </button>
+<button aria-selected="false" class="view-tab px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150" id="tab-audit" role="tab" type="button">
+            Audit
+          </button>
+</div>
+<!-- Status Filters: all, pending, EXECUTED, REJECTED -->
+<div aria-label="Status Filters" class="inline-flex items-center gap-space-xs" role="group">
+<button class="status-filter px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-high text-on-surface border border-outline-variant transition-all duration-150" data-filter="all" type="button">all</button>
+<button class="status-filter px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface transition-all duration-150" data-filter="pending" type="button">pending</button>
+<button class="status-filter px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface transition-all duration-150" data-filter="EXECUTED" type="button">EXECUTED</button>
+<button class="status-filter px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface transition-all duration-150" data-filter="REJECTED" type="button">REJECTED</button>
+</div>
+</div>
+<!-- 3. Action Manifest Cards -->
+<section class="grid grid-cols-1 gap-space-lg" id="manifests-container">
+<!-- Card 1: APPEND_PULSE_GDOC -->
+<article class="manifest-card bg-surface-container border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md" data-status="pending">
+<div class="flex flex-wrap items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-md text-title-md text-on-surface font-mono-md">APPEND_PULSE_GDOC</span>
+<span class="status-badge px-2 py-0.5 rounded bg-secondary-container/10 border border-secondary/25 text-secondary font-label-sm text-label-sm">pending</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Appends Weekly Pulse executive summary (W42) to shared Google Doc `Groww_Support_Pulse_2025`.</p>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SHA-256</span>
+<code class="font-mono-sm text-mono-sm text-primary tabular-nums">8f4e2a9c1b7d...3e90a1c4</code>
+</div>
+</div>
+<!-- Amber PIIWarningBanner -->
+<div class="pii-banner flex flex-wrap items-center justify-between gap-space-sm px-3 py-2 rounded-lg bg-tertiary-container/10 border border-tertiary/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+<span class="font-label-md text-label-md text-tertiary">Pre-Flight Zero-PII Guard</span>
+<span class="pii-detail font-body-sm text-body-sm text-on-surface-variant">1 identifier detected (`PAN: ABCDE1234F`) in draft payload.</span>
+</div>
+<button class="scrub-btn px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all duration-150" type="button">
+              Scrub Identifiers
+            </button>
+</div>
+<!-- Inline Payload Editor + Diff Preview -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Inline Payload Editor</label>
+<span class="cap-counter font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">42 / 120 words · 3 / 5 bullets</span>
+</div>
+<textarea class="payload-editor w-full rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-mono-md text-mono-md p-2.5 focus:border-primary focus:ring-1 focus:ring-primary" rows="4">• T+1 settlement queries rose 14% WoW following SEBI circular.
+• 82% of margin-pledge tickets resolved via Tier-1 Canonical RAG.
+• Escalation sample: Investor PAN ABCDE1234F flagged for manual review.</textarea>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live Edit Diff Preview</span>
+<div class="diff-preview rounded-lg bg-surface-container-lowest border border-outline-variant p-2.5 font-mono-md text-mono-md flex flex-col gap-1 overflow-x-auto">
+<div class="px-1.5 py-0.5 rounded bg-primary-container/10 text-primary">+ • T+1 settlement queries rose 14% WoW following SEBI circular.</div>
+<div class="px-1.5 py-0.5 rounded bg-primary-container/10 text-primary">+ • 82% of margin-pledge tickets resolved via Tier-1 Canonical RAG.</div>
+<div class="px-1.5 py-0.5 rounded bg-error-container/20 text-error line-through">− • Escalation sample: Investor PAN ABCDE1234F flagged for manual review.</div>
+</div>
+</div>
+</div>
+<!-- Isolated Action Buttons -->
+<div class="flex items-center justify-end gap-space-sm pt-space-xs border-t border-outline-variant">
+<button class="reject-btn px-3 py-1.5 rounded-lg bg-error-container/20 border border-error/30 text-error hover:bg-error-container/40 font-label-md text-label-md transition-all duration-150" type="button">
+              Reject
+            </button>
+<button class="approve-btn px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-semibold transition-all duration-150" type="button">
+              Approve &amp; Execute
+            </button>
+</div>
+</article>
+<!-- Card 2: DRAFT_PULSE_GMAIL -->
+<article class="manifest-card bg-surface-container border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md" data-status="pending">
+<div class="flex flex-wrap items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-md text-title-md text-on-surface font-mono-md">DRAFT_PULSE_GMAIL</span>
+<span class="status-badge px-2 py-0.5 rounded bg-secondary-container/10 border border-secondary/25 text-secondary font-label-sm text-label-sm">pending</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Creates Gmail draft addressed to `ops-leadership@groww.in` with Weekly Pulse digest.</p>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SHA-256</span>
+<code class="font-mono-sm text-mono-sm text-primary tabular-nums">4c91d0e7a2b5...77f18b02</code>
+</div>
+</div>
+<div class="pii-banner flex flex-wrap items-center justify-between gap-space-sm px-3 py-2 rounded-lg bg-tertiary-container/10 border border-tertiary/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+<span class="font-label-md text-label-md text-tertiary">Pre-Flight Zero-PII Guard</span>
+<span class="pii-detail font-body-sm text-body-sm text-on-surface-variant">1 identifier detected (`Client ID: GRW-994120`) in recipient note.</span>
+</div>
+<button class="scrub-btn px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all duration-150" type="button">
+              Scrub Identifiers
+            </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Inline Payload Editor</label>
+<span class="cap-counter font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">36 / 100 words · 2 / 4 bullets</span>
+</div>
+<textarea class="payload-editor w-full rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-mono-md text-mono-md p-2.5 focus:border-primary focus:ring-1 focus:ring-primary" rows="4">• Weekly SLA adherence held at 99.2% across 1,420 support threads.
+• Zero-PII gate blocked 3 outbound drafts containing Client ID GRW-994120.</textarea>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live Edit Diff Preview</span>
+<div class="diff-preview rounded-lg bg-surface-container-lowest border border-outline-variant p-2.5 font-mono-md text-mono-md flex flex-col gap-1 overflow-x-auto">
+<div class="px-1.5 py-0.5 rounded bg-primary-container/10 text-primary">+ • Weekly SLA adherence held at 99.2% across 1,420 support threads.</div>
+<div class="px-1.5 py-0.5 rounded bg-error-container/20 text-error line-through">− • Zero-PII gate blocked 3 outbound drafts containing Client ID GRW-994120.</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs border-t border-outline-variant">
+<button class="reject-btn px-3 py-1.5 rounded-lg bg-error-container/20 border border-error/30 text-error hover:bg-error-container/40 font-label-md text-label-md transition-all duration-150" type="button">
+              Reject
+            </button>
+<button class="approve-btn px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-semibold transition-all duration-150" type="button">
+              Approve &amp; Execute
+            </button>
+</div>
+</article>
+<!-- Card 3: APPEND_EXPLAINER_GDOC -->
+<article class="manifest-card bg-surface-container border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md" data-status="pending">
+<div class="flex flex-wrap items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-md text-title-md text-on-surface font-mono-md">APPEND_EXPLAINER_GDOC</span>
+<span class="status-badge px-2 py-0.5 rounded bg-secondary-container/10 border border-secondary/25 text-secondary font-label-sm text-label-sm">pending</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Appends updated `ASBA_UPI_Mandate_Revocation` explainer to Canonical Review Google Doc.</p>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SHA-256</span>
+<code class="font-mono-sm text-mono-sm text-primary tabular-nums">19b7f3c80d4e...52a9c11f</code>
+</div>
+</div>
+<div class="pii-banner flex flex-wrap items-center justify-between gap-space-sm px-3 py-2 rounded-lg bg-tertiary-container/10 border border-tertiary/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+<span class="font-label-md text-label-md text-tertiary">Pre-Flight Zero-PII Guard</span>
+<span class="pii-detail font-body-sm text-body-sm text-on-surface-variant">0 PII tokens detected. Ready for canonical review.</span>
+</div>
+<button class="scrub-btn px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all duration-150" type="button">
+              Scrub Identifiers
+            </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Inline Payload Editor</label>
+<span class="cap-counter font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">29 / 150 words · 2 / 6 bullets</span>
+</div>
+<textarea class="payload-editor w-full rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-mono-md text-mono-md p-2.5 focus:border-primary focus:ring-1 focus:ring-primary" rows="4">• UPI ASBA mandates auto-release within T+1 market close if allotment fails.
+• Investors can revoke pending mandates prior to 5:00 PM IST cut-off.</textarea>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live Edit Diff Preview</span>
+<div class="diff-preview rounded-lg bg-surface-container-lowest border border-outline-variant p-2.5 font-mono-md text-mono-md flex flex-col gap-1 overflow-x-auto">
+<div class="px-1.5 py-0.5 rounded bg-primary-container/10 text-primary">+ • UPI ASBA mandates auto-release within T+1 market close if allotment fails.</div>
+<div class="px-1.5 py-0.5 rounded bg-error-container/20 text-error line-through">− • UPI ASBA mandates release within 24 hours of allotment.</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs border-t border-outline-variant">
+<button class="reject-btn px-3 py-1.5 rounded-lg bg-error-container/20 border border-error/30 text-error hover:bg-error-container/40 font-label-md text-label-md transition-all duration-150" type="button">
+              Reject
+            </button>
+<button class="approve-btn px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-semibold transition-all duration-150" type="button">
+              Approve &amp; Execute
+            </button>
+</div>
+</article>
+<!-- Card 4: PUBLISH_CANONICAL_EXPLAINER -->
+<article class="manifest-card bg-surface-container border border-outline-variant rounded-xl p-space-lg flex flex-col gap-space-md" data-status="pending">
+<div class="flex flex-wrap items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-md text-title-md text-on-surface font-mono-md">PUBLISH_CANONICAL_EXPLAINER</span>
+<span class="status-badge px-2 py-0.5 rounded bg-secondary-container/10 border border-secondary/25 text-secondary font-label-sm text-label-sm">pending</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Promotes `SEBI_Peak_Margin_Penalty_FAQ` v2.4 to live Tier-1 Vector Index.</p>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SHA-256</span>
+<code class="font-mono-sm text-mono-sm text-primary tabular-nums">e02a6d44b819...90c3f7e1</code>
+</div>
+</div>
+<div class="pii-banner flex flex-wrap items-center justify-between gap-space-sm px-3 py-2 rounded-lg bg-tertiary-container/10 border border-tertiary/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+<span class="font-label-md text-label-md text-tertiary">Pre-Flight Zero-PII Guard</span>
+<span class="pii-detail font-body-sm text-body-sm text-on-surface-variant">0 PII tokens detected. Verified against SEBI Circular SMD/2025/08.</span>
+</div>
+<button class="scrub-btn px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all duration-150" type="button">
+              Scrub Identifiers
+            </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Inline Payload Editor</label>
+<span class="cap-counter font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">31 / 120 words · 2 / 4 bullets</span>
+</div>
+<textarea class="payload-editor w-full rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-mono-md text-mono-md p-2.5 focus:border-primary focus:ring-1 focus:ring-primary" rows="4">• Intraday peak margin snapshots occur 4 times daily at random intervals.
+• Shortfall penalties are levied by clearing corporations, not Groww.</textarea>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live Edit Diff Preview</span>
+<div class="diff-preview rounded-lg bg-surface-container-lowest border border-outline-variant p-2.5 font-mono-md text-mono-md flex flex-col gap-1 overflow-x-auto">
+<div class="px-1.5 py-0.5 rounded bg-primary-container/10 text-primary">+ • Intraday peak margin snapshots occur 4 times daily at random intervals.</div>
+<div class="px-1.5 py-0.5 rounded bg-error-container/20 text-error line-through">− • Margin snapshots occur twice daily at market open and close.</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs border-t border-outline-variant">
+<button class="reject-btn px-3 py-1.5 rounded-lg bg-error-container/20 border border-error/30 text-error hover:bg-error-container/40 font-label-md text-label-md transition-all duration-150" type="button">
+              Reject
+            </button>
+<button class="approve-btn px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-semibold transition-all duration-150" type="button">
+              Approve &amp; Execute
+            </button>
+</div>
+</article>
+</section>
+<!-- Audit View (Hidden by default, toggled via View Tabs) -->
+<section class="hidden bg-surface-container border border-outline-variant rounded-xl overflow-hidden" id="audit-container">
+<div class="p-space-lg border-b border-outline-variant flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">MCP Execution Audit Log</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">Immutable SHA-256 Ledger</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="px-space-lg py-3 flex items-center justify-between font-mono-md text-mono-md">
+<span class="text-on-surface">APPEND_PULSE_GDOC</span>
+<span class="text-on-surface-variant">8f4e2a9c...3e90a1c4</span>
+<span class="text-secondary">pending</span>
+</div>
+<div class="px-space-lg py-3 flex items-center justify-between font-mono-md text-mono-md">
+<span class="text-on-surface">DRAFT_PULSE_GMAIL</span>
+<span class="text-on-surface-variant">4c91d0e7...77f18b02</span>
+<span class="text-secondary">pending</span>
+</div>
+<div class="px-space-lg py-3 flex items-center justify-between font-mono-md text-mono-md">
+<span class="text-on-surface">APPEND_EXPLAINER_GDOC</span>
+<span class="text-on-surface-variant">19b7f3c8...52a9c11f</span>
+<span class="text-secondary">pending</span>
+</div>
+<div class="px-space-lg py-3 flex items-center justify-between font-mono-md text-mono-md">
+<span class="text-on-surface">PUBLISH_CANONICAL_EXPLAINER</span>
+<span class="text-on-surface-variant">e02a6d44...90c3f7e1</span>
+<span class="text-secondary">pending</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+    (function () {
+      const manifestsContainer = document.getElementById('manifests-container');
+      const auditContainer = document.getElementById('audit-container');
+      const tabManifests = document.getElementById('tab-manifests');
+      const tabAudit = document.getElementById('tab-audit');
+      const filterButtons = document.querySelectorAll('.status-filter');
+      const cards = document.querySelectorAll('.manifest-card');
+      const pendingBadge = document.getElementById('sidebar-pending-badge');
+
+      function updatePendingBadge() {
+        const count = Array.from(cards).filter(c => c.dataset.status === 'pending').length;
+        pendingBadge.textContent = count;
+      }
+
+      // View Tabs
+      tabManifests.addEventListener('click', () => {
+        manifestsContainer.classList.remove('hidden');
+        auditContainer.classList.add('hidden');
+        tabManifests.classList.add('bg-surface-container-high', 'text-on-surface');
+        tabManifests.classList.remove('text-on-surface-variant');
+        tabAudit.classList.remove('bg-surface-container-high', 'text-on-surface');
+        tabAudit.classList.add('text-on-surface-variant');
+      });
+
+      tabAudit.addEventListener('click', () => {
+        manifestsContainer.classList.add('hidden');
+        auditContainer.classList.remove('hidden');
+        tabAudit.classList.add('bg-surface-container-high', 'text-on-surface');
+        tabAudit.classList.remove('text-on-surface-variant');
+        tabManifests.classList.remove('bg-surface-container-high', 'text-on-surface');
+        tabManifests.classList.add('text-on-surface-variant');
+      });
+
+      // Status Filters
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterButtons.forEach(b => {
+            b.classList.remove('bg-surface-container-high', 'text-on-surface');
+            b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface-container-high', 'text-on-surface');
+          btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+
+          cards.forEach(card => {
+            if (filter === 'all' || card.dataset.status === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Card Interactions
+      cards.forEach(card => {
+        const scrubBtn = card.querySelector('.scrub-btn');
+        const piiDetail = card.querySelector('.pii-detail');
+        const editor = card.querySelector('.payload-editor');
+        const counter = card.querySelector('.cap-counter');
+        const approveBtn = card.querySelector('.approve-btn');
+        const rejectBtn = card.querySelector('.reject-btn');
+        const badge = card.querySelector('.status-badge');
+
+        if (scrubBtn && editor) {
+          scrubBtn.addEventListener('click', () => {
+            editor.value = editor.value
+              .replace(/ABCDE1234F/g, '[REDACTED_PAN]')
+              .replace(/GRW-994120/g, '[REDACTED_CLIENT_ID]');
+            piiDetail.textContent = '0 PII tokens detected. Identifiers scrubbed.';
+            scrubBtn.textContent = 'Scrubbed';
+            scrubBtn.disabled = true;
+            scrubBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          });
+        }
+
+        if (editor && counter) {
+          editor.addEventListener('input', () => {
+            const words = editor.value.trim() ? editor.value.trim().split(/\s+/).length : 0;
+            const bullets = (editor.value.match(/^[•\-]/gm) || []).length;
+            counter.textContent = `${words} / 120 words · ${bullets} / 5 bullets`;
+          });
+        }
+
+        if (approveBtn) {
+          approveBtn.addEventListener('click', () => {
+            card.dataset.status = 'EXECUTED';
+            badge.textContent = 'EXECUTED';
+            badge.className = 'status-badge px-2 py-0.5 rounded bg-primary-container/15 border border-primary/30 text-primary font-label-sm text-label-sm';
+            updatePendingBadge();
+          });
+        }
+
+        if (rejectBtn) {
+          rejectBtn.addEventListener('click', () => {
+            card.dataset.status = 'REJECTED';
+            badge.textContent = 'REJECTED';
+            badge.className = 'status-badge px-2 py-0.5 rounded bg-error-container/20 border border-error/30 text-error font-label-sm text-label-sm';
+            updatePendingBadge();
+          });
+        }
+      });
+    })();
+  </script>
+</body></html>

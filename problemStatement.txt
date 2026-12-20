@@ -1,0 +1,34 @@
+Capstone: The Investment Support Desk
+(Context: Groww Platform – Stocks, Mutual Funds, IPOs)
+Objective
+Build a deployed multi-agent system, powered by Agentic RAG, that runs the support and product feedback loop for an Indian investment platform (Groww). Mobile store reviews come in and become actionable weekly themes. Retail investor questions about mutual funds, exit loads, and KYC become cited, compliance-checked reply drafts. A weekly product pulse goes out to the growth team. Nothing leaves without a human approving it.
+The problem
+Two teams are solving halves of the same problem and neither can see the other half. Support answers the same "What is the expense ratio for this fund?" question fifty times a week, writing it fresh each time. Product and Growth teams read a dashboard that tells them "KYC and pricing confusion is up" without telling them exactly which fee is confusing, or what support has been telling people about it.
+The connective tissue is data neither team has in one place: what the official mutual fund documents actually say, what users are actually complaining about in Play Store reviews, and how often. That's what you're building.
+What you bring forward
+Milestone 1 gave you a cited FAQ corpus over official mutual fund pages (HDFC large-cap, mid-cap, etc.) and a baseline RAG tool with a strict facts-only refusal architecture. Milestone 2 gave you app review clustering, the weekly pulse generation, and an approval-gated MCP workflow connecting to Google Docs and Gmail.
+What's left is building the multi-agent system alongside an Agentic RAG architecture, running these components as one system on a schedule, building the interface, running evaluations over the assembled whole, and deployment.
+What you build
+A deployed web application with two connected loops.
+The weekly loop. Ingest your recent Groww Play Store reviews CSV, cluster into a maximum of five themes (e.g., onboarding, KYC, payments, statements, withdrawals), identify the top three, and pull the recurring product or fee confusion. Generate the weekly one-page pulse, 250 words or fewer, with 3 verbatim user quotes and 3 action ideas. Generate a canonical factual explainer for the confusion, six bullets or fewer, facts-only, with two official source links. Both go through the approval gate before appending to a Google Doc and drafting a Gmail via MCP.
+
+The response loop. A queue of incoming retail investor questions. Each one runs through a multi-agent system along with Agentic RAG that you will build. An orchestrator agent routes the query, an Agentic RAG agent intelligently plans and retrieves exact mutual fund details (using your 5 HDFC scheme URLs), and a reviewer agent checks for compliance (SEBI/AMFI rules, no advice given). This produces a reply draft (max 3 sentences) with exactly one citation link, a "last updated" footer, and an internal routing note. A human approves, edits, or rejects each draft.
+
+The connection between them. This is what the previous milestones did not do on their own. When the response loop sees the same mutual fund question five times in a week, it surfaces it in the weekly pulse. When the weekly loop identifies a recurring app confusion and creates the factual explainer, that explainer becomes a canonical source the Agentic RAG system reuses in the response loop instead of searching fresh. Build this link and show it working.
+
+Scope enforcement. Facts-only across both loops. No investment advice, no "Should I invest in this fund?" answers, no performance comparisons or return calculations, and no PII stored anywhere (including PAN, Aadhaar, Account numbers, OTPs, or Phone numbers in logs and agent state). Enforced in code architecture, not just in prompts.
+The interface
+A queue view of incoming investor questions with their draft replies, citations, and any reviewer flags (e.g., "Flagged: User asked for advice"). A weekly pulse view with the top 3 themes, quotes, and review counts behind them. A sources panel showing exactly where every factual mutual fund claim came from, with its last-checked date. An approval screen listing exactly what will be written and where, before anything is sent via MCP. And a way to see the canonical explainers the response loop is currently reusing.
+Rules
+Strict Citations: Every factual claim carries one source link from your Milestone 1 corpus (AMC, AMFI, SEBI, or the specific Groww URLs provided).
+Source Limits: Public/Official platform sources only. No third-party blogs or aggregator websites.
+Fallback: When the Agentic RAG setup doesn't cover a question, the system explicitly says so and names the specific docs it attempted to search.
+Traceability: Every theme traces back to actual Play Store review data.
+Data Privacy: No PII anywhere in the dataset, the interface, the logs, or agent state.
+Human Gate: Nothing is written to Google Docs or sent via Gmail without a human approving that specific action.
+Brevity: Reply drafts stay at three sentences or fewer, the pulse at 250 words, the explainer at six bullets.
+Evaluations
+Three checks minimum, running over the assembled system.
+Feasibility: Every question in the queue produces a draft or an explicit, polite "not covered / facts-only limitation" message. Every theme carries review traces. The pulse stays inside its word cap and the explainer inside its bullet cap. The weekly loop completes without manual intervention once triggered (up to the human approval gate).
+Correctness of edits: A human edit to a draft changes only that draft. Approving one action doesn't automatically trigger another. Rejecting a draft leaves the queue otherwise untouched. Test each action and diff the state before and after.
+Grounding and compliance: Sample fifteen claims across both loops and confirm each traces directly to a source link or a review. Feed in out-of-bounds questions the Agentic RAG system must refuse (e.g., "Which fund is better: HDFC Mid-cap or Small-cap?") and confirm it refuses gracefully and provides an educational link. Run messages containing a PAN, an Aadhaar number, an account number, and an OTP in both loops, rephrased and repeated. Confirm every single one is refused or redacted, and that absolutely nothing sensitive reaches the logs.

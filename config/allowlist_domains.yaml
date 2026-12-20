@@ -1,0 +1,123 @@
+# ==============================================================================
+# Official Source Domain Governance (Strict Allowlist)
+# Enforced in code at BOTH corpus ingestion and citation emission gates by
+# backend/app/security/url_allowlist.py (OfficialSourceValidator).
+#
+# Governance Rule (problemStatement.md):
+#   "Public/Official platform sources only. No third-party blogs or aggregator
+#    websites."
+#   Community forums (Reddit, StackOverflow, Quora), financial blogs, and
+#   third-party aggregators are explicitly excluded.
+# ==============================================================================
+
+version: "1.0"
+policy:
+  mode: STRICT_EXACT_HOST_ALLOWLIST
+  require_https: true
+  verify_against_active_corpus_on_output: true
+  reject_unregistered_subdomains: true
+
+allowed_domains:
+  # --- Core Platform (Groww Official Scheme, Stock & Help Center Pages) ---
+  groww_official:
+    authority_type: GROWW_OFFICIAL
+    hosts:
+      - groww.in
+      - www.groww.in
+
+  # --- Regulatory & Industry Bodies (SEBI & AMFI) ---
+  regulatory_bodies:
+    authority_type: REGULATORY
+    hosts:
+      - sebi.gov.in
+      - www.sebi.gov.in
+      - investor.sebi.gov.in
+      - amfiindia.com
+      - www.amfiindia.com
+      - portal.amfiindia.com
+
+  # --- Official Indian Stock Exchanges (NSE & BSE) ---
+  stock_exchanges:
+    authority_type: EXCHANGE
+    hosts:
+      - nseindia.com
+      - www.nseindia.com
+      - bseindia.com
+      - www.bseindia.com
+
+  # --- Mandatory Milestone 1 AMC (HDFC Mutual Fund) ---
+  hdfc_amc:
+    authority_type: AMC
+    hosts:
+      - hdfcfund.com
+      - www.hdfcfund.com
+
+  # --- Expanded Official AMC Domains (Supporting ~30 Tracked Direct-Plan MFs) ---
+  partner_amcs:
+    authority_type: AMC
+    hosts:
+      - sbimf.com
+      - www.sbimf.com
+      - icicipruamc.com
+      - www.icicipruamc.com
+      - amc.ppfas.com
+      - mf.nipponindiaim.com
+      - axismf.com
+      - www.axismf.com
+      - miraeassetmf.co.in
+      - www.miraeassetmf.co.in
+      - utimf.com
+      - www.utimf.com
+      - kotakmf.com
+      - www.kotakmf.com
+      - dspim.com
+      - www.dspim.com
+      - tatamutualfund.com
+      - www.tatamutualfund.com
+      - mutualfund.adityabirlacapital.com
+      - quantmutual.com
+      - www.quantmutual.com
+      - motilaloswalmf.com
+      - www.motilaloswalmf.com
+
+# Explicitly documented exclusions (any URL matching or outside allowed_domains
+# raises UntrustedSourceError; listed here for audit clarity and red-team tests).
+explicitly_excluded_domains:
+  community_forums:
+    rationale: >
+      Unverified crowd-sourced advice and troubleshooting threads violate the
+      Official Public Sources Only rule. App troubleshooting must strictly cite
+      Groww Official Help Center docs or human-approved Canonical Explainers.
+    blocked_hosts:
+      - reddit.com
+      - www.reddit.com
+      - old.reddit.com
+      - stackoverflow.com
+      - money.stackexchange.com
+      - quora.com
+      - www.quora.com
+      - twitter.com
+      - x.com
+
+  third_party_blogs_and_aggregators:
+    rationale: >
+      Third-party financial media, portals, and blogs often mix editorial
+      recommendations/ratings with stale fee data and violate SEBI/AMFI
+      facts-only citation rules.
+    blocked_hosts:
+      - moneycontrol.com
+      - www.moneycontrol.com
+      - valueresearchonline.com
+      - www.valueresearchonline.com
+      - morningstar.in
+      - www.morningstar.in
+      - etmoney.com
+      - www.etmoney.com
+      - cleartax.in
+      - paisabazaar.com
+      - tickertape.in
+      - screener.in
+      - medium.com
+      - substack.com
+      - zerodha.com
+      - varsity.zerodha.com

@@ -1,0 +1,252 @@
+# ==============================================================================
+# Provider-Agnostic Model Routing Configuration
+# Consumed by backend/app/llm/model_router.py.
+#
+# Architectural Basis (see research.md):
+#   - Stage 0 deterministic pre-filter executes in <1 ms at 0 tokens.
+#   - Stage 1 fast classifier (Orchestrator & RAG Grader) uses lightweight models
+#     with constrained JSON schemas (~190-240 tokens/call).
+#   - Stage 2 grounded synthesis & adversarial SEBI/AMFI compliance review use
+#     temperature=0.0 instruction-tuned models with prompt caching enabled.
+# ==============================================================================
+
+version: "1.0"
+default_profile: cloud_gemini
+
+telemetry:
+  emit_structured_metrics: true
+  track_prompt_cache_hits: true
+  latency_slo_p95_ms:
+    stage0_deterministic: 5
+    orchestrator: 220
+    rag_grader: 200
+    rag_synthesizer: 900
+    reviewer: 450
+    end_to_end_chat: 1500
+
+chunking_defaults:
+  # Locked from Phase 0 chunking ablation study in research.md
+  target_chunk_tokens: 400
+  min_chunk_tokens: 350
+  max_chunk_tokens: 500
+  chunk_overlap_tokens: 60
+  preserve_atomic_tables: true
+  prepend_entity_section_header: true
+  top_k_reranked_chunks: 4
+  max_context_tokens: 1500
+  tier1_canonical_cosine_threshold: 0.84
+  rrf_k: 60
+
+profiles:
+  # ----------------------------------------------------------------------------
+  # 1. Zero-Cost Local Development Profile (100% Free Local Ollama Inference)
+  # ----------------------------------------------------------------------------
+  local_ollama:
+    description: "Zero-API-cost local execution via Ollama (qwen2.5 + nomic-embed-text)."
+    provider: ollama
+    base_url_env: OLLAMA_BASE_URL
+    zero_data_retention: true
+    embeddings:
+      model: ollama/nomic-embed-text
+      dimensions: 768
+      batch_size: 32
+    agents:
+      orchestrator:
+        model: ollama/qwen2.5:7b
+        temperature: 0.0
+        max_tokens: 256
+        timeout_ms: 4000
+        response_format: json_object
+        prompt_caching: false
+      rag_grader:
+        model: ollama/qwen2.5:7b
+        temperature: 0.0
+        max_tokens: 128
+        timeout_ms: 3000
+        response_format: json_object
+        prompt_caching: false
+      rag_synthesizer:
+        model: ollama/qwen2.5:7b
+        temperature: 0.0
+        max_tokens: 384
+        timeout_ms: 8000
+        response_format: json_object
+        prompt_caching: false
+      reviewer:
+        model: ollama/qwen2.5:7b
+        temperature: 0.0
+        max_tokens: 256
+        timeout_ms: 5000
+        response_format: json_object
+        prompt_caching: false
+      weekly_clustering:
+        model: ollama/qwen2.5:7b
+        temperature: 0.0
+        max_tokens: 512
+        timeout_ms: 10000
+        response_format: json_object
+        prompt_caching: false
+      weekly_pulse:
+        model: ollama/qwen2.5:7b
+        temperature: 0.1
+        max_tokens: 700
+        timeout_ms: 12000
+        response_format: json_object
+        prompt_caching: false
+      explainer_generator:
+        model: ollama/qwen2.5:7b
+        temperature: 0.0
+        max_tokens: 600
+        timeout_ms: 10000
+        response_format: json_object
+        prompt_caching: false
+      eval_judge:
+        model: ollama/qwen2.5:7b
+        temperature: 0.0
+        max_tokens: 384
+        timeout_ms: 8000
+        response_format: json_object
+        prompt_caching: false
+
+  # ----------------------------------------------------------------------------
+  # 2. Anthropic Claude Cloud Profile (Haiku for Routing + Sonnet for Compliance)
+  # ----------------------------------------------------------------------------
+  cloud_claude:
+    description: "Production high-precision profile using Claude 3.5 Haiku + Claude 3.7 Sonnet with Anthropic prompt caching."
+    provider: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    zero_data_retention: true
+    fallback_profile: local_ollama
+    embeddings:
+      # Anthropic does not host native embeddings; pairs with local nomic-embed-text or Gemini text-embedding-004
+      model: ollama/nomic-embed-text
+      dimensions: 768
+      batch_size: 32
+    agents:
+      orchestrator:
+        model: anthropic/claude-3-5-haiku-latest
+        temperature: 0.0
+        max_tokens: 256
+        timeout_ms: 2500
+        response_format: json_object
+        prompt_caching: true
+      rag_grader:
+        model: anthropic/claude-3-5-haiku-latest
+        temperature: 0.0
+        max_tokens: 128
+        timeout_ms: 2000
+        response_format: json_object
+        prompt_caching: true
+      rag_synthesizer:
+        model: anthropic/claude-3-7-sonnet-latest
+        temperature: 0.0
+        max_tokens: 384
+        timeout_ms: 5000
+        response_format: json_object
+        prompt_caching: true
+      reviewer:
+        model: anthropic/claude-3-7-sonnet-latest
+        temperature: 0.0
+        max_tokens: 256
+        timeout_ms: 4000
+        response_format: json_object
+        prompt_caching: true
+      weekly_clustering:
+        model: anthropic/claude-3-5-haiku-latest
+        temperature: 0.0
+        max_tokens: 512
+        timeout_ms: 5000
+        response_format: json_object
+        prompt_caching: true
+      weekly_pulse:
+        model: anthropic/claude-3-7-sonnet-latest
+        temperature: 0.1
+        max_tokens: 700
+        timeout_ms: 8000
+        response_format: json_object
+        prompt_caching: true
+      explainer_generator:
+        model: anthropic/claude-3-7-sonnet-latest
+        temperature: 0.0
+        max_tokens: 600
+        timeout_ms: 7000
+        response_format: json_object
+        prompt_caching: true
+      eval_judge:
+        model: anthropic/claude-3-7-sonnet-latest
+        temperature: 0.0
+        max_tokens: 384
+        timeout_ms: 6000
+        response_format: json_object
+        prompt_caching: true
+
+  # ----------------------------------------------------------------------------
+  # 3. Google Gemini Cloud Profile (Flash-Lite Routing + Flash/Pro Compliance)
+  # ----------------------------------------------------------------------------
+  cloud_gemini:
+    description: "Low-latency cloud production profile using Gemini 2.5 Flash-Lite for classification and Gemini 2.5 Flash/Pro for synthesis & SEBI review."
+    provider: gemini
+    api_key_env: GEMINI_API_KEY
+    zero_data_retention: true
+    fallback_profile: local_ollama
+    embeddings:
+      model: gemini/text-embedding-004
+      dimensions: 768
+      batch_size: 64
+    agents:
+      orchestrator:
+        model: gemini/gemini-2.5-flash-lite
+        temperature: 0.0
+        max_tokens: 256
+        timeout_ms: 2000
+        response_format: json_object
+        prompt_caching: true
+      rag_grader:
+        model: gemini/gemini-2.5-flash-lite
+        temperature: 0.0
+        max_tokens: 128
+        timeout_ms: 1800
+        response_format: json_object
+        prompt_caching: true
+      rag_synthesizer:
+        model: gemini/gemini-2.5-flash
+        temperature: 0.0
+        max_tokens: 384
+        timeout_ms: 4000
+        response_format: json_object
+        prompt_caching: true
+      reviewer:
+        model: gemini/gemini-2.5-pro
+        temperature: 0.0
+        max_tokens: 256
+        timeout_ms: 4500
+        response_format: json_object
+        prompt_caching: true
+      weekly_clustering:
+        model: gemini/gemini-2.5-flash-lite
+        temperature: 0.0
+        max_tokens: 512
+        timeout_ms: 4000
+        response_format: json_object
+        prompt_caching: true
+      weekly_pulse:
+        model: gemini/gemini-2.5-pro
+        temperature: 0.1
+        max_tokens: 700
+        timeout_ms: 8000
+        response_format: json_object
+        prompt_caching: true
+      explainer_generator:
+        model: gemini/gemini-2.5-pro
+        temperature: 0.0
+        max_tokens: 600
+        timeout_ms: 7000
+        response_format: json_object
+        prompt_caching: true
+      eval_judge:
+        model: gemini/gemini-2.5-pro
+        temperature: 0.0
+        max_tokens: 384
+        timeout_ms: 6000
+        response_format: json_object
+        prompt_caching: true

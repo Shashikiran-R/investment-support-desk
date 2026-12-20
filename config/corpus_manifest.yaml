@@ -1,0 +1,993 @@
+# ==============================================================================
+# Official Multi-Source Corpus Manifest
+# Single source of truth for Phase 2 ETL (backend/app/rag/ingestion.py),
+# Stage 0 deterministic entity dictionary (backend/app/loops/response_loop/orchestrator.py),
+# Live NAV/Quote tools (backend/app/rag/live_market.py), and 4-Category UX cards.
+#
+# Every URL in this manifest MUST belong to config/allowlist_domains.yaml.
+# ==============================================================================
+
+version: "1.0"
+
+supported_data_categories:
+  - category_id: mutual_fund_facts_and_nav
+    label: "Mutual Fund Facts & Live NAVs"
+    description: "Official expense ratios (TER), exit loads, minimum SIPs, lock-in periods, benchmarks, riskometers, and daily AMFI NAVs across 30 Direct-Plan schemes (anchored by the 5 HDFC funds)."
+    example_prompts:
+      - "What is the exit load and expense ratio of HDFC Mid-Cap Opportunities Fund Direct Plan?"
+      - "What is the current NAV of HDFC Flexi Cap Fund?"
+  - category_id: stock_profiles_and_quotes
+    label: "Stock Profiles & Live Quotes"
+    description: "Official NSE/BSE company profiles, ISINs, sectors, exchange symbols, and live market quotes for 30 tracked Indian blue-chip equities."
+    example_prompts:
+      - "What is the live share price and ISIN of Tata Consultancy Services (TCS)?"
+      - "Which sector and NSE symbol does HDFC Bank trade under?"
+  - category_id: groww_platform_troubleshooting
+    label: "Groww Platform & App Troubleshooting"
+    description: "Official Groww Help Center workflows for KYC verification, onboarding, SIP autopay/UPI mandates, account statements, and redemption withdrawal timelines."
+    example_prompts:
+      - "Why is my mutual fund redemption payout taking T+2 working days on Groww?"
+      - "How do I complete KYC re-verification if my SIP installment failed?"
+  - category_id: sebi_amfi_regulatory_rules
+    label: "SEBI / AMFI Regulatory & Fee Rules"
+    description: "Official SEBI and AMFI rules covering mutual fund stamp duty (0.005%), NAV cut-off timings, riskometer labels, T+1 equity settlement, and investor education guidelines."
+    example_prompts:
+      - "What is the SEBI/AMFI stamp duty charged on mutual fund purchases?"
+      - "What is the AMFI NAV cut-off timing for liquid vs equity mutual funds?"
+
+live_feeds:
+  amfi_nav_all:
+    feed_id: feed_amfi_navall
+    title: "AMFI Official Daily Mutual Fund NAV Feed (NAVAll.txt)"
+    url: "https://portal.amfiindia.com/spages/NAVAll.txt"
+    fallback_url: "https://www.amfiindia.com/spages/NAVAll.txt"
+    authority_type: AMFI
+    ttl_policy: "daily_post_2230_ist"
+  nse_equity_quote_base:
+    feed_id: feed_nse_quote
+    title: "NSE India Official Equity Quote Page"
+    url: "https://www.nseindia.com/get-quotes/equity"
+    authority_type: EXCHANGE
+    ttl_policy: "5_minutes_market_hours"
+
+# ==============================================================================
+# 1. Mutual Fund Schemes (30 Direct-Plan Schemes; First 5 = Mandatory Milestone 1 HDFC URLs)
+# ==============================================================================
+mutual_funds:
+  # --- 5 Mandatory Milestone 1 HDFC Mutual Fund Schemes ---
+  - source_id: src_mf_hdfc_large_cap
+    entity_slug: hdfc-top-100
+    title: "HDFC Large Cap Fund (formerly HDFC Top 100 Fund) - Direct Plan Growth"
+    url: "https://www.hdfcfund.com/product-solutions/overview/hdfc-large-cap-fund/direct"
+    secondary_url: "https://groww.in/mutual-funds/hdfc-top-100-fund-direct-plan-growth"
+    authority_type: AMC
+    asset_type: MUTUAL_FUND
+    amc_name: "HDFC Mutual Fund"
+    category: "Large Cap"
+    amfi_scheme_code: "119062"
+    milestone_1_mandatory: true
+    aliases: ["hdfc top 100", "hdfc large cap", "hdfc large cap fund", "hdfc top 100 fund"]
+
+  - source_id: src_mf_hdfc_mid_cap
+    entity_slug: hdfc-mid-cap
+    title: "HDFC Mid-Cap Opportunities Fund - Direct Plan Growth"
+    url: "https://www.hdfcfund.com/product-solutions/overview/hdfc-mid-cap-opportunities-fund/direct"
+    secondary_url: "https://groww.in/mutual-funds/hdfc-mid-cap-opportunities-fund-direct-growth"
+    authority_type: AMC
+    asset_type: MUTUAL_FUND
+    amc_name: "HDFC Mutual Fund"
+    category: "Mid Cap"
+    amfi_scheme_code: "118989"
+    milestone_1_mandatory: true
+    aliases: ["hdfc mid cap", "hdfc mid-cap", "hdfc midcap", "hdfc mid-cap opportunities", "hdfc mid cap opportunities fund"]
+
+  - source_id: src_mf_hdfc_small_cap
+    entity_slug: hdfc-small-cap
+    title: "HDFC Small Cap Fund - Direct Plan Growth"
+    url: "https://www.hdfcfund.com/product-solutions/overview/hdfc-small-cap-fund/direct"
+    secondary_url: "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth"
+    authority_type: AMC
+    asset_type: MUTUAL_FUND
+    amc_name: "HDFC Mutual Fund"
+    category: "Small Cap"
+    amfi_scheme_code: "130503"
+    milestone_1_mandatory: true
+    aliases: ["hdfc small cap", "hdfc small-cap", "hdfc smallcap", "hdfc small cap fund"]
+
+  - source_id: src_mf_hdfc_flexi_cap
+    entity_slug: hdfc-flexi-cap
+    title: "HDFC Flexi Cap Fund - Direct Plan Growth"
+    url: "https://www.hdfcfund.com/product-solutions/overview/hdfc-flexi-cap-fund/direct"
+    secondary_url: "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"
+    authority_type: AMC
+    asset_type: MUTUAL_FUND
+    amc_name: "HDFC Mutual Fund"
+    category: "Flexi Cap"
+    amfi_scheme_code: "118955"
+    milestone_1_mandatory: true
+    aliases: ["hdfc flexi cap", "hdfc flexicap", "hdfc flexi cap fund", "hdfc equity fund"]
+
+  - source_id: src_mf_hdfc_balanced_advantage
+    entity_slug: hdfc-balanced-advantage
+    title: "HDFC Balanced Advantage Fund - Direct Plan Growth"
+    url: "https://www.hdfcfund.com/product-solutions/overview/hdfc-balanced-advantage-fund/direct"
+    secondary_url: "https://groww.in/mutual-funds/hdfc-balanced-advantage-fund-direct-plan-growth"
+    authority_type: AMC
+    asset_type: MUTUAL_FUND
+    amc_name: "HDFC Mutual Fund"
+    category: "Dynamic Asset Allocation / Balanced Advantage"
+    amfi_scheme_code: "118968"
+    milestone_1_mandatory: true
+    aliases: ["hdfc balanced advantage", "hdfc baf", "hdfc balanced advantage fund"]
+
+  # --- 25 Expanded Direct-Plan Mutual Funds ---
+  - source_id: src_mf_hdfc_elss
+    entity_slug: hdfc-elss-tax-saver
+    title: "HDFC ELSS Tax Saver - Direct Plan Growth"
+    url: "https://www.hdfcfund.com/product-solutions/overview/hdfc-elss-tax-saver/direct"
+    secondary_url: "https://groww.in/mutual-funds/hdfc-taxsaver-direct-growth"
+    authority_type: AMC
+    asset_type: MUTUAL_FUND
+    amc_name: "HDFC Mutual Fund"
+    category: "ELSS"
+    amfi_scheme_code: "119060"
+    milestone_1_mandatory: false
+    aliases: ["hdfc elss", "hdfc taxsaver", "hdfc elss tax saver"]
+
+  - source_id: src_mf_hdfc_liquid
+    entity_slug: hdfc-liquid-fund
+    title: "HDFC Liquid Fund - Direct Plan Growth"
+    url: "https://www.hdfcfund.com/product-solutions/overview/hdfc-liquid-fund/direct"
+    secondary_url: "https://groww.in/mutual-funds/hdfc-liquid-fund-direct-growth"
+    authority_type: AMC
+    asset_type: MUTUAL_FUND
+    amc_name: "HDFC Mutual Fund"
+    category: "Liquid / Debt"
+    amfi_scheme_code: "119091"
+    milestone_1_mandatory: false
+    aliases: ["hdfc liquid", "hdfc liquid fund"]
+
+  - source_id: src_mf_sbi_bluechip
+    entity_slug: sbi-bluechip
+    title: "SBI Bluechip Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/sbi-bluechip-fund-direct-growth"
+    secondary_url: "https://www.sbimf.com/sbimf-scheme-details/sbi-bluechip-fund-41"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "SBI Mutual Fund"
+    category: "Large Cap"
+    amfi_scheme_code: "119598"
+    milestone_1_mandatory: false
+    aliases: ["sbi bluechip", "sbi bluechip fund", "sbi large cap"]
+
+  - source_id: src_mf_sbi_small_cap
+    entity_slug: sbi-small-cap
+    title: "SBI Small Cap Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/sbi-small-midcap-fund-direct-growth"
+    secondary_url: "https://www.sbimf.com/sbimf-scheme-details/sbi-small-cap-fund-329"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "SBI Mutual Fund"
+    category: "Small Cap"
+    amfi_scheme_code: "125497"
+    milestone_1_mandatory: false
+    aliases: ["sbi small cap", "sbi small cap fund"]
+
+  - source_id: src_mf_sbi_contra
+    entity_slug: sbi-contra
+    title: "SBI Contra Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/sbi-contra-fund-direct-growth"
+    secondary_url: "https://www.sbimf.com/sbimf-scheme-details/sbi-contra-fund-15"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "SBI Mutual Fund"
+    category: "Contra"
+    amfi_scheme_code: "119835"
+    milestone_1_mandatory: false
+    aliases: ["sbi contra", "sbi contra fund"]
+
+  - source_id: src_mf_sbi_equity_hybrid
+    entity_slug: sbi-equity-hybrid
+    title: "SBI Equity Hybrid Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/sbi-magnum-balanced-fund-direct-growth"
+    secondary_url: "https://www.sbimf.com/sbimf-scheme-details/sbi-equity-hybrid-fund-7"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "SBI Mutual Fund"
+    category: "Aggressive Hybrid"
+    amfi_scheme_code: "119609"
+    milestone_1_mandatory: false
+    aliases: ["sbi equity hybrid", "sbi magnum balanced", "sbi hybrid fund"]
+
+  - source_id: src_mf_icici_bluechip
+    entity_slug: icici-pru-bluechip
+    title: "ICICI Prudential Bluechip Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/icici-prudential-focused-bluechip-equity-fund-direct-growth"
+    secondary_url: "https://www.icicipruamc.com/mutual-fund/equity-funds/icici-prudential-bluechip-fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "ICICI Prudential Mutual Fund"
+    category: "Large Cap"
+    amfi_scheme_code: "120586"
+    milestone_1_mandatory: false
+    aliases: ["icici bluechip", "icici prudential bluechip", "icici pru bluechip"]
+
+  - source_id: src_mf_icici_equity_debt
+    entity_slug: icici-pru-equity-debt
+    title: "ICICI Prudential Equity & Debt Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/icici-prudential-balanced-fund-direct-growth"
+    secondary_url: "https://www.icicipruamc.com/mutual-fund/hybrid-funds/icici-prudential-equity-and-debt-fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "ICICI Prudential Mutual Fund"
+    category: "Aggressive Hybrid"
+    amfi_scheme_code: "120251"
+    milestone_1_mandatory: false
+    aliases: ["icici equity and debt", "icici prudential equity & debt", "icici balanced fund"]
+
+  - source_id: src_mf_icici_value_discovery
+    entity_slug: icici-pru-value-discovery
+    title: "ICICI Prudential Value Discovery Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/icici-prudential-value-discovery-fund-direct-growth"
+    secondary_url: "https://www.icicipruamc.com/mutual-fund/equity-funds/icici-prudential-value-discovery-fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "ICICI Prudential Mutual Fund"
+    category: "Value"
+    amfi_scheme_code: "120323"
+    milestone_1_mandatory: false
+    aliases: ["icici value discovery", "icici prudential value discovery"]
+
+  - source_id: src_mf_ppfas_flexi_cap
+    entity_slug: parag-parikh-flexi-cap
+    title: "Parag Parikh Flexi Cap Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/parag-parikh-long-term-value-fund-direct-growth"
+    secondary_url: "https://amc.ppfas.com/schemes/parag-parikh-flexi-cap-fund/"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "PPFAS Mutual Fund"
+    category: "Flexi Cap"
+    amfi_scheme_code: "122639"
+    milestone_1_mandatory: false
+    aliases: ["parag parikh flexi cap", "ppfas flexi cap", "parag parikh", "ppfas"]
+
+  - source_id: src_mf_ppfas_elss
+    entity_slug: parag-parikh-elss
+    title: "Parag Parikh ELSS Tax Saver Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/parag-parikh-tax-saver-fund-direct-growth"
+    secondary_url: "https://amc.ppfas.com/schemes/parag-parikh-elss-tax-saver-fund/"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "PPFAS Mutual Fund"
+    category: "ELSS"
+    amfi_scheme_code: "147481"
+    milestone_1_mandatory: false
+    aliases: ["parag parikh elss", "ppfas tax saver", "parag parikh tax saver"]
+
+  - source_id: src_mf_nippon_small_cap
+    entity_slug: nippon-india-small-cap
+    title: "Nippon India Small Cap Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/nippon-india-small-cap-fund-direct-growth"
+    secondary_url: "https://mf.nipponindiaim.com/FundsAndPerformance/Pages/NipponIndia-Small-Cap-Fund.aspx"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Nippon India Mutual Fund"
+    category: "Small Cap"
+    amfi_scheme_code: "118778"
+    milestone_1_mandatory: false
+    aliases: ["nippon small cap", "nippon india small cap", "nippon small cap fund"]
+
+  - source_id: src_mf_nippon_growth
+    entity_slug: nippon-india-growth
+    title: "Nippon India Growth Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/nippon-india-growth-fund-direct-growth"
+    secondary_url: "https://mf.nipponindiaim.com/FundsAndPerformance/Pages/NipponIndia-Growth-Fund.aspx"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Nippon India Mutual Fund"
+    category: "Mid Cap"
+    amfi_scheme_code: "118668"
+    milestone_1_mandatory: false
+    aliases: ["nippon growth fund", "nippon india growth", "nippon mid cap"]
+
+  - source_id: src_mf_nippon_large_cap
+    entity_slug: nippon-india-large-cap
+    title: "Nippon India Large Cap Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/nippon-india-large-cap-fund-direct-growth"
+    secondary_url: "https://mf.nipponindiaim.com/FundsAndPerformance/Pages/NipponIndia-Large-Cap-Fund.aspx"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Nippon India Mutual Fund"
+    category: "Large Cap"
+    amfi_scheme_code: "118632"
+    milestone_1_mandatory: false
+    aliases: ["nippon large cap", "nippon india large cap"]
+
+  - source_id: src_mf_axis_bluechip
+    entity_slug: axis-bluechip
+    title: "Axis Bluechip Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/axis-bluechip-fund-direct-plan-growth"
+    secondary_url: "https://www.axismf.com/mutual-funds/equity-funds/axis-bluechip-fund/ef-dg/direct"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Axis Mutual Fund"
+    category: "Large Cap"
+    amfi_scheme_code: "120465"
+    milestone_1_mandatory: false
+    aliases: ["axis bluechip", "axis bluechip fund", "axis large cap"]
+
+  - source_id: src_mf_axis_midcap
+    entity_slug: axis-midcap
+    title: "Axis Midcap Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/axis-midcap-fund-direct-growth"
+    secondary_url: "https://www.axismf.com/mutual-funds/equity-funds/axis-midcap-fund/mc-dg/direct"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Axis Mutual Fund"
+    category: "Mid Cap"
+    amfi_scheme_code: "120505"
+    milestone_1_mandatory: false
+    aliases: ["axis midcap", "axis mid cap", "axis midcap fund"]
+
+  - source_id: src_mf_axis_elss
+    entity_slug: axis-elss-tax-saver
+    title: "Axis ELSS Tax Saver Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/axis-long-term-equity-fund-direct-growth"
+    secondary_url: "https://www.axismf.com/mutual-funds/equity-funds/axis-elss-tax-saver-fund/ts-dg/direct"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Axis Mutual Fund"
+    category: "ELSS"
+    amfi_scheme_code: "120503"
+    milestone_1_mandatory: false
+    aliases: ["axis elss", "axis long term equity", "axis tax saver"]
+
+  - source_id: src_mf_mirae_large_cap
+    entity_slug: mirae-asset-large-cap
+    title: "Mirae Asset Large Cap Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/mirae-asset-india-equity-fund-direct-growth"
+    secondary_url: "https://www.miraeassetmf.co.in/mutual-fund-scheme/equity-fund/mirae-asset-large-cap-fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Mirae Asset Mutual Fund"
+    category: "Large Cap"
+    amfi_scheme_code: "118825"
+    milestone_1_mandatory: false
+    aliases: ["mirae asset large cap", "mirae large cap"]
+
+  - source_id: src_mf_mirae_large_midcap
+    entity_slug: mirae-asset-large-midcap
+    title: "Mirae Asset Large & Midcap Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/mirae-asset-emerging-bluechip-fund-direct-growth"
+    secondary_url: "https://www.miraeassetmf.co.in/mutual-fund-scheme/equity-fund/mirae-asset-large-and-midcap-fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Mirae Asset Mutual Fund"
+    category: "Large & Mid Cap"
+    amfi_scheme_code: "118834"
+    milestone_1_mandatory: false
+    aliases: ["mirae emerging bluechip", "mirae asset large & midcap", "mirae large and midcap"]
+
+  - source_id: src_mf_uti_nifty50
+    entity_slug: uti-nifty-50-index
+    title: "UTI Nifty 50 Index Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/uti-nifty-fund-direct-growth"
+    secondary_url: "https://www.utimf.com/mutual-funds/uti-nifty-50-index-fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "UTI Mutual Fund"
+    category: "Index Fund"
+    amfi_scheme_code: "120716"
+    milestone_1_mandatory: false
+    aliases: ["uti nifty 50", "uti nifty 50 index fund", "uti index fund"]
+
+  - source_id: src_mf_kotak_emerging_equity
+    entity_slug: kotak-emerging-equity
+    title: "Kotak Emerging Equity Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/kotak-emerging-equity-scheme-direct-growth"
+    secondary_url: "https://www.kotakmf.com/Mutual-Funds/equity-funds/Kotak-Emerging-Equity-Fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Kotak Mahindra Mutual Fund"
+    category: "Mid Cap"
+    amfi_scheme_code: "119775"
+    milestone_1_mandatory: false
+    aliases: ["kotak emerging equity", "kotak midcap", "kotak emerging equity fund"]
+
+  - source_id: src_mf_dsp_midcap
+    entity_slug: dsp-midcap
+    title: "DSP Midcap Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/dsp-blackrock-midcap-fund-direct-growth"
+    secondary_url: "https://www.dspim.com/invest/our-funds/equity-funds/dsp-midcap-fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "DSP Mutual Fund"
+    category: "Mid Cap"
+    amfi_scheme_code: "119071"
+    milestone_1_mandatory: false
+    aliases: ["dsp midcap", "dsp midcap fund", "dsp mid cap"]
+
+  - source_id: src_mf_tata_digital_india
+    entity_slug: tata-digital-india
+    title: "Tata Digital India Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/tata-digital-india-fund-direct-growth"
+    secondary_url: "https://www.tatamutualfund.com/mutual-funds/tata-digital-india-fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Tata Mutual Fund"
+    category: "Sectoral / Technology"
+    amfi_scheme_code: "135800"
+    milestone_1_mandatory: false
+    aliases: ["tata digital india", "tata digital india fund", "tata tech fund"]
+
+  - source_id: src_mf_motilal_midcap
+    entity_slug: motilal-oswal-midcap
+    title: "Motilal Oswal Midcap Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/motilal-oswal-most-focused-midcap-30-fund-direct-growth"
+    secondary_url: "https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-midcap-fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Motilal Oswal Mutual Fund"
+    category: "Mid Cap"
+    amfi_scheme_code: "127042"
+    milestone_1_mandatory: false
+    aliases: ["motilal oswal midcap", "motilal midcap", "motilal oswal midcap fund"]
+
+  - source_id: src_mf_quant_small_cap
+    entity_slug: quant-small-cap
+    title: "Quant Small Cap Fund - Direct Plan Growth"
+    url: "https://groww.in/mutual-funds/quant-small-cap-fund-direct-plan-growth"
+    secondary_url: "https://www.quantmutual.com/schemes/equity/quant-small-cap-fund"
+    authority_type: GROWW_OFFICIAL
+    asset_type: MUTUAL_FUND
+    amc_name: "Quant Mutual Fund"
+    category: "Small Cap"
+    amfi_scheme_code: "120828"
+    milestone_1_mandatory: false
+    aliases: ["quant small cap", "quant small cap fund"]
+
+# ==============================================================================
+# 2. Equity / Stock Profiles (30 Top NSE/BSE Stocks)
+# ==============================================================================
+stocks:
+  - source_id: src_stk_reliance
+    entity_slug: reliance-industries
+    title: "Reliance Industries Ltd (RELIANCE)"
+    url: "https://groww.in/stocks/reliance-industries-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=RELIANCE"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "RELIANCE"
+    bse_code: "500325"
+    isin: "INE002A01018"
+    sector: "Oil, Gas & Consumable Fuels"
+    market_cap_category: "Large Cap"
+    aliases: ["reliance", "ril", "reliance industries"]
+
+  - source_id: src_stk_tcs
+    entity_slug: tcs
+    title: "Tata Consultancy Services Ltd (TCS)"
+    url: "https://groww.in/stocks/tata-consultancy-services-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=TCS"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "TCS"
+    bse_code: "532540"
+    isin: "INE467B01029"
+    sector: "Information Technology"
+    market_cap_category: "Large Cap"
+    aliases: ["tcs", "tata consultancy", "tata consultancy services"]
+
+  - source_id: src_stk_hdfcbank
+    entity_slug: hdfc-bank
+    title: "HDFC Bank Ltd (HDFCBANK)"
+    url: "https://groww.in/stocks/hdfc-bank-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=HDFCBANK"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "HDFCBANK"
+    bse_code: "500180"
+    isin: "INE040A01034"
+    sector: "Financial Services / Banking"
+    market_cap_category: "Large Cap"
+    aliases: ["hdfc bank", "hdfcbank", "hdfc bank stock", "hdfc bank share"]
+
+  - source_id: src_stk_infosys
+    entity_slug: infosys
+    title: "Infosys Ltd (INFY)"
+    url: "https://groww.in/stocks/infosys-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=INFY"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "INFY"
+    bse_code: "500209"
+    isin: "INE009A01021"
+    sector: "Information Technology"
+    market_cap_category: "Large Cap"
+    aliases: ["infosys", "infy"]
+
+  - source_id: src_stk_icicibank
+    entity_slug: icici-bank
+    title: "ICICI Bank Ltd (ICICIBANK)"
+    url: "https://groww.in/stocks/icici-bank-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=ICICIBANK"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "ICICIBANK"
+    bse_code: "532174"
+    isin: "INE090A01021"
+    sector: "Financial Services / Banking"
+    market_cap_category: "Large Cap"
+    aliases: ["icici bank", "icicibank", "icici bank share"]
+
+  - source_id: src_stk_airtel
+    entity_slug: bharti-airtel
+    title: "Bharti Airtel Ltd (BHARTIARTL)"
+    url: "https://groww.in/stocks/bharti-airtel-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=BHARTIARTL"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "BHARTIARTL"
+    bse_code: "532454"
+    isin: "INE397D01024"
+    sector: "Telecommunication"
+    market_cap_category: "Large Cap"
+    aliases: ["airtel", "bharti airtel", "bhartiartl"]
+
+  - source_id: src_stk_sbin
+    entity_slug: sbi-stock
+    title: "State Bank of India (SBIN)"
+    url: "https://groww.in/stocks/state-bank-of-india"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=SBIN"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "SBIN"
+    bse_code: "500112"
+    isin: "INE062A01020"
+    sector: "Financial Services / PSU Banking"
+    market_cap_category: "Large Cap"
+    aliases: ["sbin", "state bank of india", "sbi share", "sbi stock"]
+
+  - source_id: src_stk_itc
+    entity_slug: itc
+    title: "ITC Ltd (ITC)"
+    url: "https://groww.in/stocks/itc-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=ITC"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "ITC"
+    bse_code: "500875"
+    isin: "INE154A01025"
+    sector: "Fast Moving Consumer Goods"
+    market_cap_category: "Large Cap"
+    aliases: ["itc", "itc ltd", "itc share"]
+
+  - source_id: src_stk_lt
+    entity_slug: larsen-toubro
+    title: "Larsen & Toubro Ltd (LT)"
+    url: "https://groww.in/stocks/larsen-toubro-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=LT"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "LT"
+    bse_code: "500510"
+    isin: "INE018A01030"
+    sector: "Construction & Engineering"
+    market_cap_category: "Large Cap"
+    aliases: ["l&t", "larsen & toubro", "larsen and toubro", "lt stock"]
+
+  - source_id: src_stk_bajfinance
+    entity_slug: bajaj-finance
+    title: "Bajaj Finance Ltd (BAJFINANCE)"
+    url: "https://groww.in/stocks/bajaj-finance-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=BAJFINANCE"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "BAJFINANCE"
+    bse_code: "500034"
+    isin: "INE296A01024"
+    sector: "Financial Services / NBFC"
+    market_cap_category: "Large Cap"
+    aliases: ["bajaj finance", "bajfinance"]
+
+  - source_id: src_stk_hul
+    entity_slug: hindustan-unilever
+    title: "Hindustan Unilever Ltd (HINDUNILVR)"
+    url: "https://groww.in/stocks/hindustan-unilever-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=HINDUNILVR"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "HINDUNILVR"
+    bse_code: "500696"
+    isin: "INE030A01027"
+    sector: "Fast Moving Consumer Goods"
+    market_cap_category: "Large Cap"
+    aliases: ["hul", "hindustan unilever", "hindunilvr"]
+
+  - source_id: src_stk_sunpharma
+    entity_slug: sun-pharma
+    title: "Sun Pharmaceutical Industries Ltd (SUNPHARMA)"
+    url: "https://groww.in/stocks/sun-pharmaceutical-industries-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=SUNPHARMA"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "SUNPHARMA"
+    bse_code: "524715"
+    isin: "INE044A01036"
+    sector: "Healthcare / Pharmaceuticals"
+    market_cap_category: "Large Cap"
+    aliases: ["sun pharma", "sunpharma", "sun pharmaceutical"]
+
+  - source_id: src_stk_maruti
+    entity_slug: maruti-suzuki
+    title: "Maruti Suzuki India Ltd (MARUTI)"
+    url: "https://groww.in/stocks/maruti-suzuki-india-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=MARUTI"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "MARUTI"
+    bse_code: "532500"
+    isin: "INE585B01010"
+    sector: "Automobile and Auto Components"
+    market_cap_category: "Large Cap"
+    aliases: ["maruti", "maruti suzuki"]
+
+  - source_id: src_stk_mm
+    entity_slug: mahindra-mahindra
+    title: "Mahindra & Mahindra Ltd (M&M)"
+    url: "https://groww.in/stocks/mahindra-mahindra-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=M%26M"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "M&M"
+    bse_code: "500520"
+    isin: "INE101A01026"
+    sector: "Automobile and Auto Components"
+    market_cap_category: "Large Cap"
+    aliases: ["m&m", "mahindra", "mahindra and mahindra"]
+
+  - source_id: src_stk_kotakbank
+    entity_slug: kotak-mahindra-bank
+    title: "Kotak Mahindra Bank Ltd (KOTAKBANK)"
+    url: "https://groww.in/stocks/kotak-mahindra-bank-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=KOTAKBANK"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "KOTAKBANK"
+    bse_code: "500247"
+    isin: "INE237A01028"
+    sector: "Financial Services / Banking"
+    market_cap_category: "Large Cap"
+    aliases: ["kotak bank", "kotak mahindra bank", "kotakbank"]
+
+  - source_id: src_stk_axisbank
+    entity_slug: axis-bank
+    title: "Axis Bank Ltd (AXISBANK)"
+    url: "https://groww.in/stocks/axis-bank-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=AXISBANK"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "AXISBANK"
+    bse_code: "532215"
+    isin: "INE238A01034"
+    sector: "Financial Services / Banking"
+    market_cap_category: "Large Cap"
+    aliases: ["axis bank", "axisbank", "axis bank share"]
+
+  - source_id: src_stk_ultratech
+    entity_slug: ultratech-cement
+    title: "UltraTech Cement Ltd (ULTRACEMCO)"
+    url: "https://groww.in/stocks/ultratech-cement-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=ULTRACEMCO"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "ULTRACEMCO"
+    bse_code: "532538"
+    isin: "INE481G01011"
+    sector: "Construction Materials / Cement"
+    market_cap_category: "Large Cap"
+    aliases: ["ultratech", "ultratech cement", "ultracemco"]
+
+  - source_id: src_stk_ntpc
+    entity_slug: ntpc
+    title: "NTPC Ltd (NTPC)"
+    url: "https://groww.in/stocks/ntpc-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=NTPC"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "NTPC"
+    bse_code: "532555"
+    isin: "INE733E01010"
+    sector: "Power / Utilities"
+    market_cap_category: "Large Cap"
+    aliases: ["ntpc", "ntpc ltd"]
+
+  - source_id: src_stk_titan
+    entity_slug: titan-company
+    title: "Titan Company Ltd (TITAN)"
+    url: "https://groww.in/stocks/titan-company-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=TITAN"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "TITAN"
+    bse_code: "500114"
+    isin: "INE280A01028"
+    sector: "Consumer Durables"
+    market_cap_category: "Large Cap"
+    aliases: ["titan", "titan company"]
+
+  - source_id: src_stk_tatamotors
+    entity_slug: tata-motors
+    title: "Tata Motors Ltd (TATAMOTORS)"
+    url: "https://groww.in/stocks/tata-motors-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=TATAMOTORS"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "TATAMOTORS"
+    bse_code: "500570"
+    isin: "INE155A01022"
+    sector: "Automobile and Auto Components"
+    market_cap_category: "Large Cap"
+    aliases: ["tata motors", "tatamotors"]
+
+  - source_id: src_stk_asianpaints
+    entity_slug: asian-paints
+    title: "Asian Paints Ltd (ASIANPAINT)"
+    url: "https://groww.in/stocks/asian-paints-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=ASIANPAINT"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "ASIANPAINT"
+    bse_code: "500820"
+    isin: "INE021A01026"
+    sector: "Consumer Durables / Paints"
+    market_cap_category: "Large Cap"
+    aliases: ["asian paints", "asianpaint"]
+
+  - source_id: src_stk_powergrid
+    entity_slug: power-grid
+    title: "Power Grid Corporation of India Ltd (POWERGRID)"
+    url: "https://groww.in/stocks/power-grid-corporation-of-india-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=POWERGRID"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "POWERGRID"
+    bse_code: "532898"
+    isin: "INE752E01010"
+    sector: "Power / Utilities"
+    market_cap_category: "Large Cap"
+    aliases: ["power grid", "powergrid", "power grid corp"]
+
+  - source_id: src_stk_bajajfinsv
+    entity_slug: bajaj-finserv
+    title: "Bajaj Finserv Ltd (BAJAJFINSV)"
+    url: "https://groww.in/stocks/bajaj-finserv-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=BAJAJFINSV"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "BAJAJFINSV"
+    bse_code: "532978"
+    isin: "INE918I01026"
+    sector: "Financial Services"
+    market_cap_category: "Large Cap"
+    aliases: ["bajaj finserv", "bajajfinsv"]
+
+  - source_id: src_stk_hcltech
+    entity_slug: hcl-tech
+    title: "HCL Technologies Ltd (HCLTECH)"
+    url: "https://groww.in/stocks/hcl-technologies-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=HCLTECH"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "HCLTECH"
+    bse_code: "532281"
+    isin: "INE860A01027"
+    sector: "Information Technology"
+    market_cap_category: "Large Cap"
+    aliases: ["hcl tech", "hcl technologies", "hcltech"]
+
+  - source_id: src_stk_wipro
+    entity_slug: wipro
+    title: "Wipro Ltd (WIPRO)"
+    url: "https://groww.in/stocks/wipro-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=WIPRO"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "WIPRO"
+    bse_code: "507685"
+    isin: "INE075A01022"
+    sector: "Information Technology"
+    market_cap_category: "Large Cap"
+    aliases: ["wipro", "wipro ltd"]
+
+  - source_id: src_stk_nestle
+    entity_slug: nestle-india
+    title: "Nestle India Ltd (NESTLEIND)"
+    url: "https://groww.in/stocks/nestle-india-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=NESTLEIND"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "NESTLEIND"
+    bse_code: "500790"
+    isin: "INE239A01024"
+    sector: "Fast Moving Consumer Goods"
+    market_cap_category: "Large Cap"
+    aliases: ["nestle", "nestle india", "nestleind"]
+
+  - source_id: src_stk_tatasteel
+    entity_slug: tata-steel
+    title: "Tata Steel Ltd (TATASTEEL)"
+    url: "https://groww.in/stocks/tata-steel-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=TATASTEEL"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "TATASTEEL"
+    bse_code: "500470"
+    isin: "INE081A01020"
+    sector: "Metals & Mining"
+    market_cap_category: "Large Cap"
+    aliases: ["tata steel", "tatasteel"]
+
+  - source_id: src_stk_jswsteel
+    entity_slug: jsw-steel
+    title: "JSW Steel Ltd (JSWSTEEL)"
+    url: "https://groww.in/stocks/jsw-steel-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=JSWSTEEL"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "JSWSTEEL"
+    bse_code: "500228"
+    isin: "INE019A01038"
+    sector: "Metals & Mining"
+    market_cap_category: "Large Cap"
+    aliases: ["jsw steel", "jswsteel"]
+
+  - source_id: src_stk_coalindia
+    entity_slug: coal-india
+    title: "Coal India Ltd (COALINDIA)"
+    url: "https://groww.in/stocks/coal-india-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=COALINDIA"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "COALINDIA"
+    bse_code: "533278"
+    isin: "INE522F01014"
+    sector: "Metals & Mining / Coal"
+    market_cap_category: "Large Cap"
+    aliases: ["coal india", "coalindia"]
+
+  - source_id: src_stk_adaniports
+    entity_slug: adani-ports
+    title: "Adani Ports and Special Economic Zone Ltd (ADANIPORTS)"
+    url: "https://groww.in/stocks/adani-ports-and-special-economic-zone-ltd"
+    exchange_url: "https://www.nseindia.com/get-quotes/equity?symbol=ADANIPORTS"
+    authority_type: GROWW_OFFICIAL
+    asset_type: STOCK
+    ticker_nse: "ADANIPORTS"
+    bse_code: "532921"
+    isin: "INE742F01042"
+    sector: "Services / Ports & Logistics"
+    market_cap_category: "Large Cap"
+    aliases: ["adani ports", "adaniports", "apsez"]
+
+# ==============================================================================
+# 3. Official Regulatory & Investor Education Pages (AMFI & SEBI)
+# ==============================================================================
+regulatory_docs:
+  - source_id: src_reg_amfi_expense_ratio
+    entity_slug: amfi-expense-ratio
+    title: "AMFI Investor Corner - Total Expense Ratio (TER) & Direct vs Regular Plans"
+    url: "https://www.amfiindia.com/investor-corner/knowledge-center/expense-ratio.html"
+    authority_type: AMFI
+    asset_type: REGULATORY
+    fact_category: expense_ratio
+
+  - source_id: src_reg_amfi_exit_load
+    entity_slug: amfi-exit-load-cut-off
+    title: "AMFI Investor Corner - Mutual Fund Exit Load, Stamp Duty & NAV Cut-off Timings"
+    url: "https://www.amfiindia.com/investor-corner/knowledge-center/cut-off-timings.html"
+    authority_type: AMFI
+    asset_type: REGULATORY
+    fact_category: exit_load
+
+  - source_id: src_reg_amfi_kyc
+    entity_slug: amfi-kyc-norms
+    title: "AMFI Investor Corner - Know Your Customer (KYC) & Central KYC Requirements"
+    url: "https://www.amfiindia.com/investor-corner/knowledge-center/kyc.html"
+    authority_type: AMFI
+    asset_type: REGULATORY
+    fact_category: kyc
+
+  - source_id: src_reg_amfi_faqs
+    entity_slug: amfi-mutual-fund-faqs
+    title: "AMFI Frequently Asked Questions on Mutual Funds, SIPs & Taxation"
+    url: "https://www.amfiindia.com/investor-corner/knowledge-center/FAQs.html"
+    authority_type: AMFI
+    asset_type: REGULATORY
+    fact_category: taxation
+
+  - source_id: src_reg_amfi_riskometer
+    entity_slug: amfi-riskometer-investor-education
+    title: "AMFI Mutual Funds Sahi Hai - Riskometer & Scheme Categorization Guide"
+    url: "https://www.amfiindia.com/investor-corner/knowledge-center/what-are-mutual-funds-new.html"
+    authority_type: AMFI
+    asset_type: REGULATORY
+    fact_category: investor_education
+    used_for_advice_refusal_link: true
+
+  - source_id: src_reg_sebi_investor_education
+    entity_slug: sebi-investor-charter
+    title: "SEBI Investor Education & Mutual Fund Investor Charter"
+    url: "https://investor.sebi.gov.in/mutual_funds.html"
+    authority_type: SEBI
+    asset_type: REGULATORY
+    fact_category: investor_education
+    used_for_advice_refusal_link: true
+
+  - source_id: src_reg_sebi_settlement_t1
+    entity_slug: sebi-t1-settlement-asba
+    title: "SEBI Secondary Market T+1 Rolling Settlement & IPO ASBA Guidelines"
+    url: "https://investor.sebi.gov.in/secondary_market.html"
+    authority_type: SEBI
+    asset_type: REGULATORY
+    fact_category: redemption
+
+# ==============================================================================
+# 4. Official Groww Help Center & Platform Support Pages
+# ==============================================================================
+platform_support_docs:
+  - source_id: src_groww_help_kyc
+    entity_slug: groww-kyc-onboarding
+    title: "Groww Help Center - Account Onboarding, KYC Verification & Re-KYC"
+    url: "https://groww.in/help/my-account/kyc"
+    authority_type: GROWW_OFFICIAL
+    asset_type: PLATFORM_SUPPORT
+    fact_category: kyc
+
+  - source_id: src_groww_help_onboarding
+    entity_slug: groww-account-activation
+    title: "Groww Help Center - Demat & Mutual Fund Account Opening Guide"
+    url: "https://groww.in/help/my-account/account-opening"
+    authority_type: GROWW_OFFICIAL
+    asset_type: PLATFORM_SUPPORT
+    fact_category: onboarding
+
+  - source_id: src_groww_help_payments_sip
+    entity_slug: groww-payments-autopay
+    title: "Groww Help Center - UPI Mandate, Autopay & SIP Payment Troubleshooting"
+    url: "https://groww.in/help/mutual-funds/mf-sip"
+    authority_type: GROWW_OFFICIAL
+    asset_type: PLATFORM_SUPPORT
+    fact_category: payments
+
+  - source_id: src_groww_help_withdrawals
+    entity_slug: groww-redemption-withdrawals
+    title: "Groww Help Center - Mutual Fund Redemption Settlement (T+1/T+2) & Wallet Withdrawals"
+    url: "https://groww.in/help/payments-and-withdrawals/withdraw"
+    authority_type: GROWW_OFFICIAL
+    asset_type: PLATFORM_SUPPORT
+    fact_category: redemption
+
+  - source_id: src_groww_help_statements
+    entity_slug: groww-statements-tax-reports
+    title: "Groww Help Center - Capital Gains Statements, CAS & Tax Proof Downloads"
+    url: "https://groww.in/help/my-account/reports-and-statements"
+    authority_type: GROWW_OFFICIAL
+    asset_type: PLATFORM_SUPPORT
+    fact_category: statements
+
+  - source_id: src_groww_help_pricing
+    entity_slug: groww-pricing-charges
+    title: "Groww Official Pricing, Brokerage, DP Charges & Zero-Commission Direct MF Policy"
+    url: "https://groww.in/pricing"
+    authority_type: GROWW_OFFICIAL
+    asset_type: PLATFORM_SUPPORT
+    fact_category: expense_ratio
+
+  - source_id: src_groww_help_stocks_ipo
+    entity_slug: groww-stocks-ipo-orders
+    title: "Groww Help Center - Equity Order Execution, T+1 Delivery & IPO UPI Mandates"
+    url: "https://groww.in/help/stocks"
+    authority_type: GROWW_OFFICIAL
+    asset_type: PLATFORM_SUPPORT
+    fact_category: troubleshooting

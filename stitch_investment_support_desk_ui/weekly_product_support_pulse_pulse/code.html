@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Weekly Product &amp; Support Pulse — Investment Support Desk</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#0b1326",
+            "surface-dim": "#0b1326",
+            "secondary-container": "#00a2e6",
+            "secondary": "#89ceff",
+            "surface-bright": "#31394d",
+            "inverse-primary": "#006c49",
+            "on-background": "#dae2fd",
+            "tertiary-fixed": "#e9ddff",
+            "primary-container": "#10b981",
+            "on-secondary-container": "#00344e",
+            "primary-fixed-dim": "#4edea3",
+            "outline": "#86948a",
+            "on-primary": "#003824",
+            "surface-container-highest": "#2d3449",
+            "surface-tint": "#4edea3",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary": "#3c0091",
+            "secondary-fixed": "#c9e6ff",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#060e20",
+            "on-primary-container": "#00422b",
+            "on-secondary": "#00344d",
+            "on-primary-fixed": "#002113",
+            "inverse-surface": "#dae2fd",
+            "on-tertiary-container": "#4600a7",
+            "surface-container-high": "#222a3d",
+            "tertiary-container": "#b090ff",
+            "on-surface-variant": "#bbcabf",
+            "on-primary-fixed-variant": "#005236",
+            "on-secondary-fixed-variant": "#004c6e",
+            "surface": "#0b1326",
+            "secondary-fixed-dim": "#89ceff",
+            "outline-variant": "#3c4a42",
+            "on-surface": "#dae2fd",
+            "tertiary-fixed-dim": "#d0bcff",
+            "on-tertiary-fixed": "#23005c",
+            "tertiary": "#d0bcff",
+            "primary": "#4edea3",
+            "surface-container-low": "#131b2e",
+            "inverse-on-surface": "#283044",
+            "surface-container": "#171f33",
+            "surface-variant": "#2d3449",
+            "on-secondary-fixed": "#001e2f",
+            "error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#5516be",
+            "error": "#ffb4ab"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-lg": "1rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-lg": [
+              "IBM Plex Sans"
+            ],
+            "headline-lg": [
+              "Geist"
+            ],
+            "body-sm": [
+              "IBM Plex Sans"
+            ],
+            "mono-md": [
+              "JetBrains Mono"
+            ],
+            "label-sm": [
+              "Geist"
+            ],
+            "mono-sm": [
+              "JetBrains Mono"
+            ],
+            "body-md": [
+              "IBM Plex Sans"
+            ],
+            "title-md": [
+              "Geist"
+            ],
+            "headline-md": [
+              "Geist"
+            ],
+            "headline-sm": [
+              "Geist"
+            ],
+            "label-md": [
+              "Geist"
+            ]
+          },
+          "fontSize": {
+            "body-lg": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "mono-md": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "mono-sm": [
+              "11px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "13px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "15px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen">
+<!-- Persistent Left SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 flex flex-col justify-between p-4 z-40 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 pb-5 mb-4 border-b border-outline-variant/60">
+<div aria-label="Emerald G icon badge" class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="font-title-md text-title-md text-on-primary-container font-bold">G</span>
+</div>
+<div class="min-w-0">
+<div class="text-title-md font-title-md text-on-surface dark:text-on-surface truncate">Investment Support Desk</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Groww Dual-Loop Agentic RAG</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#investor-chat">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+<span>Investor Chat</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#portfolio-facts">
+<span class="material-symbols-outlined text-[18px]" data-icon="pie_chart">pie_chart</span>
+<span>Portfolio Facts</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#support-queue">
+<span class="material-symbols-outlined text-[18px]" data-icon="inbox">inbox</span>
+<span>Support Queue</span>
+</a>
+<a aria-current="page" class="flex items-start gap-3 py-2 rounded-r-lg text-label-md font-label-md text-primary dark:text-primary border-l-2 border-primary dark:border-primary pl-3 bg-surface-container-high/50 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#weekly-pulse">
+<span class="material-symbols-outlined text-[18px] mt-0.5" data-icon="analytics">analytics</span>
+<div class="flex flex-col">
+<span>Weekly Pulse</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Play Store + Spikes</span>
+</div>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#approval-gate">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified_user">verified_user</span>
+<span>Approval Gate (MCP)</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#official-sources">
+<span class="material-symbols-outlined text-[18px]" data-icon="fact_check">fact_check</span>
+<span>Official Sources</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#canonical-explainers">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu_book">menu_book</span>
+<span>Canonical Explainers</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div class="pt-4 border-t border-outline-variant/60">
+<a class="flex items-center justify-between py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant pl-3.5 pr-2 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-98 transition-all duration-150" href="#fastapi-runtime">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]" data-icon="dns">dns</span>
+<span>FastAPI Runtime</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen p-space-lg lg:p-space-xl flex flex-col gap-space-lg max-w-[1440px]">
+<!-- 1. PageHeader -->
+<header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md pb-space-md border-b border-outline-variant">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary tracking-wider">GROWTH &amp; PRODUCT LOOP</span>
+<h1 class="font-headline-md text-headline-md text-on-surface">Weekly Product &amp; Support Pulse</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Clustered Play Store reviews, FAQ spikes, and executive product synthesis</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="px-3 py-2 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-2" id="loadSampleBtn" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="upload_file">upload_file</span>
+<span>Load Sample CSV (with PII test)</span>
+</button>
+<button class="px-3.5 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:bg-primary transition-colors flex items-center gap-2" id="runLoopBtn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="play_arrow">play_arrow</span>
+<span>Run Weekly Loop</span>
+</button>
+</div>
+</header>
+<!-- 2. CSV Drag-and-Drop Upload Zone with Inline PII Scrubbing Summary -->
+<section aria-label="CSV Upload and PII Scrubbing">
+<div class="rounded-xl border border-dashed border-outline-variant bg-surface-container-low p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md hover:border-primary/60 transition-colors cursor-pointer" id="dropZone">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-primary" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Drop Play Store Review Export (.csv) or click to browse</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Pre-flight regex &amp; NER scrubber strips PAN, phone numbers, emails, and UPI IDs before clustering.</div>
+</div>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-container/10 border border-primary/30 text-primary font-mono-sm text-mono-sm tabular-nums shrink-0" id="piiSummaryBadge">
+<span class="material-symbols-outlined text-[15px]" data-icon="shield">shield</span>
+<span>142 reviews parsed • 4 PII identifiers scrubbed pre-flight</span>
+</div>
+</div>
+</section>
+<!-- 3. <=250-word Executive Pulse Card -->
+<section aria-label="Executive Pulse">
+<div class="rounded-xl bg-surface-container border border-outline-variant p-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="summarize">summarize</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Executive Pulse</h2>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">128 / 250 words • Wk 18</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+          Play Store sentiment dipped 4.2% WoW following Tuesday's Android v14.8 release, driven primarily by UPI Autopay mandate timeouts on HDFC and SBI handles during market-open SIP batches (09:15–09:45 IST). Simultaneously, Support Queue telemetry shows a 6.4x surge in T+1 settlement &amp; margin pledge queries after SEBI's updated collateral haircut circular. While overall crash-free sessions remain at 99.6%, first-time MF investors are encountering friction on KYC re-verification prompts when Aadhaar XML fetches time out.
+        </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface font-medium">Recommended Priority:</strong> Ship hotfix v14.8.2 with exponential backoff on NPCI mandate callbacks, publish canonical T+1 haircut explainer to Tier-1 RAG, and add inline retry state for DigiLocker KYC timeouts.
+        </p>
+</div>
+</section>
+<!-- 4. Top 3 Clustered Themes (Clickable cards opening right slide-over Drawer) -->
+<section aria-label="Top 3 Clustered Themes" class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Top 3 Clustered Themes</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Click any theme to inspect traced Play Store reviews</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Theme 1 -->
+<button class="text-left rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-container-high hover:border-primary/50 transition-all flex flex-col justify-between gap-space-md group" onclick="openThemeDrawer('upi')" type="button">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded bg-error-container/30 border border-error/30 text-error font-label-sm text-label-sm tabular-nums">54 reviews • 38%</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">UPI Autopay Mandate Timeouts</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SIP mandate approvals hanging at bank redirect on HDFC/SBI handles during peak 09:15 IST batch.</p>
+</div>
+<div class="flex items-center justify-between pt-space-sm border-t border-outline-variant/60 font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">
+<span>Avg Rating: 1.8★</span>
+<span class="text-primary">Open trace drawer →</span>
+</div>
+</button>
+<!-- Theme 2 -->
+<button class="text-left rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-container-high hover:border-primary/50 transition-all flex flex-col justify-between gap-space-md group" onclick="openThemeDrawer('kyc')" type="button">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/15 border border-tertiary/30 text-tertiary font-label-sm text-label-sm tabular-nums">41 reviews • 29%</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">DigiLocker KYC Re-verification Loop</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Aadhaar XML fetch timeouts force users back to step 1 without preserving uploaded PAN selfie.</p>
+</div>
+<div class="flex items-center justify-between pt-space-sm border-t border-outline-variant/60 font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">
+<span>Avg Rating: 2.1★</span>
+<span class="text-primary">Open trace drawer →</span>
+</div>
+</button>
+<!-- Theme 3 -->
+<button class="text-left rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-container-high hover:border-primary/50 transition-all flex flex-col justify-between gap-space-md group" onclick="openThemeDrawer('charts')" type="button">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded bg-secondary-container/15 border border-secondary/30 text-secondary font-label-sm text-label-sm tabular-nums">28 reviews • 20%</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mt-1">F&amp;O Option Chain Latency</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">LTP tick lag of 1.5–2s reported on mid-range Android devices when switching expiry strikes rapidly.</p>
+</div>
+<div class="flex items-center justify-between pt-space-sm border-t border-outline-variant/60 font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">
+<span>Avg Rating: 2.6★</span>
+<span class="text-primary">Open trace drawer →</span>
+</div>
+</button>
+</div>
+</section>
+<!-- 5. 3 Verbatim Quotes + 3 Action Ideas -->
+<section aria-label="Verbatim Quotes and Action Ideas" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- 3 Verbatim Quotes -->
+<div class="rounded-xl bg-surface-container border border-outline-variant p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="format_quote">format_quote</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">3 Verbatim Quotes (PII-Scrubbed)</h2>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/80">
+<p class="font-body-sm text-body-sm text-on-surface italic">"Tried approving my ₹5,000 SIP mandate via [REDACTED_UPI] twice at 9:20 AM. App stays stuck on processing spinner and then fails."</p>
+<div class="mt-1.5 font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">Review #PS-8841 • 1★ • v14.8.0</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/80">
+<p class="font-body-sm text-body-sm text-on-surface italic">"DigiLocker timed out after OTP. When I clicked retry it asked me to re-upload PAN [REDACTED_PAN] again from scratch."</p>
+<div class="mt-1.5 font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">Review #PS-8819 • 2★ • v14.8.0</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/80">
+<p class="font-body-sm text-body-sm text-on-surface italic">"Option chain Greeks take 2 seconds to refresh on Nifty expiry day. Please optimize memory usage on 6GB RAM phones."</p>
+<div class="mt-1.5 font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">Review #PS-8792 • 2★ • v14.7.4</div>
+</div>
+</div>
+</div>
+<!-- 3 Action Ideas -->
+<div class="rounded-xl bg-surface-container border border-outline-variant p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="lightbulb">lightbulb</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">3 Action Ideas</h2>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/80 flex items-start gap-3">
+<span class="px-1.5 py-0.5 rounded bg-primary-container/15 border border-primary/30 text-primary font-mono-sm text-mono-sm shrink-0">P0</span>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Async NPCI Mandate Polling + Fallback</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Replace blocking 30s spinner with background webhook listener and instant UPI Intent fallback.</p>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/80 flex items-start gap-3">
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/15 border border-tertiary/30 text-tertiary font-mono-sm text-mono-sm shrink-0">P1</span>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Draft-State Persistence in KYC Flow</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Cache verified PAN &amp; selfie tokens locally for 24h so DigiLocker retries resume at step 3.</p>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/80 flex items-start gap-3">
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/15 border border-secondary/30 text-secondary font-mono-sm text-mono-sm shrink-0">P2</span>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Virtualize Option Chain Strike Rows</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Throttle WebSocket tick diffs to 250ms and recycle off-screen strike rows on Android.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. >=5x/week FAQ Spikes & Emerging Spikes Section (with rose spike badges) -->
+<section aria-label="FAQ Spikes and Emerging Spikes" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-error" data-icon="trending_up">trending_up</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">≥5x/week FAQ Spikes &amp; Emerging Spikes</h2>
+</div>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">Window: Last 7 days vs 4-week baseline</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/80 flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded bg-error-container/40 border border-error/40 text-error font-mono-sm text-mono-sm tabular-nums">6.4x SPIKE</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">1,280 tickets</span>
+</div>
+<div class="font-title-md text-title-md text-on-surface">T+1 Settlement &amp; Collateral Haircut</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Triggered by updated SEBI margin pledge haircut schedule effective Monday.</p>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/80 flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded bg-error-container/40 border border-error/40 text-error font-mono-sm text-mono-sm tabular-nums">5.8x SPIKE</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">940 tickets</span>
+</div>
+<div class="font-title-md text-title-md text-on-surface">UPI Autopay Mandate Pending</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Correlated with v14.8.0 release and HDFC/SBI NPCI gateway timeouts.</p>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low border border-outline-variant/80 flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2 py-0.5 rounded bg-error-container/40 border border-error/40 text-error font-mono-sm text-mono-sm tabular-nums">5.1x EMERGING</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">412 tickets</span>
+</div>
+<div class="font-title-md text-title-md text-on-surface">NFO Allotment &amp; Demat Credit</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">New flexi-cap NFO unit allotment visibility queries ahead of T+5 credit.</p>
+</div>
+</div>
+</section>
+<!-- 7. Live Multi-Scheduler Status Strip at the bottom -->
+<footer aria-label="Live Multi-Scheduler Status Strip" class="rounded-xl bg-surface-container-low border border-outline-variant px-space-lg py-space-md flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Live Multi-Scheduler Status</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-lg font-mono-sm text-mono-sm text-on-surface-variant tabular-nums">
+<div class="flex items-center gap-2">
+<span class="text-primary">●</span>
+<span>PlayStore-Ingest:</span>
+<span class="text-on-surface">IDLE (last: 14m ago)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-primary">●</span>
+<span>PII-Scrubber-v2:</span>
+<span class="text-on-surface">READY (0.04s/batch)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-secondary">●</span>
+<span>Spike-Detector:</span>
+<span class="text-on-surface">ACTIVE (next: 00:15:00)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-tertiary">●</span>
+<span>MCP-Pulse-Sync:</span>
+<span class="text-on-surface">CONNECTED</span>
+</div>
+</div>
+</footer>
+</main>
+<!-- Slide-over Drawer for Traced Play Store Reviews -->
+<div class="fixed inset-0 bg-surface-container-lowest/70 z-50 hidden" id="themeDrawerBackdrop" onclick="closeThemeDrawer()"></div>
+<aside aria-label="Traced Play Store Reviews Drawer" class="fixed top-0 right-0 h-screen w-full max-w-md bg-surface-container-low border-l border-outline-variant z-50 transform translate-x-full transition-transform duration-200 flex flex-col justify-between p-space-lg" id="themeDrawer">
+<div class="flex flex-col gap-space-md overflow-y-auto">
+<div class="flex items-start justify-between gap-2 pb-space-md border-b border-outline-variant">
+<div>
+<span class="font-label-sm text-label-sm text-primary">TRACED PLAY STORE REVIEWS</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-0.5" id="drawerTitle">Theme Details</h3>
+</div>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" onclick="closeThemeDrawer()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm" id="drawerReviews"></div>
+</div>
+<div class="pt-space-md border-t border-outline-variant flex items-center justify-between font-mono-sm text-mono-sm text-on-surface-variant">
+<span>PII-scrubbed • Cluster confidence 0.94</span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high" onclick="closeThemeDrawer()" type="button">Close</button>
+</div>
+</aside>
+<script>
+    const themeData = {
+      upi: {
+        title: "UPI Autopay Mandate Timeouts (54 reviews)",
+        reviews: [
+          { id: "#PS-8841", rating: "1★", text: "Tried approving my ₹5,000 SIP mandate via [REDACTED_UPI] twice at 9:20 AM. App stays stuck on processing spinner." },
+          { id: "#PS-8834", rating: "1★", text: "HDFC mandate redirect failed 3 times in a row after updating to v14.8." },
+          { id: "#PS-8802", rating: "2★", text: "Autopay status shows pending for 4 hours even after bank debited ₹1 verification." }
+        ]
+      },
+      kyc: {
+        title: "DigiLocker KYC Re-verification Loop (41 reviews)",
+        reviews: [
+          { id: "#PS-8819", rating: "2★", text: "DigiLocker timed out after OTP. When I clicked retry it asked me to re-upload PAN [REDACTED_PAN] again." },
+          { id: "#PS-8799", rating: "1★", text: "Stuck on Aadhaar XML fetch for 2 days. Support ticket [REDACTED_ID] still open." }
+        ]
+      },
+      charts: {
+        title: "F&O Option Chain Latency (28 reviews)",
+        reviews: [
+          { id: "#PS-8792", rating: "2★", text: "Option chain Greeks take 2 seconds to refresh on Nifty expiry day. Please optimize memory usage." },
+          { id: "#PS-8775", rating: "3★", text: "Switching from Call to Put strikes lags slightly on 6GB RAM Android." }
+        ]
+      }
+    };
+
+    function openThemeDrawer(key) {
+      const data = themeData[key];
+      if (!data) return;
+      document.getElementById("drawerTitle").textContent = data.title;
+      const container = document.getElementById("drawerReviews");
+      container.innerHTML = data.reviews.map(r => `
+        <div class="p-space-md rounded-lg bg-surface-container border border-outline-variant">
+          <div class="flex items-center justify-between font-mono-sm text-mono-sm text-on-surface-variant mb-1 tabular-nums">
+            <span>${r.id}</span>
+            <span class="text-error">${r.rating}</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface">${r.text}</p>
+        </div>
+      `).join("");
+      document.getElementById("themeDrawerBackdrop").classList.remove("hidden");
+      document.getElementById("themeDrawer").classList.remove("translate-x-full");
+    }
+
+    function closeThemeDrawer() {
+      document.getElementById("themeDrawerBackdrop").classList.add("hidden");
+      document.getElementById("themeDrawer").classList.add("translate-x-full");
+    }
+  </script>
+</body></html>

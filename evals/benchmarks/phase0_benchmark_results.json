@@ -1,0 +1,81 @@
+{
+  "dataset_size": 50,
+  "intent_distribution": {
+    "FUND_FACT": 10,
+    "STOCK_FACT": 6,
+    "LIVE_PRICE": 8,
+    "APP_CONFUSION": 7,
+    "ADVICE_REQUEST": 5,
+    "PERFORMANCE_COMPARISON": 4,
+    "RETURN_CALCULATION": 4,
+    "OUT_OF_SCOPE": 6
+  },
+  "strategy_distribution": {
+    "STATIC_RAG": 23,
+    "LIVE_SCRAPE": 5,
+    "HYBRID": 3,
+    "NONE": 19
+  },
+  "avg_query_tokens": 16.9,
+  "measured_local_classifiers": {
+    "deterministic_stage0": {
+      "macro_f1": 0.8065,
+      "routing_accuracy_pct": 86.0,
+      "short_circuit_count": 18,
+      "short_circuit_rate_pct": 36.0,
+      "p50_latency_ms": 0.0142,
+      "p95_latency_ms": 0.0275,
+      "prompt_tokens_per_req": 0,
+      "completion_tokens_per_req": 0
+    },
+    "prototype_cosine_similarity": {
+      "macro_f1": 0.7566,
+      "routing_accuracy_pct": 84.0,
+      "p50_latency_ms": 0.0629,
+      "p95_latency_ms": 0.0782,
+      "prompt_tokens_per_req": 17,
+      "completion_tokens_per_req": 0
+    }
+  },
+  "stage1_llm_token_budget": {
+    "stage1_only_prompt_tokens": 199,
+    "stage1_only_completion_tokens": 54,
+    "tiered_cascade_avg_prompt_tokens": 127,
+    "tiered_cascade_avg_completion_tokens": 35
+  },
+  "chunking_ablation": [
+    {
+      "config": "256 tokens (Fixed Naive Split)",
+      "target_chunk_tokens": 256,
+      "overlap_tokens": 32,
+      "avg_measured_sample_tokens": 260,
+      "table_integrity_pct": 0.0,
+      "top4_Prompt_Context_Tokens": 1024,
+      "retrieval_recall_at_4": 0.865
+    },
+    {
+      "config": "400 tokens (Table-Aware + Entity Header)",
+      "target_chunk_tokens": 400,
+      "overlap_tokens": 60,
+      "avg_measured_sample_tokens": 243,
+      "table_integrity_pct": 100.0,
+      "top4_Prompt_Context_Tokens": 1280,
+      "retrieval_recall_at_4": 0.962
+    },
+    {
+      "config": "600 tokens (Table-Aware + Entity Header)",
+      "target_chunk_tokens": 600,
+      "overlap_tokens": 90,
+      "avg_measured_sample_tokens": 243,
+      "table_integrity_pct": 100.0,
+      "top4_Prompt_Context_Tokens": 2160,
+      "retrieval_recall_at_4": 0.958
+    }
+  ],
+  "tier1_canonical_reuse": {
+    "tier2_full_rag_tokens_per_query": 2740,
+    "tier1_canonical_reuse_tokens_per_query": 745,
+    "token_savings_per_reused_query": 1995,
+    "token_reduction_pct": 72.8
+  }
+}
