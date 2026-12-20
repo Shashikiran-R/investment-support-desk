@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from contextlib import asynccontextmanager
 import logging
 import time
@@ -28,7 +29,16 @@ from app.config import (
     load_model_routing_manifest,
     validate_manifest_integrity,
 )
-from app.db.session import get_async_session_factory, normalize_async_db_url
+from app.db.session import (
+    get_async_session_factory,
+    get_effective_database_url,
+    normalize_async_db_url,
+)
+from app.db.startup_migrator import (
+    background_migration_retry_loop,
+    get_migration_status,
+    try_connect_and_migrate_once,
+)
 from app.llm.model_router import ModelRouter
 from app.loops.base import SharedServices
 from app.loops.registry import EventBus, LoopRegistry
@@ -148,6 +158,12 @@ async def lifespan(app: FastAPI):
         manifest_summary["verified_urls_count"],
         len(app.state.loop_registry.describe_loops()),
     )
+    migration_task: asyncio.Task[None] | None = None
+    if settings.auto_migrate_on_startup:
+        migrated = await asyncio.to_thread(try_connect_and_migrate_once, settings, 3)
+        if not migrated:
+            migration_task = asyncio.create_task(background_migration_retry_loop(settings))
+
     local_scheduler = None
     if settings.enable_local_scheduler:
         from app.scheduler.jobs import build_job_runner_from_app_state, start_local_scheduler
@@ -164,6 +180,8 @@ async def lifespan(app: FastAPI):
     try:
         yield
     finally:
+        if migration_task is not None and not migration_task.done():
+            migration_task.cancel()
         if local_scheduler is not None:
             local_scheduler.shutdown(wait=False)
 
@@ -325,7 +343,9 @@ def create_app() -> FastAPI:
     @app.get("/health", tags=["System"])
     async def health_check() -> dict[str, Any]:
         manifest_summary = getattr(app.state, "manifest_summary", None) or validate_manifest_integrity()
-        db_status = await _probe_postgres_pgvector(settings.database_url)
+        db_status = await _probe_postgres_pgvector(get_effective_database_url(settings))
+        if settings.auto_migrate_on_startup:
+            db_status["migration"] = get_migration_status()
         registry: LoopRegistry = app.state.loop_registry
         return {
             "status": "ok",

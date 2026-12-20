@@ -5,14 +5,13 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from app.config import get_settings
 from app.db.models import Base
-from app.db.session import normalize_sync_db_url
+from app.db.session import get_effective_sync_database_url, normalize_sync_db_url
 
 config = context.config
 
-if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+if config.config_file_name is not None and not config.attributes.get("skip_logging_config"):
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 target_metadata = Base.metadata
 
@@ -21,8 +20,7 @@ def _resolve_sync_url() -> str:
     override = config.get_main_option("sqlalchemy.url")
     if override:
         return normalize_sync_db_url(override)
-    settings = get_settings()
-    return normalize_sync_db_url(settings.database_sync_url or settings.database_url)
+    return get_effective_sync_database_url()
 
 
 def run_migrations_offline() -> None:

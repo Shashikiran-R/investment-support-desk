@@ -140,3 +140,39 @@ def test_deployment_database_sync_fallback_and_cors_regex(monkeypatch) -> None:
             assert "access-control-allow-origin" not in blocked_preflight.headers
     finally:
         get_settings.cache_clear()
+
+
+def test_resilient_startup_migration_and_sslmode_handling(monkeypatch) -> None:
+    from app.config import get_settings
+    from app.db.session import (
+        _strip_asyncpg_incompatible_query_params,
+        set_active_database_url_override,
+    )
+    from app.main import create_app
+
+    cleaned, cargs = _strip_asyncpg_incompatible_query_params(
+        "postgresql+asyncpg://u:p@host.neon.tech:5432/db?sslmode=require"
+    )
+    assert "sslmode" not in cleaned
+    assert cargs.get("ssl") == "require"
+
+    # Simulate Railway container starting while pgvector port refuses TCP connections
+    monkeypatch.setenv("AUTO_MIGRATE_ON_STARTUP", "true")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://u:p@127.0.0.1:59999/unreachable_db")
+    monkeypatch.setenv("DATABASE_PUBLIC_URL", "postgresql://u:p@127.0.0.1:59998/unreachable_public_db")
+    monkeypatch.delenv("DATABASE_SYNC_URL", raising=False)
+    get_settings.cache_clear()
+    try:
+        resilient_app = create_app()
+        with TestClient(resilient_app) as client:
+            resp = client.get("/health")
+            assert resp.status_code == 200
+            body = resp.json()
+            assert body["status"] == "ok"
+            assert body["database"]["connected"] is False
+            assert body["database"]["migration"]["state"] == "retrying"
+            assert "primary" in body["database"]["migration"]["last_error"]
+            assert "public_fallback" in body["database"]["migration"]["last_error"]
+    finally:
+        set_active_database_url_override(None)
+        get_settings.cache_clear()

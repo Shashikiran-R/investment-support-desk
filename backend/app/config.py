@@ -43,6 +43,14 @@ class Settings(BaseSettings):
         default="",
         alias="DATABASE_SYNC_URL",
     )
+    database_public_url: str = Field(
+        default="",
+        alias="DATABASE_PUBLIC_URL",
+    )
+    auto_migrate_on_startup: bool = Field(
+        default=False,
+        alias="AUTO_MIGRATE_ON_STARTUP",
+    )
 
     cors_allowed_origins: str = Field(
         default="http://localhost:3000",
