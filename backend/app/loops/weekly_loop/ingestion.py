@@ -616,3 +616,68 @@ class ReviewIngestionService:
         except Exception:
             return None, False
         return None, False
+
+
+def fetch_live_play_store_csv(
+    app_id: str = "com.nextbillion.groww",
+    days: int = 28,
+    max_reviews: int = 200,
+    lang: str = "en",
+    country: str = "in",
+) -> tuple[str, int]:
+    """
+    Scrape recent Google Play Store reviews for `app_id` (default: Groww India)
+    over the last `days` (default: 28 days / 4 weeks) and serialize them into
+    the canonical Zero-PII CSV format (`review_id,date,rating,app_version,text`).
+    Author/userName fields are intentionally discarded before CSV serialization.
+    """
+    from google_play_scraper import Sort, reviews  # type: ignore[import-untyped]
+
+    cutoff = date.today() - timedelta(days=max(1, days))
+    result, _ = reviews(
+        app_id,
+        lang=lang,
+        country=country,
+        sort=Sort.NEWEST,
+        count=max_reviews,
+    )
+
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=["review_id", "date", "rating", "app_version", "text"])
+    writer.writeheader()
+
+    kept = 0
+    for item in result:
+        at_dt = item.get("at")
+        if isinstance(at_dt, datetime):
+            rev_date = at_dt.date()
+        elif isinstance(at_dt, date):
+            rev_date = at_dt
+        else:
+            rev_date = date.today()
+
+        if rev_date < cutoff:
+            continue
+
+        content = (item.get("content") or "").strip()
+        if not content:
+            continue
+
+        rating = item.get("score") or 3
+        try:
+            rating = max(1, min(5, int(rating)))
+        except (TypeError, ValueError):
+            rating = 3
+
+        writer.writerow(
+            {
+                "review_id": str(item.get("reviewId") or ""),
+                "date": rev_date.isoformat(),
+                "rating": str(rating),
+                "app_version": str(item.get("reviewCreatedVersion") or item.get("appVersion") or "unknown"),
+                "text": content,
+            }
+        )
+        kept += 1
+
+    return buf.getvalue(), kept

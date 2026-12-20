@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from datetime import date
 from email.parser import BytesParser
 from email.policy import default as default_email_policy
@@ -9,7 +10,7 @@ import uuid
 from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.loops.weekly_loop.ingestion import CSVSchemaValidationError
+from app.loops.weekly_loop.ingestion import CSVSchemaValidationError, fetch_live_play_store_csv
 from app.loops.weekly_loop.pulse_generator import PulseValidationError
 from app.loops.weekly_loop.service import (
     NoReviewsAvailableError,
@@ -126,6 +127,55 @@ async def upload_play_store_csv(request: Request) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+class ScrapePlayStoreRequest(BaseModel):
+    app_id: str = Field(default="com.nextbillion.groww", min_length=3, max_length=128)
+    days: int = Field(default=28, ge=1, le=90)
+    max_reviews: int = Field(default=200, ge=10, le=500)
+
+
+@router.post("/scrape-play-store", status_code=status.HTTP_201_CREATED)
+async def scrape_play_store_reviews(
+    request: Request,
+    payload: ScrapePlayStoreRequest | None = None,
+) -> dict[str, Any]:
+    """
+    Live Google Play Store Review Scraper (`POST /api/weekly/scrape-play-store`):
+      - Scrapes recent reviews for `com.nextbillion.groww` (last 4 weeks / 28 days by default).
+      - Discards author/username metadata, runs `PIIFirewall.scrub()` (`SCRUB_INLINE`),
+        deduplicates via `external_review_hash`, and persists ONLY `text_scrubbed`.
+    """
+    req = payload or ScrapePlayStoreRequest()
+    service = _get_weekly_service(request)
+    try:
+        csv_text, scraped_count = await asyncio.to_thread(
+            fetch_live_play_store_csv,
+            app_id=req.app_id,
+            days=req.days,
+            max_reviews=req.max_reviews,
+        )
+        if scraped_count == 0:
+            return {
+                "app_id": req.app_id,
+                "days": req.days,
+                "scraped_count": 0,
+                "ingested_count": 0,
+                "inserted_count": 0,
+                "duplicate_skipped_count": 0,
+                "pii_redacted_reviews": 0,
+                "message": "No new Play Store reviews found in the requested window.",
+            }
+        result = await service.upload_reviews_csv(csv_text.encode("utf-8"))
+        result["app_id"] = req.app_id
+        result["days"] = req.days
+        result["scraped_count"] = scraped_count
+        return result
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Play Store scrape failed for {req.app_id}: {exc}",
+        ) from exc
+
+
 @router.post("/run")
 async def run_autonomous_weekly_loop(
     request: Request,
@@ -152,6 +202,55 @@ async def run_autonomous_weekly_loop(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except PIILeakageException as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+class ScrapePlayStoreRequest(BaseModel):
+    app_id: str = Field(default="com.nextbillion.groww", min_length=3, max_length=128)
+    days: int = Field(default=28, ge=1, le=90)
+    max_reviews: int = Field(default=200, ge=10, le=500)
+
+
+@router.post("/scrape-play-store", status_code=status.HTTP_201_CREATED)
+async def scrape_play_store_reviews(
+    request: Request,
+    payload: ScrapePlayStoreRequest | None = None,
+) -> dict[str, Any]:
+    """
+    Live Google Play Store Review Scraper (`POST /api/weekly/scrape-play-store`):
+      - Scrapes recent reviews for `com.nextbillion.groww` (last 4 weeks / 28 days by default).
+      - Discards author/username metadata, runs `PIIFirewall.scrub()` (`SCRUB_INLINE`),
+        deduplicates via `external_review_hash`, and persists ONLY `text_scrubbed`.
+    """
+    req = payload or ScrapePlayStoreRequest()
+    service = _get_weekly_service(request)
+    try:
+        csv_text, scraped_count = await asyncio.to_thread(
+            fetch_live_play_store_csv,
+            app_id=req.app_id,
+            days=req.days,
+            max_reviews=req.max_reviews,
+        )
+        if scraped_count == 0:
+            return {
+                "app_id": req.app_id,
+                "days": req.days,
+                "scraped_count": 0,
+                "ingested_count": 0,
+                "inserted_count": 0,
+                "duplicate_skipped_count": 0,
+                "pii_redacted_reviews": 0,
+                "message": "No new Play Store reviews found in the requested window.",
+            }
+        result = await service.upload_reviews_csv(csv_text.encode("utf-8"))
+        result["app_id"] = req.app_id
+        result["days"] = req.days
+        result["scraped_count"] = scraped_count
+        return result
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Play Store scrape failed for {req.app_id}: {exc}",
+        ) from exc
 
 
 @router.get("/pulses/latest")

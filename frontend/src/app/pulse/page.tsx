@@ -85,6 +85,22 @@ export default function PulsePage() {
     await uploadCsvText(text, file.name);
   };
 
+  const [scraping, setScraping] = useState(false);
+
+  const handleScrapePlayStore = async () => {
+    if (scraping) return;
+    setScraping(true);
+    setError(null);
+    try {
+      const res = await api.scrapePlayStore({ app_id: "com.nextbillion.groww", days: 28 });
+      setUploadSummary(res);
+    } catch (err) {
+      setError(err instanceof ApiError ? err : String(err));
+    } finally {
+      setScraping(false);
+    }
+  };
+
   const handleRunWeeklyLoop = async () => {
     if (runningLoop) return;
     setRunningLoop(true);
@@ -258,7 +274,15 @@ export default function PulsePage() {
           ) : null}
         </div>
 
-        <div className="shrink-0">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={scraping || uploading}
+            onClick={() => void handleScrapePlayStore()}
+            className="rounded-lg border border-primary/40 bg-primary-container/20 px-3.5 py-2 font-label-md text-label-md text-on-surface transition hover:bg-primary-container/35 disabled:opacity-60"
+          >
+            {scraping ? "Scraping 4w…" : "Scrape Play Store (4w)"}
+          </button>
           <input
             ref={fileInputRef}
             type="file"

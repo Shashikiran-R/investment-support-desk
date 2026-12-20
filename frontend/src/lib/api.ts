@@ -771,6 +771,14 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ csv_content: csvContent, filename: filename ?? null }),
     }),
+  scrapePlayStore: (opts: { app_id?: string; days?: number; max_reviews?: number } = {}) =>
+    request<CsvUploadResult & { app_id?: string; days?: number; scraped_count?: number }>(
+      "/api/weekly/scrape-play-store",
+      {
+        method: "POST",
+        body: JSON.stringify({ app_id: "com.nextbillion.groww", days: 28, ...opts }),
+      },
+    ),
   runWeekly: (opts: { window_days?: number; allow_sample_fallback?: boolean } = {}) =>
     request<WeeklyRunResult>("/api/weekly/run", {
       method: "POST",
