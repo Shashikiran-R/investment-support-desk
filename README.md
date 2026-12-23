@@ -1,14 +1,149 @@
 # The Investment Support Desk
 
-A deployed multi-agent **Agentic RAG** system for Indian retail investment support (Groww — Stocks, Mutual Funds, IPOs) featuring two connected loops:
+![Evals](https://img.shields.io/badge/Evals-8%2F8%20Suites%20Passing-10b981) ![Zero-PII](https://img.shields.io/badge/Zero--PII%20Sweep-0%20Leaks-10b981) ![Backend](https://img.shields.io/badge/Backend-FastAPI%20%7C%20Python%203.12-0ea5e9) ![Frontend](https://img.shields.io/badge/Frontend-Next.js%2015%20%7C%20React%2019-111827) ![Database](https://img.shields.io/badge/Database-PostgreSQL%20%2B%20pgvector-336791)
 
-1. **Response Loop:** Orchestrator Agent -> Two-Tier Agentic RAG (Canonical Explainer Reuse + Hybrid RRF Vector/BM25 + Live AMFI/NSE Feeds) -> Adversarial SEBI/AMFI Compliance Reviewer -> Human-in-the-Loop Draft Approval.
-2. **Weekly Loop:** Play Store Review Ingestion (Zero-PII Scrubbed) -> Constrained Theme Clustering (`<= 5` themes) -> Weekly One-Page Pulse (`<= 250` words, 3 verbatim quotes, 3 action ideas) -> Canonical Factual Explainer (`<= 6` bullets, 2 official links) -> Cryptographic SHA-256 Human Approval Gate for Google Docs & Gmail MCP.
+A deployed multi-agent **Agentic RAG** system for Indian retail investment support (**Groww — Stocks, Mutual Funds, IPOs**) that connects customer support Q&A with weekly Play Store product feedback under strict SEBI/AMFI compliance, Zero-PII enforcement, and human-in-the-loop approval gates.
+
+---
+
+## Table of Contents
+
+- [Key Submission Artifacts](#key-submission-artifacts)
+- [Architecture & Bidirectional Loops](#architecture--bidirectional-loops)
+- [Safety, Compliance & Governance](#safety-compliance--governance)
+- [Tech Stack & Model Routing](#tech-stack--model-routing)
+- [Repository Structure](#repository-structure)
+- [Quickstart (Local Development)](#quickstart-local-development)
+- [Evaluations & Tests](#evaluations--tests)
+- [Deployment](#deployment)
+- [Source Manifest (Official URLs)](#source-manifest-official-urls)
+
+---
 
 ## Key Submission Artifacts
 
 - **Evals Report (Golden Dataset, Adversarial Tests & Scores):** [`evals/reports/evaluation_report.md`](evals/reports/evaluation_report.md) (`8/8` suites passing — `100.0%`)
 - **Source Manifest:** Listed in full below (`76` primary official sources / `137` unique official URLs from [`config/corpus_manifest.yaml`](config/corpus_manifest.yaml))
+- **Architecture & Research Docs:** [`Docs/detailed-architecture.md`](Docs/detailed-architecture.md) · [`Docs/research.md`](Docs/research.md) · [`Docs/deployment-plan.md`](Docs/deployment-plan.md)
+
+---
+
+## Architecture & Bidirectional Loops
+
+1. **Response Loop (Support Queue & Chat)**
+   - **Orchestrator Agent:** Stage-0 deterministic pre-filter (`<1 ms`, `0` tokens) + Stage-1 intent/entity router (`FUND_FACT`, `STOCK_FACT`, `LIVE_PRICE`, `APP_CONFUSION`, `ADVICE_REQUEST`, `PERFORMANCE_COMPARISON`, `RETURN_CALCULATION`, `OUT_OF_SCOPE`).
+   - **Two-Tier Agentic RAG Agent:** Checks Tier-1 approved Canonical Explainers first (`tier2_searches_executed == 0` on hit); otherwise executes Tier-2 Hybrid RRF (`pgvector` cosine + BM25) or live official AMFI NAV / NSE quote fetches.
+   - **Adversarial Reviewer Agent:** Verifies SEBI/AMFI facts-only compliance, numeric entailment, `<= 3` sentence brevity, `1` allowlisted citation URL, and `"Last updated:"` footer.
+   - **Human Gate:** Support operators approve, edit (isolated single-row mutation), or reject drafts.
+2. **Weekly Loop (Product & Growth Pulse)**
+   - **Ingestion & Scrubbing:** Ingests Play Store reviews via CSV upload (`POST /api/weekly/upload-csv`) or live 4-week scraper (`POST /api/weekly/scrape-play-store` for `com.nextbillion.groww`). Author/email columns are dropped and inline PII is scrubbed before persistence.
+   - **Theme Clustering & Pulse:** Clusters into `<= 5` themes, selects Top 3, generates a `<= 250`-word Weekly Pulse with `3` verbatim review quotes and `3` action ideas, and drafts a `<= 6`-bullet Canonical Explainer with `2` official links.
+   - **Cryptographic Approval Gate:** Stages 4 atomic actions (`APPEND_PULSE_GDOC`, `DRAFT_PULSE_GMAIL`, `APPEND_EXPLAINER_GDOC`, `PUBLISH_CANONICAL_EXPLAINER`) with SHA-256 payload digests. Nothing writes to Google Docs or Gmail without explicit per-action approval.
+3. **Cross-Loop Connection**
+   - **Response → Weekly:** When the same mutual fund topic is asked `>= 5` times in a rolling 7-day window, it automatically surfaces in `weekly_pulses.surfaced_faq_spikes`.
+   - **Weekly → Response:** Approved Canonical Explainers are published to the Tier-1 store and reused directly by Agentic RAG on matching future questions.
+
+---
+
+## Safety, Compliance & Governance
+
+- **Facts-Only Scope:** Blocks investment advice, performance comparisons, and CAGR/XIRR return calculations in both Stage-0 code filters and the Reviewer Agent, returning polite refusals with official SEBI/AMFI educational links.
+- **Zero-PII Firewall:** Rejects/stubs PAN, Aadhaar (Verhoeff-checked), bank account/IFSC, OTP, mobile, and email in the Response Loop, scrubs them inline in the Weekly Loop, and enforces SQLAlchemy `before_flush` ORM guards + `ZeroPIILogFilter` on server logs.
+- **Allowlisted Domains Only:** Every citation and ingestion URL is validated against [`config/allowlist_domains.yaml`](config/allowlist_domains.yaml) (`hdfcfund.com`, `amfiindia.com`, `sebi.gov.in`, `nseindia.com`, `groww.in`, and official AMC domains).
+- **Single-Action MCP Isolation:** Gmail MCP restricts scope to `create_draft` (`send_message` excluded); approving one action never triggers sibling actions, and SHA-256 mismatch/replay returns HTTP `409`.
+
+---
+
+## Tech Stack & Model Routing
+
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | Next.js `15.1.6` (App Router), React `19.0.0`, TypeScript `5.7.2`, Tailwind CSS `3.4.17` |
+| **Backend API** | Python `3.12`, FastAPI, Uvicorn, Pydantic v2, APScheduler |
+| **Database & Search** | PostgreSQL + `pgvector` (768-d), SQLAlchemy (async), `asyncpg`, `psycopg`, Alembic |
+| **LLM Profile (`cloud_gemini`)** | `gemini-2.5-flash-lite` (Router/Grader/Clustering), `gemini-2.5-flash` (RAG), `gemini-2.5-pro` (Reviewer/Pulse), `text-embedding-004` |
+| **Fallback Profiles** | `cloud_claude` (Haiku 3.5 + Sonnet 3.7) and `local_ollama` (`qwen2.5:7b` + `nomic-embed-text`) via [`config/model_routing.yaml`](config/model_routing.yaml) |
+| **Integrations** | Google Docs & Gmail via MCP, `google-play-scraper`, AMFI `NAVAll.txt`, NSE Equity Quotes |
+
+---
+
+## Repository Structure
+
+```text
+├── backend/
+│   ├── app/
+│   │   ├── api/            # FastAPI routes (chat, queue, weekly, approvals, explainers, sources, jobs)
+│   │   ├── db/             # SQLAlchemy async models, Alembic migrations, startup migrator
+│   │   ├── llm/            # Provider-agnostic ModelRouter (Gemini / Claude / Ollama)
+│   │   ├── loops/          # Response Loop, Weekly Loop, and Cross-Loop event bus
+│   │   ├── mcp/            # Read clients, SHA-256 approval guard, write MCP dispatcher
+│   │   ├── rag/            # Official corpus ETL, hybrid RRF retriever, live AMFI/NSE tools, validators
+│   │   ├── scheduler/      # APScheduler weekly/daily jobs
+│   │   └── security/       # Zero-PII firewall, log sanitizer, URL allowlist
+│   └── tests/              # Phase 0-6 unit and integration test suites
+├── frontend/               # Next.js 15 UI (Queue, Chat, Weekly Pulse, Approvals, Explainers, Sources)
+├── config/                 # corpus_manifest.yaml, allowlist_domains.yaml, model_routing.yaml
+├── evals/                  # Evaluation harness, fixtures, per-agent & E2E suites, evaluation_report.md
+├── docker/                 # Postgres + pgvector initialization SQL
+└── Docs/                   # Architecture, research, and deployment documentation
+```
+
+---
+
+## Quickstart (Local Development)
+
+### 1. Configure Environment
+
+```bash
+cp .env.example .env
+# Add GEMINI_API_KEY (or switch MODEL_ROUTING_PROFILE=local_ollama for zero-cost local inference)
+```
+
+### 2. Start PostgreSQL (`pgvector`) & Backend
+
+```bash
+docker compose up -d postgres
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+alembic upgrade head
+uvicorn app.main:app --reload --port 8000
+```
+
+### 3. Start Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` (API docs at `http://localhost:8000/docs`).
+
+---
+
+## Evaluations & Tests
+
+Run the full evaluation harness and regenerate [`evals/reports/evaluation_report.md`](evals/reports/evaluation_report.md):
+
+```bash
+backend/.venv/bin/python -m evals.run_all --export-report
+```
+
+Run backend pytest suites and frontend type-checks:
+
+```bash
+backend/.venv/bin/pytest backend/tests/ evals/ -q
+cd frontend && npm run typecheck
+```
+
+---
+
+## Deployment
+
+- **Backend + PostgreSQL (`pgvector`):** Deployed on **Railway** using [`Dockerfile.railway`](Dockerfile.railway) and [`railway.toml`](railway.toml).
+- **Frontend:** Deployed on **Vercel** using [`frontend/vercel.json`](frontend/vercel.json) with `NEXT_PUBLIC_API_BASE_URL` pointing to the Railway backend.
+- See [`Docs/deployment-plan.md`](Docs/deployment-plan.md) for full environment variable and rollout steps.
 
 ---
 
